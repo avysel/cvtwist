@@ -465,10 +465,6 @@
                 display: none !important;
             }
             
-            a[href]::after {
-                content: none !important;
-            }
-            
             .sidebar header {
                 page-break-after: avoid;
                 margin-bottom: 0.4em;

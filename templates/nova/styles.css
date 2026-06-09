@@ -413,9 +413,6 @@ a {
         page-break-after: avoid;
     }
 
-    a[href]::after {
-        content: none !important;
-    }
 }
 
 @media (max-width: 720px) {

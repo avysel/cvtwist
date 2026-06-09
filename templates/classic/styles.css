@@ -9,6 +9,8 @@
     --font-sans: 'Source Sans 3', 'Segoe UI', sans-serif;
     --inner-x: 16mm;
     --inner-y: 14mm;
+    --page-text-y: 3mm;
+    --timeline-bar: 2px;
 }
 
 * {
@@ -128,7 +130,9 @@ body {
     gap: 0 1rem;
     margin-bottom: 1rem;
     padding-left: 0.5rem;
-    border-left: 2px solid var(--accent-light);
+    border-left: var(--timeline-bar) solid var(--accent-light);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
 }
 
 .timeline-item:last-child {
@@ -264,6 +268,14 @@ a {
 }
 
 @media print {
+    @page {
+        margin: var(--page-text-y) 0;
+    }
+
+    @page:first {
+        margin-top: 0;
+    }
+
     html,
     body {
         min-height: auto;
@@ -277,27 +289,56 @@ a {
         background: #fff !important;
     }
 
+    .resume-header {
+        padding-top: var(--inner-y);
+    }
+
     .resume-section {
         break-inside: auto;
         page-break-inside: auto;
     }
 
-    .timeline-item {
-        break-inside: auto;
-        page-break-inside: auto;
-        orphans: 2;
-        widows: 2;
+    .resume-grid {
+        padding-bottom: var(--inner-y);
     }
 
-    .resume-section h2,
-    .timeline-body h3 {
+    .timeline-item {
+        display: block;
+        break-inside: auto;
+        page-break-inside: auto;
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
+    }
+
+    .timeline-meta {
+        margin-bottom: 0.25rem;
+    }
+
+    .timeline-meta time {
+        padding-top: 1mm;
+        padding-bottom: 0.5mm;
+    }
+
+    .timeline-body {
+        padding-top: 1mm;
+        padding-bottom: 1mm;
+    }
+
+    .timeline-head {
         break-after: avoid;
         page-break-after: avoid;
     }
 
-    a[href]::after {
-        content: none !important;
+    .timeline-content {
+        break-inside: auto;
+        page-break-inside: auto;
     }
+
+    .tech-line {
+        break-before: avoid;
+        page-break-before: avoid;
+    }
+
 }
 
 @media (max-width: 640px) {

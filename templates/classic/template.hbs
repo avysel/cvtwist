@@ -48,22 +48,26 @@
                     <time>{{formatDateRange startDate endDate}}</time>
                 </div>
                 <div class="timeline-body">
-                    <h3>{{position}}</h3>
-                    <p class="org">{{companyLine name summary}}</p>
+                    <div class="timeline-head">
+                        <h3>{{position}}</h3>
+                        <p class="org">{{companyLine name summary}}</p>
+                    </div>
                     {{#if highlights}}
-                    <ul>
+                    <div class="timeline-content">
+                        <ul>
+                            {{#each highlights}}
+                            {{#unless (isTechLine this)}}
+                            <li>{{{highlightHtml this}}}</li>
+                            {{/unless}}
+                            {{/each}}
+                        </ul>
                         {{#each highlights}}
-                        {{#unless (isTechLine this)}}
-                        <li>{{{highlightHtml this}}}</li>
-                        {{/unless}}
+                        {{#if (isTechLine this)}}
+                        <p class="tech-line">{{this}}</p>
+                        {{/if}}
                         {{/each}}
-                    </ul>
+                    </div>
                     {{/if}}
-                    {{#each highlights}}
-                    {{#if (isTechLine this)}}
-                    <p class="tech-line">{{this}}</p>
-                    {{/if}}
-                    {{/each}}
                 </div>
             </article>
             {{/each}}
@@ -79,18 +83,22 @@
                     <time>{{formatDateRange startDate endDate}}</time>
                 </div>
                 <div class="timeline-body">
-                    <h3>{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{name}}</a>{{else}}{{name}}{{/if}}</h3>
-                    {{#if description}}
-                    <p class="org">{{description}}</p>
-                    {{/if}}
+                    <div class="timeline-head">
+                        <h3>{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{name}}</a>{{else}}{{name}}{{/if}}</h3>
+                        {{#if description}}
+                        <p class="org">{{description}}</p>
+                        {{/if}}
+                    </div>
                     {{#if highlights}}
-                    <ul>
-                        {{#each highlights}}
-                        {{#unless (isTechLine this)}}
-                        <li>{{{highlightHtml this}}}</li>
-                        {{/unless}}
-                        {{/each}}
-                    </ul>
+                    <div class="timeline-content">
+                        <ul>
+                            {{#each highlights}}
+                            {{#unless (isTechLine this)}}
+                            <li>{{{highlightHtml this}}}</li>
+                            {{/unless}}
+                            {{/each}}
+                        </ul>
+                    </div>
                     {{/if}}
                 </div>
             </article>
