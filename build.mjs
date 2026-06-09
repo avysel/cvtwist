@@ -7,7 +7,13 @@ import { generateTemplateManifest } from './lib/template-manifest.mjs';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
 const COPY_DIRS = ['i18n', 'templates', 'lib', 'public', 'config'];
-const COPY_FILES = ['index.html', 'preview.html', 'create-template.html', 'faq.html'];
+const COPY_FILES = [
+  'index.html',
+  'preview.html',
+  'create-template.html',
+  'faq.html',
+  'linkedin-import.html',
+];
 
 const PUBLIC_DATA_FILES = ['example.json'];
 

@@ -24,7 +24,7 @@ npm run build                    # → dist/
 
 Templates : `short` (défaut), `classic`, `modern`. Locales : `fr`, `en`.
 
-Pages : `index.html` (`generator`), `create-template.html` (`guide`), `faq.html` (`faq`) — header/footer injectés par `shell.js` ; barre d'aperçu (template, HTML, PDF) hors navbar.
+Pages : `index.html` (`generator`), `linkedin-import.html` (`linkedin`), `create-template.html` (`guide`), `faq.html` (`faq`) — nav header + footer via `shell.js`. Extension Chrome : `extension/`.
 
 ## Conventions
 

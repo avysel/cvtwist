@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "CV Generator — LinkedIn Import",
+  "version": "0.1.3",
+  "description": "Import the open LinkedIn profile into CV Generator as JSON Resume. Data stays in your browser.",
+  "permissions": ["activeTab", "storage", "tabs", "scripting"],
+  "host_permissions": [
+    "https://*.linkedin.com/*",
+    "http://localhost:3456/*",
+    "https://avysel.github.io/*",
+    "http://cvgen.bluemossa.com/*",
+    "https://cvgen.bluemossa.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Import LinkedIn profile"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.linkedin.com/in/*"],
+      "js": ["scrape-linkedin.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "http://localhost:3456/*",
+        "https://avysel.github.io/cv-generator/*",
+        "http://cvgen.bluemossa.com/*",
+        "https://cvgen.bluemossa.com/*"
+      ],
+      "js": ["bridge.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

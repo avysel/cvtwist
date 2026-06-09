@@ -94,6 +94,7 @@
         } else {
             const { mountShell } = await import('./public/shell.js');
             const { loadSiteConfig, createGenerator } = await import('./public/generator.js');
+            const { setupImportBridge, signalImportReady } = await import('./public/import-bridge.js');
             const siteConfig = await loadSiteConfig();
 
             const generator = createGenerator(Handlebars, {
@@ -126,10 +127,14 @@
                 onLocaleChange: (locale) => generator.setLocale(locale),
             });
 
-            generator.init(shell.locale).catch((error) => {
-                document.getElementById('error').textContent = error.message;
-                document.getElementById('error').classList.add('visible');
-            });
+            setupImportBridge(generator);
+
+            generator.init(shell.locale)
+                .then(() => signalImportReady())
+                .catch((error) => {
+                    document.getElementById('error').textContent = error.message;
+                    document.getElementById('error').classList.add('visible');
+                });
         }
     </script>
 </body>

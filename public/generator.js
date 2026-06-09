@@ -7,6 +7,7 @@ import { normalizeResume } from '../lib/resume-form.js';
 import { htmlForDisplay } from '../lib/display-html.js';
 import { createConfirmDialog } from './confirm-dialog.js';
 import { createFormEditor } from './form-editor.js';
+import { IMPORT_URL_PARAM } from '../lib/import.js';
 import {
   TEMPLATE_CSS,
   TEMPLATE_HBS,
@@ -289,6 +290,30 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     render();
   }
 
+  async function importResume(data, { skipConfirm = false } = {}) {
+    const message = labels.tool?.importConfirm
+      || 'Import this LinkedIn profile? Your current JSON will be replaced.';
+    if (!skipConfirm && !(await confirmAction(message))) return false;
+    try {
+      if (!data?.basics?.name) {
+        throw new Error(labels.tool?.importError || 'Import failed — invalid data.');
+      }
+      const resume = normalizeResume(data);
+      applyResumeToEditors(resume);
+      await ensureTemplate(templateSelect.value);
+      if (editorMode === 'form') {
+        setEditorMode('form', { force: true });
+      } else {
+        render();
+      }
+      clearError();
+      return true;
+    } catch (error) {
+      showError(error.message || translateError(error));
+      return false;
+    }
+  }
+
   previewFrame.addEventListener('load', resizePreviewFrame);
 
   editorModeFormBtn?.addEventListener('click', () => setEditorMode('form'));
@@ -301,6 +326,11 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     await loadLabels(initialLocale);
     await ensureTemplate(templateSelect.value);
     applyEditorModeView();
+
+    const pendingImport = new URLSearchParams(location.search).get(IMPORT_URL_PARAM) === '1';
+    if (pendingImport) {
+      return;
+    }
 
     const draft = localStorage.getItem(DRAFT_KEY);
     if (draft) {
@@ -416,5 +446,5 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     printWindow.print();
   });
 
-  return { init, setLocale, getLastHtml: () => lastHtml };
+  return { init, setLocale, importResume, getLastHtml: () => lastHtml };
 }
