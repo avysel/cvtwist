@@ -1,0 +1,12 @@
+{
+  "name": "cv-generator",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node scripts/generate-manifest.mjs && npx --yes serve . -p 3456 -c serve.json"
+  },
+  "dependencies": {
+    "handlebars": "^4.7.8"
+  }
+}

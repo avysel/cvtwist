@@ -1,0 +1,149 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
+  "basics": {
+    "name": "Jane Doe",
+    "label": "Senior Software Engineer",
+    "email": "jane.doe@example.com",
+    "phone": "+33 6 12 34 56 78",
+    "url": "https://janedoe.dev",
+    "summary": "Full-stack engineer with 8 years of experience designing and shipping web applications. Strong focus on clean architecture, developer experience, and team mentoring. Comfortable leading technical initiatives from discovery to production.",
+    "location": {
+      "city": "Paris",
+      "countryCode": "FR",
+      "region": "Île-de-France"
+    },
+    "profiles": [
+      {
+        "network": "LinkedIn",
+        "username": "janedoe",
+        "url": "https://www.linkedin.com/in/janedoe"
+      },
+      {
+        "network": "GitHub",
+        "username": "janedoe",
+        "url": "https://github.com/janedoe"
+      }
+    ]
+  },
+  "work": [
+    {
+      "name": "Acme Corp",
+      "position": "Senior Software Engineer",
+      "startDate": "2021-03",
+      "summary": "Product platform team · B2B SaaS",
+      "highlights": [
+        "Led migration from monolith to microservices, cutting deployment time by 60%.",
+        "Designed event-driven integration layer used by 5 product teams.",
+        "Mentored 4 developers and introduced pair programming practices.",
+        "Tech: TypeScript, Node.js, Kubernetes, PostgreSQL, Kafka"
+      ]
+    },
+    {
+      "name": "StartupXYZ",
+      "position": "Full-Stack Developer",
+      "startDate": "2018-06",
+      "endDate": "2021-02",
+      "summary": "Early-stage fintech startup",
+      "highlights": [
+        "Built MVP and first 3 releases as employee #8.",
+        "Set up CI/CD with GitHub Actions and automated test suite (85% coverage).",
+        "Integrated Stripe payments and KYC provider APIs.",
+        "Tech: React, Node.js, MongoDB, AWS"
+      ]
+    },
+    {
+      "name": "Digital Agency Pro",
+      "position": "Web Developer",
+      "startDate": "2016-01",
+      "endDate": "2018-05",
+      "summary": "Client projects for retail and media",
+      "highlights": [
+        "Delivered 12+ client websites and e-commerce integrations.",
+        "Improved Core Web Vitals scores by 40% on average across projects.",
+        "Tech: JavaScript, PHP, WordPress, Sass"
+      ]
+    },
+    {
+      "name": "University Lab",
+      "position": "Research Assistant",
+      "startDate": "2014-09",
+      "endDate": "2015-12",
+      "summary": "Human-computer interaction research",
+      "highlights": [
+        "Developed prototype for accessibility testing toolkit.",
+        "Co-authored paper presented at a national CS conference."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "École Nationale Supérieure d'Informatique",
+      "area": "Computer Science",
+      "studyType": "Master of Engineering",
+      "startDate": "2014",
+      "endDate": "2018"
+    },
+    {
+      "institution": "Lycée Louis-le-Grand",
+      "area": "Mathematics & Computer Science",
+      "studyType": "Preparatory Classes",
+      "startDate": "2012",
+      "endDate": "2014"
+    }
+  ],
+  "skills": [
+    {
+      "name": "Languages",
+      "keywords": ["TypeScript", "JavaScript", "Python", "SQL"]
+    },
+    {
+      "name": "Backend & Cloud",
+      "keywords": ["Node.js", "Spring Boot", "PostgreSQL", "Docker", "Kubernetes", "AWS"]
+    },
+    {
+      "name": "Frontend",
+      "keywords": ["React", "Vue.js", "HTML/CSS", "Accessibility (WCAG)"]
+    },
+    {
+      "name": "Leadership & Methods",
+      "keywords": ["Code review", "Mentoring", "Agile", "PSM I"]
+    }
+  ],
+  "languages": [
+    { "language": "French", "fluency": "Native" },
+    { "language": "English", "fluency": "Fluent" },
+    { "language": "Spanish", "fluency": "Intermediate" }
+  ],
+  "projects": [
+    {
+      "name": "DevFlow CLI",
+      "description": "Open-source CLI for automating dev workflows",
+      "url": "https://github.com/janedoe/devflow-cli",
+      "startDate": "2022-01",
+      "highlights": [
+        "600+ GitHub stars, 30 contributors",
+        "Plugins for linting, changelog generation, and release tagging"
+      ]
+    },
+    {
+      "name": "LocalFirst Notes",
+      "description": "Offline-first note-taking PWA",
+      "url": "https://github.com/janedoe/localfirst-notes",
+      "startDate": "2020-06",
+      "endDate": "2021-08",
+      "highlights": [
+        "IndexedDB sync with conflict resolution",
+        "Tech: Vue.js, Service Workers, CRDT"
+      ]
+    },
+    {
+      "name": "Paris Tech Meetup",
+      "description": "Monthly community meetup for web developers",
+      "startDate": "2019-03",
+      "highlights": [
+        "Organized 40+ events, 200+ regular attendees",
+        "Invited speakers from major tech companies"
+      ]
+    }
+  ]
+}

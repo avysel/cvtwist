@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Generate a resume from JSON Resume. Download HTML or print to PDF. Your data stays in your browser.">
+    <title>CV Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="public/generator.css">
+    <link rel="stylesheet" href="public/form-editor.css">
+    <script>
+        (function () {
+            var theme = localStorage.getItem('cv-generator-theme');
+            document.documentElement.dataset.theme = theme === 'light' ? 'light' : 'dark';
+        })();
+    </script>
+</head>
+<body data-page="generator">
+    <div id="file-protocol-warning" class="file-warning" hidden>
+        <strong>Unavailable via file://</strong> Start a local server:
+        <code>cd cv-generator && npm run preview</code>
+        then open <a href="http://localhost:3456/">http://localhost:3456/</a>.
+    </div>
+
+    <div id="site-header"></div>
+
+    <div id="error" class="site-error" role="alert"></div>
+
+    <main class="generator-main">
+        <div class="editor-pane">
+            <div class="pane-header pane-header--editor">
+                <span id="editor-label">Données, au format <a href="https://jsonresume.org/schema" target="_blank" rel="noopener noreferrer">JSON Resume</a></span>
+                <div class="pane-header__actions">
+                    <div class="editor-mode-toggle" role="group" aria-label="Editor mode">
+                        <button type="button" id="editor-mode-form" class="editor-mode-toggle__btn" data-mode="form">Form</button>
+                        <button type="button" id="editor-mode-json" class="editor-mode-toggle__btn is-active" data-mode="json">JSON</button>
+                    </div>
+                    <input type="file" id="json-file-input" accept=".json,application/json" hidden>
+                    <button type="button" id="load-file" class="pane-btn">Open</button>
+                    <button type="button" id="load-example" class="pane-btn">Example</button>
+                    <button type="button" id="format-json" class="pane-btn" title="Format JSON">Format</button>
+                    <button type="button" id="download-json" class="pane-btn">Download</button>
+                </div>
+            </div>
+            <div class="editor-pane__views">
+                <textarea id="json-input" spellcheck="false"></textarea>
+                <div id="form-editor" hidden></div>
+            </div>
+        </div>
+        <div class="preview-pane">
+            <div class="pane-header pane-header--preview">
+                <span id="preview-label">Preview</span>
+                <div class="pane-header__actions">
+                    <label for="template-select" id="label-template">Template</label>
+                    <select id="template-select" class="pane-select"></select>
+                    <button type="button" id="display-html" class="pane-btn pane-btn--primary">Display HTML</button>
+                    <button type="button" id="print-pdf" class="pane-btn pane-btn--primary">Print / PDF</button>
+                </div>
+            </div>
+            <div class="preview-scroll">
+                <div class="preview-paper">
+                    <iframe id="preview-frame" title="Resume preview"></iframe>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="site-footer"></div>
+
+    <div id="confirm-dialog" class="confirm-dialog" hidden aria-hidden="true">
+        <div class="confirm-dialog__backdrop"></div>
+        <div class="confirm-dialog__panel" role="alertdialog" aria-modal="true" aria-labelledby="confirm-dialog-message">
+            <p id="confirm-dialog-message" class="confirm-dialog__message"></p>
+            <div class="confirm-dialog__actions">
+                <button type="button" class="confirm-dialog__btn confirm-dialog__btn--secondary confirm-dialog__cancel">Cancel</button>
+                <button type="button" class="confirm-dialog__btn confirm-dialog__ok">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        if (location.protocol === 'file:') {
+            document.getElementById('file-protocol-warning').hidden = false;
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/handlebars@4.7.8/dist/handlebars.min.js"></script>
+    <script type="module">
+        if (location.protocol === 'file:') {
+            // blocked on file://
+        } else {
+            const { mountShell } = await import('./public/shell.js');
+            const { loadSiteConfig, createGenerator } = await import('./public/generator.js');
+            const siteConfig = await loadSiteConfig();
+
+            const generator = createGenerator(Handlebars, {
+                confirmDialogEl: document.getElementById('confirm-dialog'),
+                templateSelect: document.getElementById('template-select'),
+                jsonInput: document.getElementById('json-input'),
+                formEditorEl: document.getElementById('form-editor'),
+                editorModeFormBtn: document.getElementById('editor-mode-form'),
+                editorModeJsonBtn: document.getElementById('editor-mode-json'),
+                previewFrame: document.getElementById('preview-frame'),
+                errorEl: document.getElementById('error'),
+                loadFileBtn: document.getElementById('load-file'),
+                jsonFileInput: document.getElementById('json-file-input'),
+                loadExampleBtn: document.getElementById('load-example'),
+                formatJsonBtn: document.getElementById('format-json'),
+                downloadJsonBtn: document.getElementById('download-json'),
+                displayHtmlBtn: document.getElementById('display-html'),
+                printPdfBtn: document.getElementById('print-pdf'),
+                pageTitle: document.querySelector('title'),
+                ui: {
+                    labelTemplate: document.getElementById('label-template'),
+                    editorLabel: document.getElementById('editor-label'),
+                    previewLabel: document.getElementById('preview-label'),
+                },
+            }, siteConfig);
+
+            const shell = await mountShell({
+                siteConfig,
+                onLocaleChange: (locale) => generator.setLocale(locale),
+            });
+
+            generator.init(shell.locale).catch((error) => {
+                document.getElementById('error').textContent = error.message;
+                document.getElementById('error').classList.add('visible');
+            });
+        }
+    </script>
+</body>
+</html>

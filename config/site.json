@@ -1,0 +1,12 @@
+{
+  "title": "CV Generator",
+  "tagline": "JSON Resume → HTML → PDF",
+  "defaultLocale": "fr",
+  "defaultTemplate": "short",
+  "exampleData": "data/example.json",
+  "links": {
+    "github": "https://github.com/avysel",
+    "jsonResume": "https://jsonresume.org/schema",
+    "source": "https://github.com/avysel/cv-generator"
+  }
+}

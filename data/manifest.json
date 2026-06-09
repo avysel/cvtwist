@@ -1,0 +1,9 @@
+{
+  "files": [
+    "data/example.json",
+    "data/resume-en-short.json",
+    "data/resume-en.json",
+    "data/resume-fr-short.json",
+    "data/resume-fr.json"
+  ]
+}
