@@ -16,6 +16,7 @@
     --mono: 'JetBrains Mono', ui-monospace, monospace;
     --inner-x: 12mm;
     --inner-y: 14mm;
+    --page-text-y: 3mm;
     --rail-width: 68mm;
 }
 
@@ -111,11 +112,14 @@ body {
     line-height: 1.4;
 }
 
-.contact {
-    list-style: none;
+.rail-top {
     margin-bottom: 1.25rem;
     padding-bottom: 1rem;
     border-bottom: 1px solid var(--border-soft);
+}
+
+.contact {
+    list-style: none;
 }
 
 .contact li {
@@ -353,33 +357,156 @@ a {
 }
 
 @media print {
+    @page {
+        margin: var(--page-text-y) 0;
+    }
+
+    @page:first {
+        margin-top: 0;
+    }
+
+    :root {
+        --text: #111827;
+        --text-muted: #4b5563;
+        --text-dim: #6b7280;
+        --cyan: #0891b2;
+        --violet: #6d28d9;
+        --bg-elevated: #f8fafc;
+        --border-soft: #e2e8f0;
+    }
+
     html,
-    body,
-    .resume,
-    .main,
-    .rail,
-    .entry {
+    body {
+        min-height: auto;
         background: #fff !important;
-        color: var(--text);
         print-color-adjust: exact;
         -webkit-print-color-adjust: exact;
     }
 
-    html,
-    body,
     .resume {
+        display: flex !important;
+        flex-direction: row;
+        flex-wrap: nowrap;
         min-height: auto;
+        background: #fff !important;
+    }
+
+    .rail {
+        position: relative;
+        z-index: 0;
+        flex: 0 0 var(--rail-width);
+        width: var(--rail-width);
+        background: transparent !important;
+        color: #e8edf7;
+        padding: var(--inner-y) 5mm var(--inner-y) var(--inner-x);
+        border-right: 1px solid var(--border);
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .rail::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: var(--rail-width);
+        height: 100%;
+        background: var(--bg-panel);
+        z-index: -1;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .main {
+        flex: 1;
+        background: #fff !important;
+        color: var(--text);
+        padding: var(--inner-y) var(--inner-x) var(--inner-y) 6mm;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .rail-glow {
+        display: none;
     }
 
     .identity h1 {
-        -webkit-text-fill-color: var(--text);
+        -webkit-text-fill-color: #e8edf7;
         background: none;
     }
 
+    .identity-label {
+        color: #a78bfa;
+    }
+
+    .contact-key {
+        color: #5a6d8a;
+    }
+
+    .contact a {
+        color: #8b9cb8;
+    }
+
+    .rail-top {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    .contact-social {
+        display: inline-block;
+        width: 100%;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    .contact-social li {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    .rail-section h2 {
+        color: #5a6d8a;
+    }
+
+    .section-bracket {
+        color: #0891b2;
+    }
+
+    .skill-group h3 {
+        color: #8b9cb8;
+    }
+
+    .rail-item h3 {
+        color: #e8edf7;
+    }
+
+    .rail-item p {
+        color: #8b9cb8;
+    }
+
+    .lang-name {
+        color: #e8edf7;
+    }
+
+    .lang-level {
+        color: #a78bfa;
+    }
+
     .pill {
-        background: #f1f5f9;
-        color: var(--text);
-        border-color: #e2e8f0;
+        background: rgba(34, 211, 238, 0.15);
+        color: #0891b2;
+        border-color: rgba(34, 211, 238, 0.22);
+    }
+
+    .pill a {
+        color: #0891b2;
+    }
+
+    .entry {
+        background: var(--bg-elevated) !important;
+        border-color: var(--border-soft);
+        break-inside: avoid;
+        page-break-inside: avoid;
     }
 
     .entry-head time {
@@ -388,10 +515,10 @@ a {
         border-color: #e2e8f0;
     }
 
-    .rail,
-    .entry {
-        print-color-adjust: exact;
-        -webkit-print-color-adjust: exact;
+    .tech-line {
+        background: #f1f5f9;
+        color: var(--text-dim);
+        border-left-color: var(--cyan);
     }
 
     .main-section,
@@ -400,14 +527,6 @@ a {
         page-break-inside: auto;
     }
 
-    .entry {
-        break-inside: auto;
-        page-break-inside: auto;
-        orphans: 2;
-        widows: 2;
-    }
-
-    .main-section h2,
     .entry-head {
         break-after: avoid;
         page-break-after: avoid;

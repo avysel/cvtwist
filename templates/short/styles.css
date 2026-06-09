@@ -22,6 +22,7 @@
             --inner-y: 14mm;
             --inner-x-sidebar: 12mm;
             --inner-x-main: 14mm;
+            --page-text-y: 3mm;
         }
         
         * {
@@ -104,11 +105,26 @@
             color: var(--color-text-light-muted);
         }
         
-        .contact-info div {
+        .contact-info > div:not(.contact-social),
+        .contact-profile {
             margin-bottom: 0.5em;
             display: flex;
             align-items: center;
             gap: 0.5em;
+        }
+
+        .contact-social {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .contact-profile {
+            min-width: 0;
+        }
+
+        .contact-profile a {
+            word-break: break-all;
         }
         
         .contact-info svg {
@@ -408,7 +424,11 @@
         @media print {
             @page {
                 size: A4;
-                margin: 0;
+                margin: var(--page-text-y) 0;
+            }
+
+            @page:first {
+                margin-top: 0;
             }
             
             html, body {
@@ -424,8 +444,7 @@
                 font-size: 9.5pt;
             }
 
-            .resume-wrapper,
-            .main-content {
+            .resume-wrapper {
                 background: #fff !important;
             }
             
@@ -439,16 +458,29 @@
             }
             
             .sidebar {
+                position: relative;
                 flex: 0 0 33.333% !important;
                 width: 33.333% !important;
                 max-width: 33.333% !important;
                 min-width: 33.333% !important;
                 float: none !important;
-                background: var(--color-bg-dark);
+                background: var(--color-bg-dark) !important;
                 color: var(--color-text-light);
-                padding: var(--inner-y) var(--inner-x-sidebar);
+                padding: 0 !important;
                 print-color-adjust: exact;
                 -webkit-print-color-adjust: exact;
+            }
+
+            .sidebar-body {
+                padding: var(--page-text-y) var(--inner-x-sidebar);
+                -webkit-box-decoration-break: clone;
+                box-decoration-break: clone;
+            }
+
+            .sidebar-body > header {
+                padding-top: calc(var(--inner-y) - var(--page-text-y));
+                page-break-after: avoid;
+                margin-bottom: 0.4em;
             }
             
             .main-content {
@@ -457,32 +489,39 @@
                 max-width: 66.666% !important;
                 min-width: 66.666% !important;
                 float: none !important;
-                background: var(--color-bg);
-                padding: var(--inner-y) var(--inner-x-main);
+                background: var(--color-bg) !important;
+                padding: var(--page-text-y) var(--inner-x-main);
+                -webkit-box-decoration-break: clone;
+                box-decoration-break: clone;
+            }
+
+            .main-content > :first-child {
+                padding-top: calc(var(--inner-y) - var(--page-text-y));
             }
             
             .no-print {
                 display: none !important;
             }
             
-            .sidebar header {
-                page-break-after: avoid;
-                margin-bottom: 0.4em;
-            }
-            
             .sidebar h2 {
                 padding-bottom: 0.3em;
                 margin-bottom: 0.4em;
             }
-            
-            .sidebar section {
-                page-break-inside: avoid;
-                page-break-before: avoid !important;
-                margin-bottom: 0.5em;
+
+            .contact-social {
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
+            }
+
+            .contact-profile {
+                break-inside: avoid !important;
+                page-break-inside: avoid !important;
             }
             
-            .sidebar section:first-of-type {
-                page-break-before: avoid !important;
+            .sidebar section {
+                break-inside: auto;
+                page-break-inside: auto;
+                margin-bottom: 0.5em;
             }
             
             .main-content section {
@@ -491,8 +530,6 @@
                 margin-bottom: 0.75em;
             }
 
-            .profile-section,
-            .main-content h2,
             .experience-header {
                 break-after: avoid;
                 page-break-after: avoid;
@@ -539,7 +576,7 @@
             }
         }
         
-        /* Mobile - stack columns */
+        /* Mobile - stack columns (screen only; print overrides below) */
         @media (max-width: 768px) {
             .resume-wrapper {
                 flex-direction: column;
@@ -548,5 +585,26 @@
             .sidebar,
             .main-content {
                 width: 100%;
+            }
+        }
+
+        @media print {
+            .resume-wrapper {
+                flex-direction: row !important;
+                flex-wrap: nowrap !important;
+            }
+
+            .sidebar {
+                flex: 0 0 33.333% !important;
+                width: 33.333% !important;
+                max-width: 33.333% !important;
+                min-width: 33.333% !important;
+            }
+
+            .main-content {
+                flex: 0 0 66.666% !important;
+                width: 66.666% !important;
+                max-width: 66.666% !important;
+                min-width: 66.666% !important;
             }
         }
