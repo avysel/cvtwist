@@ -47,6 +47,7 @@ export function createGenerator(Handlebars, elements, siteConfig) {
   const {
     templateSelect,
     jsonInput,
+    jsonEditorEl,
     formEditorEl,
     editorModeFormBtn,
     editorModeJsonBtn,
@@ -113,9 +114,8 @@ export function createGenerator(Handlebars, elements, siteConfig) {
 
   function applyEditorModeView() {
     const isForm = editorMode === 'form';
-    jsonInput.hidden = isForm;
+    if (jsonEditorEl) jsonEditorEl.hidden = isForm;
     formEditorEl.hidden = !isForm;
-    formatJsonBtn.hidden = isForm;
   }
 
   function updateModeToggle() {

@@ -40,12 +40,14 @@
                     <input type="file" id="json-file-input" accept=".json,application/json" hidden>
                     <button type="button" id="load-file" class="pane-btn">Open</button>
                     <button type="button" id="load-example" class="pane-btn">Example</button>
-                    <button type="button" id="format-json" class="pane-btn" title="Format JSON">Format</button>
                     <button type="button" id="download-json" class="pane-btn">Download</button>
                 </div>
             </div>
             <div class="editor-pane__views">
-                <textarea id="json-input" spellcheck="false"></textarea>
+                <div id="json-editor" class="json-editor">
+                    <button type="button" id="format-json" class="json-editor__format-btn pane-btn" title="Format JSON">Format</button>
+                    <textarea id="json-input" spellcheck="false"></textarea>
+                </div>
                 <div id="form-editor" hidden></div>
             </div>
         </div>
@@ -98,6 +100,7 @@
                 confirmDialogEl: document.getElementById('confirm-dialog'),
                 templateSelect: document.getElementById('template-select'),
                 jsonInput: document.getElementById('json-input'),
+                jsonEditorEl: document.getElementById('json-editor'),
                 formEditorEl: document.getElementById('form-editor'),
                 editorModeFormBtn: document.getElementById('editor-mode-form'),
                 editorModeJsonBtn: document.getElementById('editor-mode-json'),

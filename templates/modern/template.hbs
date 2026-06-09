@@ -21,6 +21,9 @@
                     {{#if basics.email}}
                     <li><a href="mailto:{{basics.email}}">{{basics.email}}</a></li>
                     {{/if}}
+                    {{#if basics.phone}}
+                    <li><a href="tel:{{basics.phone}}">{{basics.phone}}</a></li>
+                    {{/if}}
                     {{#if basics.location}}
                     <li>{{locationLine basics.location}}</li>
                     {{/if}}
