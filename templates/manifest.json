@@ -5,6 +5,10 @@
       "name": "Classic"
     },
     {
+      "id": "default",
+      "name": "Default"
+    },
+    {
       "id": "formal",
       "name": "Formal"
     },

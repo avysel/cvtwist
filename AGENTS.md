@@ -22,7 +22,7 @@ npm run build                    # → dist/
 | i18n | `i18n/fr.json`, `en.json`, `faq-*.json`, `guide-*.json` |
 | Build | `build.mjs`, `config/site.json` |
 
-Templates : `short` (défaut), `classic`, `modern`, `formal`, `nova`. Locales : `fr`, `en`.
+Templates : `default` (défaut), `short`, `classic`, `modern`, `formal`, `nova`. Locales : `fr`, `en`.
 
 Pages : `index.html` (`generator`), `linkedin-import.html` (`linkedin`), `create-template.html` (`guide`), `faq.html` (`faq`) — nav header + footer via `shell.js`. Extension Chrome : `extension/`.
 

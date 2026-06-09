@@ -2,7 +2,7 @@
   "title": "CV Generator",
   "tagline": "JSON Resume → HTML → PDF",
   "defaultLocale": "fr",
-  "defaultTemplate": "short",
+  "defaultTemplate": "default",
   "exampleData": "data/example.json",
   "links": {
     "github": "https://github.com/avysel",
