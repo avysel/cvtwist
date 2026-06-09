@@ -5,8 +5,16 @@
       "name": "Classic"
     },
     {
+      "id": "formal",
+      "name": "Formal"
+    },
+    {
       "id": "modern",
       "name": "Modern"
+    },
+    {
+      "id": "nova",
+      "name": "Nova"
     },
     {
       "id": "short",

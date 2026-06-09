@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{basics.name}} - CV</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>{{{styles}}}</style>
+</head>
+<body>
+    <div class="resume">
+        <aside class="rail">
+            <div class="rail-glow"></div>
+            <header class="identity">
+                <p class="identity-tag">// profile</p>
+                <h1>{{basics.name}}</h1>
+                {{#if basics.label}}
+                <p class="identity-label">{{basics.label}}</p>
+                {{/if}}
+            </header>
+
+            <ul class="contact">
+                {{#if basics.email}}
+                <li>
+                    <span class="contact-key">email</span>
+                    <a href="mailto:{{basics.email}}">{{basics.email}}</a>
+                </li>
+                {{/if}}
+                {{#if basics.phone}}
+                <li>
+                    <span class="contact-key">phone</span>
+                    <a href="tel:{{basics.phone}}">{{basics.phone}}</a>
+                </li>
+                {{/if}}
+                {{#if basics.location}}
+                <li>
+                    <span class="contact-key">loc</span>
+                    <span>{{locationLine basics.location}}</span>
+                </li>
+                {{/if}}
+                {{#each basics.profiles}}
+                <li>
+                    <span class="contact-key">{{network}}</span>
+                    <a href="{{url}}" target="_blank" rel="noopener noreferrer">{{profileShortUrl url}}</a>
+                </li>
+                {{/each}}
+            </ul>
+
+            {{#if skills}}
+            <section class="rail-section">
+                <h2><span class="section-bracket">[</span>{{labels.skills}}<span class="section-bracket">]</span></h2>
+                {{#each skills}}
+                <div class="skill-group">
+                    <h3>{{name}}</h3>
+                    <div class="skill-chips">
+                        {{#each keywords}}
+                        {{{skillPill this}}}
+                        {{/each}}
+                    </div>
+                </div>
+                {{/each}}
+            </section>
+            {{/if}}
+
+            {{#if education}}
+            <section class="rail-section">
+                <h2><span class="section-bracket">[</span>{{labels.education}}<span class="section-bracket">]</span></h2>
+                {{#each education}}
+                <div class="rail-item">
+                    <h3>{{educationTitle this}}</h3>
+                    <p>{{educationSchool this}}</p>
+                </div>
+                {{/each}}
+            </section>
+            {{/if}}
+
+            {{#if languages}}
+            <section class="rail-section">
+                <h2><span class="section-bracket">[</span>{{labels.languages}}<span class="section-bracket">]</span></h2>
+                <ul class="lang-list">
+                    {{#each languages}}
+                    <li>
+                        <span class="lang-name">{{language}}</span>
+                        <span class="lang-level">{{fluency}}</span>
+                    </li>
+                    {{/each}}
+                </ul>
+            </section>
+            {{/if}}
+        </aside>
+
+        <main class="main">
+            {{#if basics.summary}}
+            <section class="main-section">
+                <h2><span class="section-bracket">[</span>{{labels.profile}}<span class="section-bracket">]</span></h2>
+                <p class="summary">{{basics.summary}}</p>
+            </section>
+            {{/if}}
+
+            {{#if work}}
+            <section class="main-section">
+                <h2><span class="section-bracket">[</span>{{labels.experience}}<span class="section-bracket">]</span></h2>
+                {{#each work}}
+                <article class="entry">
+                    <div class="entry-head">
+                        <div>
+                            <h3>{{position}}</h3>
+                            <p class="entry-sub">{{companyLine name summary}}</p>
+                        </div>
+                        <time>{{formatDateRange startDate endDate}}</time>
+                    </div>
+                    {{#if highlights}}
+                    <ul>
+                        {{#each highlights}}
+                        {{#unless (isTechLine this)}}
+                        <li>{{{highlightHtml this}}}</li>
+                        {{/unless}}
+                        {{/each}}
+                    </ul>
+                    {{/if}}
+                    {{#each highlights}}
+                    {{#if (isTechLine this)}}
+                    <p class="tech-line">{{this}}</p>
+                    {{/if}}
+                    {{/each}}
+                </article>
+                {{/each}}
+            </section>
+            {{/if}}
+
+            {{#if projects}}
+            <section class="main-section">
+                <h2><span class="section-bracket">[</span>{{labels.projects}}<span class="section-bracket">]</span></h2>
+                {{#each projects}}
+                <article class="entry">
+                    <div class="entry-head">
+                        <div>
+                            <h3>{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{name}}</a>{{else}}{{name}}{{/if}}</h3>
+                            {{#if description}}
+                            <p class="entry-sub">{{description}}</p>
+                            {{/if}}
+                        </div>
+                        <time>{{formatDateRange startDate endDate}}</time>
+                    </div>
+                    {{#if highlights}}
+                    <ul>
+                        {{#each highlights}}
+                        {{#unless (isTechLine this)}}
+                        <li>{{{highlightHtml this}}}</li>
+                        {{/unless}}
+                        {{/each}}
+                    </ul>
+                    {{/if}}
+                </article>
+                {{/each}}
+            </section>
+            {{/if}}
+        </main>
+    </div>
+</body>
+</html>
