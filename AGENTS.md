@@ -18,7 +18,7 @@ npm run build                    # → dist/
 | App | `public/generator.js`, `public/form-editor.js`, `lib/resume-form.js` |
 | Shell | `public/shell.js`, `public/theme.js`, `public/confirm-dialog.js` |
 | Rendu | `lib/render.js`, `lib/helpers.js`, `lib/validate.js` |
-| Templates | `templates/{id}.hbs` + `{id}.css`, registre `lib/templates.js` |
+| Templates | `templates/{id}/` (`template.hbs`, `styles.css`, `manifest.json` optionnel) ; catalogue `templates/manifest.json` généré |
 | i18n | `i18n/fr.json`, `en.json`, `faq-*.json`, `guide-*.json` |
 | Build | `build.mjs`, `config/site.json` |
 
@@ -31,7 +31,7 @@ Pages : `index.html` (`generator`), `create-template.html` (`guide`), `faq.html`
 1. Scope minimal, patterns existants (modules ES, imports relatifs).
 2. Chaîne UI visible → clé dans `fr.json` **et** `en.json` (`tool.*`).
 3. Confirmations destructives → `confirm-dialog.js`, pas `window.confirm()`.
-4. Nouveau template → `.hbs` + `.css` + entrée `lib/templates.js`.
+4. Nouveau template → dossier `templates/{id}/` uniquement ; `npm run preview` / `build` régénère `templates/manifest.json`.
 5. Nouvelle page → `data-page` sur `<body>`, `PAGE_IDS` dans `shell.js`.
 6. Logique Handlebars partagée → `lib/helpers.js`, pas de duplication client/Node.
 
@@ -39,7 +39,7 @@ Pages : `index.html` (`generator`), `create-template.html` (`guide`), `faq.html`
 
 ## Build & hors scope
 
-`build.mjs` copie le statique, régénère `data/manifest.json`, filtre `data/` à `example.json`. Déployer `dist/` uniquement.
+`build.mjs` copie le statique, régénère `data/manifest.json` et `templates/manifest.json`, filtre `data/` à `example.json`. Déployer `dist/` uniquement.
 
 CV personnels (`data/resume-*.json`) → repo `avysel.github.io/resume/` (`build-personal.mjs`, sibling `../cv-generator/`). Ne pas ajouter de données perso ni `BUILD_TARGETS` ici.
 

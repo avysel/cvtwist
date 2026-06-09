@@ -8,8 +8,10 @@ import { htmlForDisplay } from '../lib/display-html.js';
 import { createConfirmDialog } from './confirm-dialog.js';
 import { createFormEditor } from './form-editor.js';
 import {
-  TEMPLATES,
+  TEMPLATE_CSS,
+  TEMPLATE_HBS,
   getTemplate,
+  loadTemplateCatalog,
 } from '../lib/templates.js';
 
 const DRAFT_KEY = 'cv-generator-draft';
@@ -21,12 +23,12 @@ export async function loadSiteConfig() {
   return res.json();
 }
 
-async function loadTemplateAssets(templateId) {
-  const def = getTemplate(templateId);
+async function loadTemplateAssets(templateId, templates) {
+  const def = getTemplate(templates, templateId);
   if (!def) throw new Error(`Unknown template: ${templateId}`);
   const [hbsRes, cssRes] = await Promise.all([
-    fetch(`templates/${def.hbs}`),
-    fetch(`templates/${def.css}`),
+    fetch(`templates/${templateId}/${TEMPLATE_HBS}`),
+    fetch(`templates/${templateId}/${TEMPLATE_CSS}`),
   ]);
   if (!hbsRes.ok || !cssRes.ok) throw new Error('Could not load template');
   return {
@@ -63,6 +65,7 @@ export function createGenerator(Handlebars, elements, siteConfig) {
 
   let labels = {};
   let locale = siteConfig.defaultLocale;
+  let templates = [];
   let compiledTemplate = null;
   let styles = '';
   let lastHtml = '';
@@ -225,7 +228,7 @@ export function createGenerator(Handlebars, elements, siteConfig) {
   }
 
   async function ensureTemplate(templateId) {
-    const assets = await loadTemplateAssets(templateId);
+    const assets = await loadTemplateAssets(templateId, templates);
     styles = assets.styles;
     compiledTemplate = Handlebars.compile(assets.source);
   }
@@ -268,7 +271,7 @@ export function createGenerator(Handlebars, elements, siteConfig) {
 
   function populateTemplateSelect() {
     templateSelect.replaceChildren();
-    for (const t of TEMPLATES) {
+    for (const t of templates) {
       const option = document.createElement('option');
       option.value = t.id;
       option.textContent = t.name;
@@ -292,6 +295,8 @@ export function createGenerator(Handlebars, elements, siteConfig) {
   editorModeJsonBtn?.addEventListener('click', () => setEditorMode('json'));
 
   async function init(initialLocale) {
+    templates = await loadTemplateCatalog();
+    if (!templates.length) throw new Error('No templates found');
     populateTemplateSelect();
     await loadLabels(initialLocale);
     await ensureTemplate(templateSelect.value);

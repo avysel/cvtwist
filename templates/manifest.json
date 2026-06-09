@@ -1,0 +1,16 @@
+{
+  "templates": [
+    {
+      "id": "classic",
+      "name": "Classic"
+    },
+    {
+      "id": "modern",
+      "name": "Modern"
+    },
+    {
+      "id": "short",
+      "name": "Sidebar"
+    }
+  ]
+}

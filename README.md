@@ -16,7 +16,7 @@ Public resume generator: paste your JSON Resume, pick a template, download HTML 
 | Folder | Role |
 |--------|------|
 | `data/example.json` | Anonymous sample (only JSON published in `dist/`) |
-| `templates/` | Handlebars layout (`short.hbs` + CSS) |
+| `templates/` | One folder per layout (`{id}/template.hbs`, `styles.css`, optional `manifest.json`) |
 | `i18n/` | UI labels (`tool.*`) + CV section labels |
 | `config/site.json` | Title, footer links, defaults |
 | `public/shell.js` | Shared header / footer (locale, theme, nav) |
