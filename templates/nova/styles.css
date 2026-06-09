@@ -14,8 +14,8 @@
     --glow: rgba(34, 211, 238, 0.35);
     --font: 'Space Grotesk', system-ui, sans-serif;
     --mono: 'JetBrains Mono', ui-monospace, monospace;
-    --page-margin-x: 12mm;
-    --page-margin-y: 12mm;
+    --inner-x: 12mm;
+    --inner-y: 14mm;
     --rail-width: 68mm;
 }
 
@@ -60,7 +60,7 @@ body {
 /* Left rail */
 .rail {
     position: relative;
-    padding: var(--page-margin-y) 5mm var(--page-margin-y) var(--page-margin-x);
+    padding: var(--inner-y) 5mm var(--inner-y) var(--inner-x);
     background: var(--bg-panel);
     border-right: 1px solid var(--border);
     print-color-adjust: exact;
@@ -245,7 +245,7 @@ body {
 
 /* Main column */
 .main {
-    padding: var(--page-margin-y) var(--page-margin-x) var(--page-margin-y) 6mm;
+    padding: var(--inner-y) var(--inner-x) var(--inner-y) 6mm;
 }
 
 .main-section {
@@ -353,8 +353,39 @@ a {
 }
 
 @media print {
-    body {
-        background: var(--bg);
+    html,
+    body,
+    .resume,
+    .main,
+    .rail,
+    .entry {
+        background: #fff !important;
+        color: var(--text);
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    html,
+    body,
+    .resume {
+        min-height: auto;
+    }
+
+    .identity h1 {
+        -webkit-text-fill-color: var(--text);
+        background: none;
+    }
+
+    .pill {
+        background: #f1f5f9;
+        color: var(--text);
+        border-color: #e2e8f0;
+    }
+
+    .entry-head time {
+        background: #f1f5f9;
+        color: var(--text-muted);
+        border-color: #e2e8f0;
     }
 
     .rail,
@@ -363,10 +394,23 @@ a {
         -webkit-print-color-adjust: exact;
     }
 
-    .entry,
     .main-section,
     .rail-section {
-        page-break-inside: avoid;
+        break-inside: auto;
+        page-break-inside: auto;
+    }
+
+    .entry {
+        break-inside: auto;
+        page-break-inside: auto;
+        orphans: 2;
+        widows: 2;
+    }
+
+    .main-section h2,
+    .entry-head {
+        break-after: avoid;
+        page-break-after: avoid;
     }
 
     a[href]::after {
@@ -382,7 +426,7 @@ a {
     .rail {
         border-right: none;
         border-bottom: 1px solid var(--border);
-        padding: var(--page-margin-y) var(--page-margin-x);
+        padding: var(--inner-y) var(--inner-x);
     }
 
     .rail-glow {
@@ -390,7 +434,7 @@ a {
     }
 
     .main {
-        padding: var(--page-margin-y) var(--page-margin-x);
+        padding: var(--inner-y) var(--inner-x);
     }
 
     .entry-head {

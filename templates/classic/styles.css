@@ -7,8 +7,8 @@
     --paper: #fffef9;
     --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
     --font-sans: 'Source Sans 3', 'Segoe UI', sans-serif;
-    --page-margin-x: 16mm;
-    --page-margin-y: 18mm;
+    --inner-x: 16mm;
+    --inner-y: 14mm;
 }
 
 * {
@@ -42,14 +42,14 @@ body {
     margin: 0;
     min-height: 297mm;
     box-sizing: border-box;
-    padding: var(--page-margin-y) var(--page-margin-x);
+    padding: 0;
     background: var(--paper);
 }
 
 /* Header */
 .resume-header {
     text-align: center;
-    padding-bottom: 1.25rem;
+    padding: var(--inner-y) var(--inner-x) 1.25rem;
     margin-bottom: 1.5rem;
     border-bottom: 3px double var(--accent);
 }
@@ -98,6 +98,8 @@ body {
 /* Sections */
 .resume-section {
     margin-bottom: 1.35rem;
+    padding-left: var(--inner-x);
+    padding-right: var(--inner-x);
 }
 
 .resume-section h2 {
@@ -198,6 +200,13 @@ body {
     grid-template-columns: 1fr 1fr;
     gap: 1.5rem;
     align-items: start;
+    padding: 0 var(--inner-x) var(--inner-y);
+}
+
+.resume-grid .resume-section {
+    padding-left: 0;
+    padding-right: 0;
+    margin-bottom: 0;
 }
 
 .skill-block {
@@ -255,17 +264,35 @@ a {
 }
 
 @media print {
+    html,
     body {
-        background: white;
+        min-height: auto;
+        background: #fff !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
     }
 
     .resume {
         min-height: auto;
+        background: #fff !important;
     }
 
-    .timeline-item,
     .resume-section {
-        page-break-inside: avoid;
+        break-inside: auto;
+        page-break-inside: auto;
+    }
+
+    .timeline-item {
+        break-inside: auto;
+        page-break-inside: auto;
+        orphans: 2;
+        widows: 2;
+    }
+
+    .resume-section h2,
+    .timeline-body h3 {
+        break-after: avoid;
+        page-break-after: avoid;
     }
 
     a[href]::after {

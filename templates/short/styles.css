@@ -19,6 +19,9 @@
             /* Spacing - Tighter for 1 page */
             --spacing-section: 1em;
             --spacing-item: 0.5em;
+            --inner-y: 14mm;
+            --inner-x-sidebar: 12mm;
+            --inner-x-main: 14mm;
         }
         
         * {
@@ -59,7 +62,7 @@
             width: 33.333%;
             background: var(--color-bg-dark);
             color: var(--color-text-light);
-            padding: 2em 1.5em;
+            padding: var(--inner-y) var(--inner-x-sidebar);
         }
 
         .sidebar header {
@@ -74,7 +77,7 @@
         .main-content {
             width: 66.666%;
             background: var(--color-bg);
-            padding: 2em 2em;
+            padding: var(--inner-y) var(--inner-x-main);
         }
         
         /* Header in sidebar */
@@ -411,11 +414,19 @@
             html, body {
                 margin: 0;
                 padding: 0;
+                min-height: auto;
+                background: #fff !important;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
             }
             
             body {
                 font-size: 9.5pt;
-                background: white;
+            }
+
+            .resume-wrapper,
+            .main-content {
+                background: #fff !important;
             }
             
             .resume-wrapper {
@@ -424,6 +435,7 @@
                 flex-wrap: nowrap !important;
                 width: 100%;
                 margin: 0;
+                min-height: auto;
             }
             
             .sidebar {
@@ -434,7 +446,7 @@
                 float: none !important;
                 background: var(--color-bg-dark);
                 color: var(--color-text-light);
-                padding: 2em 1.5em;
+                padding: var(--inner-y) var(--inner-x-sidebar);
                 print-color-adjust: exact;
                 -webkit-print-color-adjust: exact;
             }
@@ -446,30 +458,15 @@
                 min-width: 66.666% !important;
                 float: none !important;
                 background: var(--color-bg);
-                padding: 2em 2em;
+                padding: var(--inner-y) var(--inner-x-main);
             }
             
             .no-print {
                 display: none !important;
             }
             
-            /* Show URLs in print */
-            a[href]:after {
-                content: " (" attr(href) ")";
-                font-size: 7.5pt;
-                color: var(--color-text-muted);
-                font-weight: normal;
-            }
-            
-            /* URLs in sidebar should be white for visibility */
-            .sidebar a[href]:after {
-                color: var(--color-text-light) !important;
-            }
-            
-            /* Allow sections to break across pages, but avoid breaking articles */
-            .main-content section {
-                page-break-inside: auto;
-                page-break-after: auto;
+            a[href]::after {
+                content: none !important;
             }
             
             .sidebar header {
@@ -492,9 +489,24 @@
                 page-break-before: avoid !important;
             }
             
+            .main-content section {
+                break-inside: auto;
+                page-break-inside: auto;
+                margin-bottom: 0.75em;
+            }
+
+            .profile-section,
+            .main-content h2,
+            .experience-header {
+                break-after: avoid;
+                page-break-after: avoid;
+            }
+
             article {
-                page-break-inside: avoid;
-                page-break-after: auto;
+                break-inside: auto;
+                page-break-inside: auto;
+                orphans: 2;
+                widows: 2;
             }
             
             /* Reduce spacing in sidebar for print to fit more content on page 1 */
@@ -520,10 +532,6 @@
             
             .sidebar .language-item {
                 margin-bottom: 0.35em;
-            }
-            
-            .main-content section {
-                margin-bottom: 0.75em;
             }
             
             .main-content header {

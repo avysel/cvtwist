@@ -54,20 +54,22 @@
                         </div>
                         <time>{{formatDateRange startDate endDate}}</time>
                     </div>
-                    {{#if highlights}}
-                    <ul>
+                    <div class="entry-body">
+                        {{#if highlights}}
+                        <ul>
+                            {{#each highlights}}
+                            {{#unless (isTechLine this)}}
+                            <li>{{{highlightHtml this}}}</li>
+                            {{/unless}}
+                            {{/each}}
+                        </ul>
+                        {{/if}}
                         {{#each highlights}}
-                        {{#unless (isTechLine this)}}
-                        <li>{{{highlightHtml this}}}</li>
-                        {{/unless}}
+                        {{#if (isTechLine this)}}
+                        <p class="tech-line">{{this}}</p>
+                        {{/if}}
                         {{/each}}
-                    </ul>
-                    {{/if}}
-                    {{#each highlights}}
-                    {{#if (isTechLine this)}}
-                    <p class="tech-line">{{this}}</p>
-                    {{/if}}
-                    {{/each}}
+                    </div>
                 </article>
                 {{/each}}
             </section>
@@ -88,13 +90,15 @@
                         <time>{{formatDateRange startDate endDate}}</time>
                     </div>
                     {{#if highlights}}
-                    <ul>
-                        {{#each highlights}}
-                        {{#unless (isTechLine this)}}
-                        <li>{{{highlightHtml this}}}</li>
-                        {{/unless}}
-                        {{/each}}
-                    </ul>
+                    <div class="entry-body">
+                        <ul>
+                            {{#each highlights}}
+                            {{#unless (isTechLine this)}}
+                            <li>{{{highlightHtml this}}}</li>
+                            {{/unless}}
+                            {{/each}}
+                        </ul>
+                    </div>
                     {{/if}}
                 </article>
                 {{/each}}

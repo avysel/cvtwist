@@ -24,6 +24,8 @@
     "downloadJsonTitle": "Download JSON file",
     "displayHtml": "Display HTML",
     "printPdf": "Print / PDF",
+    "printConfirm": "For a clean PDF, uncheck \"Headers and footers\" in the print dialog (hides the URL and page numbers), then choose \"Save as PDF\".",
+    "printConfirmOk": "Print",
     "editorLabelPrefix": "Data in ",
     "editorLabelLink": "JSON Resume",
     "editorLabelSuffix": " format",

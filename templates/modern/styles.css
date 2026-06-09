@@ -9,9 +9,10 @@
     --accent-soft: #ffedd5;
     --border: #e2e8f0;
     --font: 'Outfit', system-ui, sans-serif;
-    --page-margin-x: 14mm;
-    --page-margin-y: 0;
-    --body-padding-y: 14mm;
+    --inner-x: 14mm;
+    --inner-y: 14mm;
+    --page-text-y: 3mm;
+    --entry-bar: 3px;
 }
 
 * {
@@ -52,7 +53,7 @@ body {
 .hero {
     background: var(--hero-bg);
     color: var(--hero-text);
-    padding: 10mm var(--page-margin-x);
+    padding: var(--inner-y) var(--inner-x);
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
 }
@@ -99,7 +100,7 @@ body {
 /* Body */
 .resume-body {
     flex: 1;
-    padding: var(--body-padding-y) var(--page-margin-x);
+    padding: var(--inner-y) var(--inner-x);
 }
 
 section {
@@ -125,9 +126,22 @@ section h2 {
 
 /* Entries */
 .entry {
+    position: relative;
     margin-bottom: 0.85rem;
-    padding-left: 0.65rem;
-    border-left: 3px solid var(--accent);
+    padding-left: calc(var(--entry-bar) + 0.85rem);
+    border-left: none;
+}
+
+.entry::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: var(--entry-bar);
+    background: var(--accent);
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
 }
 
 .entry:last-child {
@@ -170,6 +184,10 @@ section h2 {
     white-space: nowrap;
     flex-shrink: 0;
     padding-top: 0.15rem;
+}
+
+.entry-body {
+    padding-left: 0;
 }
 
 .entry ul {
@@ -295,14 +313,82 @@ a {
 }
 
 @media print {
+    @page {
+        margin: var(--page-text-y) 0;
+    }
+
+    @page:first {
+        margin-top: 0;
+    }
+
+    html,
+    body {
+        min-height: auto;
+        background: #fff !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    .resume {
+        display: block;
+        min-height: auto;
+        background: #fff !important;
+    }
+
+    .resume-body {
+        min-height: auto;
+        padding-top: 0;
+        padding-bottom: 0;
+        background: #fff !important;
+    }
+
+    .resume-body > section:first-child {
+        padding-top: var(--inner-y);
+    }
+
     .hero {
         print-color-adjust: exact;
         -webkit-print-color-adjust: exact;
     }
 
-    .entry,
     section {
-        page-break-inside: avoid;
+        break-inside: auto;
+        page-break-inside: auto;
+    }
+
+    .entry {
+        break-inside: auto;
+        page-break-inside: auto;
+        orphans: 2;
+        widows: 2;
+    }
+
+    .entry::before {
+        top: calc(-1 * var(--page-text-y));
+        bottom: calc(-1 * var(--page-text-y));
+    }
+
+    .entry-head {
+        break-after: avoid;
+        page-break-after: avoid;
+        padding-top: 1mm;
+        padding-bottom: 0.5mm;
+    }
+
+    .entry-body {
+        break-inside: auto;
+        page-break-inside: auto;
+        padding-bottom: 1mm;
+    }
+
+    .tech-line {
+        break-before: avoid;
+        page-break-before: avoid;
+    }
+
+    section h2 {
+        break-after: avoid;
+        page-break-after: avoid;
     }
 
     a[href]::after {

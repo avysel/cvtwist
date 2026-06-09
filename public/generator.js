@@ -2,6 +2,7 @@ import {
   registerHandlebarsHelpers,
   buildRenderContext,
 } from '../lib/helpers.js';
+import { injectPrintUtilities } from '../lib/print-utils.js';
 import { parseResumeJson } from '../lib/validate.js';
 import { normalizeResume } from '../lib/resume-form.js';
 import { htmlForDisplay } from '../lib/display-html.js';
@@ -205,12 +206,12 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     updateModeToggle();
   }
 
-  function confirmAction(message) {
+  function confirmAction(message, buttonLabels = {}) {
     if (!confirmDialog) return Promise.resolve(window.confirm(message));
     const t = labels.tool || {};
     return confirmDialog.show(message, {
-      confirm: t.confirmOk || 'Continue',
-      cancel: t.confirmCancel || 'Cancel',
+      confirm: buttonLabels.confirm || t.confirmOk || 'Continue',
+      cancel: buttonLabels.cancel || t.confirmCancel || 'Cancel',
     });
   }
 
@@ -253,7 +254,7 @@ export function createGenerator(Handlebars, elements, siteConfig) {
         jsonInput.value = JSON.stringify(resume, null, 2);
       }
       const context = buildRenderContext(resume, locale, labels, styles);
-      lastHtml = compiledTemplate(context);
+      lastHtml = injectPrintUtilities(compiledTemplate(context));
       previewFrame.srcdoc = lastHtml;
       localStorage.setItem(DRAFT_KEY, jsonInput.value);
       requestAnimationFrame(resizePreviewFrame);
@@ -438,10 +439,33 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     setTimeout(() => URL.revokeObjectURL(url), 60_000);
   });
 
-  printPdfBtn.addEventListener('click', () => {
+  printPdfBtn.addEventListener('click', async () => {
     if (!lastHtml || !previewFrame?.contentWindow) return;
     clearError();
+
+    const t = labels.tool || {};
+    const message = t.printConfirm
+      || 'Uncheck "Headers and footers" in the print dialog to hide the URL and page numbers, then choose "Save as PDF".';
+    if (!(await confirmAction(message, { confirm: t.printConfirmOk || t.printPdf || 'Print' }))) {
+      return;
+    }
+
     const printWindow = previewFrame.contentWindow;
+    const doc = previewFrame.contentDocument;
+    if (!doc) return;
+
+    const previousTitle = doc.title;
+    doc.title = '\u00A0';
+
+    if (doc.fonts?.ready) {
+      await doc.fonts.ready;
+    }
+
+    const restoreTitle = () => {
+      doc.title = previousTitle;
+    };
+    printWindow.addEventListener('afterprint', restoreTitle, { once: true });
+
     printWindow.focus();
     printWindow.print();
   });
