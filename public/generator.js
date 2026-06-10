@@ -443,13 +443,6 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     if (!lastHtml || !previewFrame?.contentWindow) return;
     clearError();
 
-    const t = labels.tool || {};
-    const message = t.printConfirm
-      || 'Uncheck "Headers and footers" in the print dialog to hide the URL and page numbers, then choose "Save as PDF".';
-    if (!(await confirmAction(message, { confirm: t.printConfirmOk || t.printPdf || 'Print' }))) {
-      return;
-    }
-
     const printWindow = previewFrame.contentWindow;
     const doc = previewFrame.contentDocument;
     if (!doc) return;

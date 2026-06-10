@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{basics.name}} - CV</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>{{{styles}}}</style>
+</head>
+<body>
+    <div class="resume">
+        <div class="bubbles" aria-hidden="true">
+            <span class="bubble bubble-1"></span>
+            <span class="bubble bubble-2"></span>
+            <span class="bubble bubble-3"></span>
+            <span class="bubble bubble-4"></span>
+            <span class="bubble bubble-5"></span>
+            <span class="bubble bubble-6"></span>
+        </div>
+
+        <header class="zone zone-hero">
+            <p class="hero-tag">✦ cosmic resume ✦</p>
+            <h1>{{basics.name}}</h1>
+            {{#if basics.label}}
+            <p class="hero-label">{{basics.label}}</p>
+            {{/if}}
+            <ul class="hero-contact">
+                {{#if basics.email}}
+                <li><a href="mailto:{{basics.email}}">{{basics.email}}</a></li>
+                {{/if}}
+                {{#if basics.phone}}
+                <li><a href="tel:{{basics.phone}}">{{basics.phone}}</a></li>
+                {{/if}}
+                {{#if basics.location}}
+                <li>{{locationLine basics.location}}</li>
+                {{/if}}
+                {{#each basics.profiles}}
+                <li><a href="{{url}}" target="_blank" rel="noopener noreferrer">{{network}}</a></li>
+                {{/each}}
+            </ul>
+        </header>
+
+        <main class="main">
+            {{#if basics.summary}}
+            <section class="zone zone-violet">
+                <h2><span class="title-bubble">{{labels.profile}}</span></h2>
+                <p class="summary">{{basics.summary}}</p>
+            </section>
+            {{/if}}
+
+            {{#if work}}
+            <section class="zone zone-cyan">
+                <h2><span class="title-bubble">{{labels.experience}}</span></h2>
+                {{#each work}}
+                <article class="bubble-card">
+                    <div class="bubble-card-head">
+                        <div>
+                            <h3>{{position}}</h3>
+                            <p class="bubble-sub">{{companyLine name summary}}</p>
+                        </div>
+                        <time class="date-bubble">{{formatDateRange startDate endDate}}</time>
+                    </div>
+                    {{#if highlights}}
+                    <ul>
+                        {{#each highlights}}
+                        {{#unless (isTechLine this)}}
+                        <li>{{{highlightHtml this}}}</li>
+                        {{/unless}}
+                        {{/each}}
+                    </ul>
+                    {{/if}}
+                    {{#each highlights}}
+                    {{#if (isTechLine this)}}
+                    <p class="tech-line">{{this}}</p>
+                    {{/if}}
+                    {{/each}}
+                </article>
+                {{/each}}
+            </section>
+            {{/if}}
+
+            {{#if projects}}
+            <section class="zone zone-yellow">
+                <h2><span class="title-bubble">{{labels.projects}}</span></h2>
+                {{#each projects}}
+                <article class="bubble-card">
+                    <div class="bubble-card-head">
+                        <div>
+                            <h3>{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{name}}</a>{{else}}{{name}}{{/if}}</h3>
+                            {{#if description}}
+                            <p class="bubble-sub">{{description}}</p>
+                            {{/if}}
+                        </div>
+                        <time class="date-bubble">{{formatDateRange startDate endDate}}</time>
+                    </div>
+                    {{#if highlights}}
+                    <ul>
+                        {{#each highlights}}
+                        {{#unless (isTechLine this)}}
+                        <li>{{{highlightHtml this}}}</li>
+                        {{/unless}}
+                        {{/each}}
+                    </ul>
+                    {{/if}}
+                </article>
+                {{/each}}
+            </section>
+            {{/if}}
+
+            {{#if skills}}
+            <section class="zone zone-lime">
+                <h2><span class="title-bubble">{{labels.skills}}</span></h2>
+                {{#each skills}}
+                <div class="skill-zone">
+                    <h3>{{name}}</h3>
+                    <div class="skill-chips">
+                        {{#each keywords}}
+                        {{{skillPill this}}}
+                        {{/each}}
+                    </div>
+                </div>
+                {{/each}}
+            </section>
+            {{/if}}
+
+            <div class="footer-duo">
+                {{#if education}}
+                <section class="zone zone-orange zone-half">
+                    <h2><span class="title-bubble">{{labels.education}}</span></h2>
+                    {{#each education}}
+                    <div class="mini-bubble">
+                        <h3>{{educationTitle this}}</h3>
+                        <p>{{educationSchool this}}</p>
+                    </div>
+                    {{/each}}
+                </section>
+                {{/if}}
+
+                {{#if languages}}
+                <section class="zone zone-magenta zone-half">
+                    <h2><span class="title-bubble">{{labels.languages}}</span></h2>
+                    <ul class="lang-list">
+                        {{#each languages}}
+                        <li><span>{{language}}</span><span>{{fluency}}</span></li>
+                        {{/each}}
+                    </ul>
+                </section>
+                {{/if}}
+            </div>
+        </main>
+    </div>
+</body>
+</html>

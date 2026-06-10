@@ -21,6 +21,10 @@
       "name": "Nova"
     },
     {
+      "id": "psyche",
+      "name": "Psychedelic"
+    },
+    {
       "id": "short",
       "name": "Sidebar"
     }

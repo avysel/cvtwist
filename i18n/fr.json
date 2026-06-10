@@ -24,8 +24,6 @@
     "downloadJsonTitle": "Télécharger le JSON",
     "displayHtml": "Afficher HTML",
     "printPdf": "Imprimer / PDF",
-    "printConfirm": "Pour un PDF propre, décochez « En-têtes et pieds de page » dans la fenêtre d'impression (masque l'URL et la pagination), puis choisissez « Enregistrer au format PDF ».",
-    "printConfirmOk": "Imprimer",
     "editorLabelPrefix": "Données, au format ",
     "editorLabelLink": "JSON Resume",
     "editorLabelSuffix": "",
