@@ -1,6 +1,7 @@
 {
   "title": "CV Generator",
   "tagline": "JSON Resume → HTML → PDF",
+  "siteUrl": "https://cvgen.bluemossa.com",
   "defaultLocale": "fr",
   "defaultTemplate": "default",
   "exampleData": "data/example.json",

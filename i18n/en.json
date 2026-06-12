@@ -1,7 +1,8 @@
 {
   "tool": {
     "pageTitle": "Editor · CV Generator",
-    "homePageTitle": "CV Generator · JSON Resume → PDF",
+    "homePageTitle": "Free resume generator · JSON Resume → PDF",
+    "seoDescription": "Free JSON Resume CV generator. Multiple templates, live preview, one-click PDF export — no account, your data stays in your browser.",
     "navTitle": "CV Generator",
     "navTagline": "JSON Resume → HTML → PDF",
     "template": "Template",
@@ -74,6 +75,7 @@
     "formModeForm": "Form",
     "formModeJson": "JSON",
     "editorLoading": "Loading…",
+    "templateLoading": "Switching template…",
     "formSwitchError": "Invalid JSON : fix the JSON before switching to form view.",
     "form": {
       "sectionBasics": "Identity",

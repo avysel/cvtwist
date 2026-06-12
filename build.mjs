@@ -3,6 +3,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { generateDataManifest } from './lib/manifest.mjs';
 import { generateTemplateManifest } from './lib/template-manifest.mjs';
+import { generateSeoFiles } from './lib/seo.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -44,6 +45,7 @@ async function main() {
   await rm(distDir, { recursive: true, force: true });
   await mkdir(distDir, { recursive: true });
   await copyStaticSite(distDir);
+  await generateSeoFiles(__dirname, distDir);
   console.log('✓ static site → dist/');
 }
 

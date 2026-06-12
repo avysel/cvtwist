@@ -1,12 +1,11 @@
 import { localeHref } from './shell.js';
+import { applySeo } from './seo.js';
 
 const FOCUS_KEY = 'cv-generator-app-focus';
 
 export function applyLandingI18n(labels, locale, siteConfig = {}) {
   const t = labels.tool || {};
   const schemaUrl = siteConfig.links?.jsonResume || 'https://jsonresume.org/schema';
-
-  document.title = t.homePageTitle || t.pageTitle || t.navTitle || 'CV Generator';
 
   const heroTitle = document.getElementById('hero-title');
   if (heroTitle) heroTitle.textContent = t.heroTitle || 'Free resume generator';
@@ -53,15 +52,20 @@ export function applyLandingI18n(labels, locale, siteConfig = {}) {
   const heroBenefits = document.getElementById('hero-benefits');
   if (heroBenefits) {
     const benefits = Array.isArray(t.heroBenefits) ? t.heroBenefits : [];
-    heroBenefits.replaceChildren(
-      ...benefits.map((item) => {
-        const label = typeof item === 'string' ? item : (item.title || '');
-        const li = document.createElement('li');
+    const existing = [...heroBenefits.querySelectorAll('li')];
+    benefits.forEach((item, index) => {
+      const label = typeof item === 'string' ? item : (item.title || '');
+      let li = existing[index];
+      if (!li) {
+        li = document.createElement('li');
         li.className = 'hero-benefits__pill';
-        li.textContent = label;
-        return li;
-      }),
-    );
+        heroBenefits.appendChild(li);
+      }
+      li.textContent = label;
+    });
+    while (existing.length > benefits.length) {
+      existing.pop()?.remove();
+    }
     if (t.heroBenefitsLabel) {
       heroBenefits.setAttribute('aria-label', t.heroBenefitsLabel);
     }
@@ -75,6 +79,14 @@ export function applyLandingI18n(labels, locale, siteConfig = {}) {
     ctaSecondary.textContent = t.heroCtaSecondary || 'Learn more';
     ctaSecondary.href = localeHref('faq.html', locale);
   }
+
+  applySeo({
+    siteConfig,
+    page: 'generator',
+    locale,
+    title: t.homePageTitle || t.pageTitle || t.navTitle || 'CV Generator',
+    description: t.seoDescription || t.heroLead,
+  });
 }
 
 function syncUrlFocus(inFocus) {

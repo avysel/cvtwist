@@ -78,10 +78,25 @@ body {
 
 .site-nav__brand-link {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.55rem;
   min-width: 0;
   color: inherit;
   text-decoration: none;
+}
+
+.site-nav__logo {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  display: block;
+}
+
+.site-nav__brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 
 .site-nav__brand-link:hover .site-nav__title {
@@ -497,6 +512,10 @@ body.app-focus .generator-main {
   display: none;
 }
 
+.editor-loading--preview {
+  background: color-mix(in srgb, var(--preview-canvas) 92%, transparent);
+}
+
 .editor-loading__spinner {
   width: 1.75rem;
   height: 1.75rem;
@@ -596,6 +615,7 @@ body.app-focus .generator-main {
 }
 
 .preview-scroll {
+  position: relative;
   flex: 1;
   overflow: auto;
   background: var(--preview-canvas);

@@ -60,6 +60,9 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     editorModeFormBtn,
     editorModeJsonBtn,
     previewFrame,
+    previewScrollEl,
+    previewLoadingEl,
+    previewLoadingLabel,
     errorEl,
     loadFileBtn,
     jsonFileInput,
@@ -76,6 +79,7 @@ export function createGenerator(Handlebars, elements, siteConfig) {
   let labels = {};
   let locale = siteConfig.defaultLocale;
   let templates = [];
+  let templateLoadGen = 0;
   let compiledTemplate = null;
   let styles = '';
   let lastHtml = '';
@@ -134,6 +138,10 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     return labels.tool?.editorLoading || 'Loading…';
   }
 
+  function templateLoadingMessage() {
+    return labels.tool?.templateLoading || labels.tool?.editorLoading || 'Loading…';
+  }
+
   function setEditorLoading(active) {
     if (!editorLoadingEl) return;
     editorLoadingEl.hidden = !active;
@@ -146,6 +154,19 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     }
     if (editorModeFormBtn) editorModeFormBtn.disabled = active;
     if (editorModeJsonBtn) editorModeJsonBtn.disabled = active;
+  }
+
+  function setPreviewLoading(active) {
+    if (!previewLoadingEl) return;
+    previewLoadingEl.hidden = !active;
+    previewLoadingEl.setAttribute('aria-hidden', active ? 'false' : 'true');
+    if (previewLoadingLabel) {
+      previewLoadingLabel.textContent = templateLoadingMessage();
+    }
+    if (previewScrollEl) {
+      previewScrollEl.setAttribute('aria-busy', active ? 'true' : 'false');
+    }
+    if (templateSelect) templateSelect.disabled = active;
   }
 
   function waitForPaint() {
@@ -264,6 +285,12 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     }
     formEditor.setLabels(t.form || {});
     updateModeToggle();
+    if (previewLoadingEl && !previewLoadingEl.hidden && previewLoadingLabel) {
+      previewLoadingLabel.textContent = templateLoadingMessage();
+    }
+    if (editorLoadingEl && !editorLoadingEl.hidden && editorLoadingLabel) {
+      editorLoadingLabel.textContent = editorLoadingMessage();
+    }
   }
 
   function confirmAction(message, buttonLabels = {}) {
@@ -422,7 +449,21 @@ export function createGenerator(Handlebars, elements, siteConfig) {
   }
 
   templateSelect.addEventListener('change', () => {
-    ensureTemplate(templateSelect.value).then(render).catch((e) => showError(e.message));
+    const templateId = templateSelect.value;
+    const gen = ++templateLoadGen;
+    setPreviewLoading(true);
+    ensureTemplate(templateId)
+      .then(() => {
+        if (gen !== templateLoadGen) return;
+        render();
+      })
+      .catch((e) => {
+        if (gen === templateLoadGen) showError(e.message);
+      })
+      .finally(() => {
+        if (gen !== templateLoadGen) return;
+        setPreviewLoading(false);
+      });
   });
 
   jsonInput.addEventListener('input', () => {

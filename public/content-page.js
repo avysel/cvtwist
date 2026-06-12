@@ -1,5 +1,12 @@
 import { mountShell } from './shell.js';
 import { loadSiteConfig } from './generator.js';
+import { applySeo, injectFaqJsonLd } from './seo.js';
+
+const PAGE_BY_BODY = {
+  faq: 'faq',
+  guide: 'guide',
+  linkedin: 'linkedin',
+};
 
 export async function initContentPage({ i18nKey, elementId }) {
   async function loadContent(locale) {
@@ -10,9 +17,21 @@ export async function initContentPage({ i18nKey, elementId }) {
 
   async function applyContent(locale) {
     const data = await loadContent(locale);
-    document.title = data.pageTitle;
     const el = document.getElementById(elementId);
     if (el) el.innerHTML = data.html;
+
+    const page = PAGE_BY_BODY[document.body.dataset.page] || i18nKey;
+    applySeo({
+      siteConfig,
+      page,
+      locale,
+      title: data.pageTitle,
+      description: data.seoDescription || data.pageTitle,
+    });
+
+    if (i18nKey === 'faq') {
+      injectFaqJsonLd(data.faqJsonLd);
+    }
   }
 
   function showError(error) {

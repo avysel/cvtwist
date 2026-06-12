@@ -383,11 +383,6 @@ a {
         widows: 2;
     }
 
-    .entry::before {
-        top: calc(-1 * var(--page-text-y));
-        bottom: calc(-1 * var(--page-text-y));
-    }
-
     .entry-head {
         break-after: avoid;
         page-break-after: avoid;

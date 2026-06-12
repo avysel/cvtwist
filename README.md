@@ -9,6 +9,7 @@ Public resume generator: paste your JSON Resume, pick a template, download HTML 
 | `/` (`index.html`) | Hero + editor (scroll) ; CTA or `#app` for fullscreen focus mode |
 | `/app.html` | Redirects to `/#app` (legacy URL) |
 | `/create-template.html` | Guide : create your own Handlebars + CSS template |
+| [`docs/create-template.md`](docs/create-template.md) | Same guide in Markdown (FR) for GitHub readers — [EN](docs/create-template.en.md) |
 | `/faq.html` | FAQ : usage, privacy, PDF export |
 | `/linkedin-import.html` | LinkedIn import : Chrome extension setup |
 | `/preview.html` | Redirects to `/` |
