@@ -45,8 +45,14 @@
             </div>
             <div class="editor-pane__views">
                 <div id="json-editor" class="json-editor">
-                    <button type="button" id="format-json" class="json-editor__format-btn pane-btn" title="Format JSON">Format</button>
-                    <textarea id="json-input" spellcheck="false"></textarea>
+                    <div class="json-editor__toolbar">
+                        <button type="button" id="copy-json" class="json-editor__toolbar-btn pane-btn" title="Copy JSON">Copy</button>
+                        <button type="button" id="format-json" class="json-editor__toolbar-btn pane-btn" title="Format JSON">Format</button>
+                    </div>
+                    <div class="json-editor__body">
+                        <div id="json-line-gutter" class="json-editor__gutter" aria-hidden="true"></div>
+                        <textarea id="json-input" spellcheck="false"></textarea>
+                    </div>
                 </div>
                 <div id="form-editor" hidden></div>
             </div>
@@ -101,6 +107,7 @@
                 confirmDialogEl: document.getElementById('confirm-dialog'),
                 templateSelect: document.getElementById('template-select'),
                 jsonInput: document.getElementById('json-input'),
+                jsonLineGutter: document.getElementById('json-line-gutter'),
                 jsonEditorEl: document.getElementById('json-editor'),
                 formEditorEl: document.getElementById('form-editor'),
                 editorModeFormBtn: document.getElementById('editor-mode-form'),
@@ -110,6 +117,7 @@
                 loadFileBtn: document.getElementById('load-file'),
                 jsonFileInput: document.getElementById('json-file-input'),
                 loadExampleBtn: document.getElementById('load-example'),
+                copyJsonBtn: document.getElementById('copy-json'),
                 formatJsonBtn: document.getElementById('format-json'),
                 downloadJsonBtn: document.getElementById('download-json'),
                 displayHtmlBtn: document.getElementById('display-html'),

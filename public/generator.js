@@ -8,6 +8,7 @@ import { normalizeResume } from '../lib/resume-form.js';
 import { htmlForDisplay } from '../lib/display-html.js';
 import { createConfirmDialog } from './confirm-dialog.js';
 import { createFormEditor } from './form-editor.js';
+import { attachJsonLineNumbers } from './json-line-numbers.js';
 import { IMPORT_URL_PARAM } from '../lib/import.js';
 import {
   TEMPLATE_CSS,
@@ -49,6 +50,7 @@ export function createGenerator(Handlebars, elements, siteConfig) {
   const {
     templateSelect,
     jsonInput,
+    jsonLineGutter,
     jsonEditorEl,
     formEditorEl,
     editorModeFormBtn,
@@ -58,6 +60,7 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     loadFileBtn,
     jsonFileInput,
     loadExampleBtn,
+    copyJsonBtn,
     formatJsonBtn,
     downloadJsonBtn,
     displayHtmlBtn,
@@ -82,6 +85,15 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     },
     confirmRemove: (message) => confirmAction(message),
   });
+
+  const refreshJsonLineNumbers = jsonInput && jsonLineGutter
+    ? attachJsonLineNumbers(jsonInput, jsonLineGutter)
+    : () => {};
+
+  function setJsonInput(value) {
+    jsonInput.value = value;
+    refreshJsonLineNumbers();
+  }
 
   function showError(message) {
     errorEl.textContent = message;
@@ -111,7 +123,7 @@ export function createGenerator(Handlebars, elements, siteConfig) {
   }
 
   function syncTextareaFromForm() {
-    jsonInput.value = JSON.stringify(formEditor.getResume(), null, 2);
+    setJsonInput(JSON.stringify(formEditor.getResume(), null, 2));
   }
 
   function applyEditorModeView() {
@@ -158,7 +170,7 @@ export function createGenerator(Handlebars, elements, siteConfig) {
 
   function applyResumeToEditors(data) {
     const normalized = normalizeResume(data);
-    jsonInput.value = JSON.stringify(normalized, null, 2);
+    setJsonInput(JSON.stringify(normalized, null, 2));
     if (editorMode === 'form') {
       formEditor.setResume(normalized);
     }
@@ -175,6 +187,10 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     if (loadExampleBtn) {
       loadExampleBtn.textContent = t.loadExample || 'Example';
       loadExampleBtn.title = t.loadExampleTitle || t.loadExample || 'Load example';
+    }
+    if (copyJsonBtn) {
+      copyJsonBtn.textContent = t.copyJson || 'Copy';
+      copyJsonBtn.title = t.copyJsonTitle || t.copyJson || 'Copy JSON to clipboard';
     }
     if (formatJsonBtn) {
       formatJsonBtn.textContent = t.formatJson || 'Format';
@@ -251,7 +267,7 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     try {
       const resume = getResumeData();
       if (editorMode === 'form') {
-        jsonInput.value = JSON.stringify(resume, null, 2);
+        setJsonInput(JSON.stringify(resume, null, 2));
       }
       const context = buildRenderContext(resume, locale, labels, styles);
       lastHtml = injectPrintUtilities(compiledTemplate(context));
@@ -335,7 +351,7 @@ export function createGenerator(Handlebars, elements, siteConfig) {
 
     const draft = localStorage.getItem(DRAFT_KEY);
     if (draft) {
-      jsonInput.value = draft;
+      setJsonInput(draft);
       if (editorMode === 'form') {
         if (!setEditorMode('form', { force: true })) {
           setEditorMode('json', { force: true });
@@ -395,10 +411,25 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     loadExample().catch((e) => showError(e.message));
   });
 
+  copyJsonBtn?.addEventListener('click', async () => {
+    const t = labels.tool || {};
+    try {
+      await navigator.clipboard.writeText(jsonInput.value);
+      clearError();
+      const label = copyJsonBtn.textContent;
+      copyJsonBtn.textContent = t.copyJsonCopied || 'Copied!';
+      setTimeout(() => {
+        copyJsonBtn.textContent = label;
+      }, 1500);
+    } catch {
+      showError(t.copyJsonError || 'Could not copy to clipboard');
+    }
+  });
+
   formatJsonBtn.addEventListener('click', () => {
     try {
       const resume = normalizeResume(parseResumeJson(jsonInput.value));
-      jsonInput.value = JSON.stringify(resume, null, 2);
+      setJsonInput(JSON.stringify(resume, null, 2));
       clearError();
     } catch (error) {
       showError(translateError(error));

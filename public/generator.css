@@ -299,13 +299,46 @@ body {
   display: none;
 }
 
-.json-editor__format-btn {
+.json-editor__toolbar {
   position: absolute;
   top: 0.45rem;
   right: 1.15rem;
   z-index: 1;
+  display: flex;
+  gap: 0.35rem;
+}
+
+.json-editor__toolbar-btn {
   background: var(--panel);
   box-shadow: 0 1px 4px rgb(15 23 42 / 12%);
+}
+
+.json-editor__body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.json-editor__gutter {
+  flex-shrink: 0;
+  overflow: hidden;
+  user-select: none;
+  pointer-events: none;
+  padding: 0.75rem 0 0.75rem 0.75rem;
+  border-right: 1px solid var(--border);
+  background: var(--editor-bg);
+  color: var(--muted);
+  font-family: 'SF Mono', 'Fira Code', monospace;
+  font-size: 12px;
+}
+
+.json-editor__gutter-block {
+  box-sizing: border-box;
+  padding-right: 0.45rem;
+  line-height: 1.5;
+  text-align: right;
+  overflow: hidden;
 }
 
 #json-input {
@@ -317,9 +350,13 @@ body {
   font-family: 'SF Mono', 'Fira Code', monospace;
   font-size: 12px;
   line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
   padding: 0.75rem;
-  padding-right: 4.75rem;
+  padding-right: 9rem;
   min-height: 0;
+  overflow: auto;
 }
 
 #json-input:focus { outline: none; }
