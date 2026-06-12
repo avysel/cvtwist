@@ -39,7 +39,7 @@
     "footerCreateTemplate": "Create a template",
     "footerFaq": "FAQ",
     "importConfirm": "Import this LinkedIn profile? Your current JSON will be replaced.",
-    "importError": "Import failed — invalid data.",
+    "importError": "Import failed : invalid data.",
     "footerSchema": "JSON Resume schema",
     "footerSource": "Source code",
     "popupBlocked": "Popup blocked. Allow popups to print.",
@@ -48,7 +48,7 @@
     "fileProtocolWarning": "Unavailable via file://. Run a local server: cd cv-generator && npm run preview",
     "formModeForm": "Form",
     "formModeJson": "JSON",
-    "formSwitchError": "Invalid JSON — fix the JSON before switching to form view.",
+    "formSwitchError": "Invalid JSON : fix the JSON before switching to form view.",
     "form": {
       "sectionBasics": "Identity",
       "sectionProfiles": "Online profiles",

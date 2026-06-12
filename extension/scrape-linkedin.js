@@ -43,7 +43,7 @@ function parsePartialDate(part) {
 
 function parseDateRange(raw) {
   if (!raw) return { startDate: '', endDate: '' };
-  const parts = raw.split(/[–—-]/).map((s) => s.trim());
+  const parts = raw.split(/[\u2013\u2014-]/).map((s) => s.trim());
   return {
     startDate: parsePartialDate(parts[0]),
     endDate: parsePartialDate(parts[1]),
@@ -96,7 +96,7 @@ function findNameFromDom() {
 
 function nameFromTitle() {
   const cleaned = document.title
-    .replace(/\s*[|\-–—]\s*LinkedIn.*$/i, '')
+    .replace(/\s*[|\-\u2013\u2014]\s*LinkedIn.*$/i, '')
     .trim();
   if (!cleaned || /^linkedin$/i.test(cleaned) || cleaned.length > 80) return '';
   return cleaned;
@@ -184,7 +184,7 @@ function parseWorkItem(item) {
 
   const company = companyFromItem(item, ps);
   const dateIndices = ps
-    .map((p, idx) => (/\d{4}/.test(p) && /-|–|present|présent|mos|yr/i.test(p) ? idx : -1))
+    .map((p, idx) => (/\d{4}/.test(p) && /[-\u2013]|present|présent|mos|yr/i.test(p) ? idx : -1))
     .filter((idx) => idx >= 0);
 
   const entries = [];
@@ -468,14 +468,14 @@ function scrapeLegacyProfile(hints) {
 
 async function scrapeProfile() {
   if (!document.querySelector('main') && !document.querySelector('[componentkey*="Topcard"]')) {
-    throw new Error('Profile page not loaded — wait for the page and try again.');
+    throw new Error('Profile page not loaded : wait for the page and try again.');
   }
 
   await preparePage();
 
   const hints = await findProfileHints();
   if (!hints?.name) {
-    throw new Error('Could not read profile name — scroll to the top of the profile and try again.');
+    throw new Error('Could not read profile name : scroll to the top of the profile and try again.');
   }
 
   if (isSduiProfile()) {

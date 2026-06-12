@@ -1,4 +1,4 @@
-# CV Generator — guide agent
+# CV Generator : guide agent
 
 Générateur public JSON Resume → HTML → PDF. **100 % client**, déployé via `dist/`.
 
@@ -24,7 +24,7 @@ npm run build                    # → dist/
 
 Templates : `default` (défaut), `short`, `classic`, `modern`, `formal`, `nova`, `psyche`. Locales : `fr`, `en`.
 
-Pages : `index.html` (`generator`), `linkedin-import.html` (`linkedin`), `create-template.html` (`guide`), `faq.html` (`faq`) — nav header + footer via `shell.js`. Extension Chrome : `extension/`.
+Pages : `index.html` (`generator`), `linkedin-import.html` (`linkedin`), `create-template.html` (`guide`), `faq.html` (`faq`) : nav header + footer via `shell.js`. Extension Chrome : `extension/`.
 
 ## Conventions
 

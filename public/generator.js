@@ -297,7 +297,7 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     if (!skipConfirm && !(await confirmAction(message))) return false;
     try {
       if (!data?.basics?.name) {
-        throw new Error(labels.tool?.importError || 'Import failed — invalid data.');
+        throw new Error(labels.tool?.importError || 'Import failed : invalid data.');
       }
       const resume = normalizeResume(data);
       applyResumeToEditors(resume);

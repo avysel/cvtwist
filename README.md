@@ -1,4 +1,4 @@
-# CV Generator — JSON Resume
+# CV Generator : JSON Resume
 
 Public resume generator: paste your JSON Resume, pick a template, download HTML or print to PDF. Everything runs in the browser.
 
@@ -6,10 +6,10 @@ Public resume generator: paste your JSON Resume, pick a template, download HTML 
 
 | URL | Role |
 |-----|------|
-| `/` (`index.html`) | Public generator — JSON editor + preview + export |
-| `/create-template.html` | Guide — create your own Handlebars + CSS template |
-| `/faq.html` | FAQ — usage, privacy, PDF export |
-| `/linkedin-import.html` | LinkedIn import — Chrome extension setup |
+| `/` (`index.html`) | Public generator : JSON editor + preview + export |
+| `/create-template.html` | Guide : create your own Handlebars + CSS template |
+| `/faq.html` | FAQ : usage, privacy, PDF export |
+| `/linkedin-import.html` | LinkedIn import : Chrome extension setup |
 | `/preview.html` | Redirects to `/` |
 
 ## Architecture
@@ -22,7 +22,7 @@ Public resume generator: paste your JSON Resume, pick a template, download HTML 
 | `config/site.json` | Title, footer links, defaults |
 | `public/shell.js` | Shared header / footer (locale, theme, nav) |
 | `public/generator.js` | Generator logic (client) |
-| `dist/` | Output of `npm run build` — deploy this folder |
+| `dist/` | Output of `npm run build` : deploy this folder |
 
 ## Development
 
@@ -50,7 +50,7 @@ Draft is saved in `localStorage`. No data is sent to a server.
 npm run build
 ```
 
-Publish `dist/` to GitHub Pages or Netlify. Only `data/example.json` is included — no personal data.
+Publish `dist/` to GitHub Pages or Netlify. Only `data/example.json` is included : no personal data.
 
 ## Editing workflow
 
