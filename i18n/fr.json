@@ -52,6 +52,7 @@
     "fileProtocolWarning": "Indisponible via file://. Lancez un serveur local : cd cv-generator && npm run preview",
     "formModeForm": "Formulaire",
     "formModeJson": "JSON",
+    "editorLoading": "Chargement…",
     "formSwitchError": "JSON invalide : corrigez le JSON avant de passer en formulaire.",
     "form": {
       "sectionBasics": "Identité",

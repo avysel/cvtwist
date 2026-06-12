@@ -287,6 +287,42 @@ body {
   color: white;
 }
 
+.editor-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  background: color-mix(in srgb, var(--editor-bg) 90%, transparent);
+}
+
+.editor-loading[hidden] {
+  display: none;
+}
+
+.editor-loading__spinner {
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: editor-loading-spin 0.7s linear infinite;
+}
+
+.editor-loading__label {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+@keyframes editor-loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .json-editor {
   position: relative;
   flex: 1;
@@ -541,4 +577,20 @@ body.confirm-dialog-open {
 
 .confirm-dialog__ok:hover {
   opacity: 0.92;
+}
+
+.ui-tooltip {
+  position: fixed;
+  z-index: 1000;
+  pointer-events: none;
+  padding: 0.3rem 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--bg);
+  background: var(--text);
+  border-radius: 6px;
+  max-width: min(16rem, calc(100vw - 1rem));
+  box-shadow: var(--paper-shadow);
+  white-space: normal;
 }

@@ -18,6 +18,7 @@ import {
   csvToArray,
   arrayToCsv,
 } from '../lib/resume-form.js';
+import { setTooltip } from './tooltip.js';
 
 function el(tag, className, children = []) {
   const node = document.createElement(tag);
@@ -84,7 +85,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
   function addBtn(label, onClick) {
     const btn = el('button', 'form-btn form-btn--add form-btn--icon', ['+']);
     btn.type = 'button';
-    btn.title = label;
+    setTooltip(btn, label);
     btn.setAttribute('aria-label', label);
     btn.addEventListener('click', onClick);
     return btn;
@@ -94,7 +95,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
     const btn = el('button', 'form-btn form-btn--remove form-btn--icon', ['−']);
     const ariaLabel = `${L('remove', 'Remove')}: ${itemTitle}`;
     btn.type = 'button';
-    btn.title = ariaLabel;
+    setTooltip(btn, ariaLabel);
     btn.setAttribute('aria-label', ariaLabel);
     btn.addEventListener('click', async () => {
       const message = L('removeConfirm', 'Remove "{name}"?').replace('{name}', itemTitle);

@@ -43,11 +43,15 @@
                     <button type="button" id="download-json" class="pane-btn">Download</button>
                 </div>
             </div>
-            <div class="editor-pane__views">
+            <div class="editor-pane__views" id="editor-views">
+                <div id="editor-loading" class="editor-loading" hidden aria-hidden="true" aria-live="polite">
+                    <span class="editor-loading__spinner" aria-hidden="true"></span>
+                    <span class="editor-loading__label" id="editor-loading-label">Loading…</span>
+                </div>
                 <div id="json-editor" class="json-editor">
                     <div class="json-editor__toolbar">
-                        <button type="button" id="copy-json" class="json-editor__toolbar-btn pane-btn" title="Copy JSON">Copy</button>
-                        <button type="button" id="format-json" class="json-editor__toolbar-btn pane-btn" title="Format JSON">Format</button>
+                        <button type="button" id="copy-json" class="json-editor__toolbar-btn pane-btn">Copy</button>
+                        <button type="button" id="format-json" class="json-editor__toolbar-btn pane-btn">Format</button>
                     </div>
                     <div class="json-editor__body">
                         <div id="json-line-gutter" class="json-editor__gutter" aria-hidden="true"></div>
@@ -109,6 +113,9 @@
                 jsonInput: document.getElementById('json-input'),
                 jsonLineGutter: document.getElementById('json-line-gutter'),
                 jsonEditorEl: document.getElementById('json-editor'),
+                editorViewsEl: document.getElementById('editor-views'),
+                editorLoadingEl: document.getElementById('editor-loading'),
+                editorLoadingLabel: document.getElementById('editor-loading-label'),
                 formEditorEl: document.getElementById('form-editor'),
                 editorModeFormBtn: document.getElementById('editor-mode-form'),
                 editorModeJsonBtn: document.getElementById('editor-mode-json'),

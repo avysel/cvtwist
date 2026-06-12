@@ -1,4 +1,5 @@
 import { initTheme, toggleTheme } from './theme.js';
+import { setTooltip } from './tooltip.js';
 import { LOCALES } from '../lib/templates.js';
 
 const LOCALE_KEY = 'cv-generator-locale';
@@ -52,7 +53,7 @@ function updateThemeToggle(btn, labels) {
   const title = isDark
     ? (labels.themeToggleLight || 'Switch to light mode')
     : (labels.themeToggleDark || 'Switch to dark mode');
-  btn.title = title;
+  setTooltip(btn, title);
   btn.setAttribute('aria-label', title);
 }
 

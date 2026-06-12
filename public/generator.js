@@ -9,6 +9,7 @@ import { htmlForDisplay } from '../lib/display-html.js';
 import { createConfirmDialog } from './confirm-dialog.js';
 import { createFormEditor } from './form-editor.js';
 import { attachJsonLineNumbers } from './json-line-numbers.js';
+import { setTooltip } from './tooltip.js';
 import { IMPORT_URL_PARAM } from '../lib/import.js';
 import {
   TEMPLATE_CSS,
@@ -52,6 +53,9 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     jsonInput,
     jsonLineGutter,
     jsonEditorEl,
+    editorViewsEl,
+    editorLoadingEl,
+    editorLoadingLabel,
     formEditorEl,
     editorModeFormBtn,
     editorModeJsonBtn,
@@ -126,6 +130,40 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     setJsonInput(JSON.stringify(formEditor.getResume(), null, 2));
   }
 
+  function editorLoadingMessage() {
+    return labels.tool?.editorLoading || 'Loading…';
+  }
+
+  function setEditorLoading(active) {
+    if (!editorLoadingEl) return;
+    editorLoadingEl.hidden = !active;
+    editorLoadingEl.setAttribute('aria-hidden', active ? 'false' : 'true');
+    if (editorLoadingLabel) {
+      editorLoadingLabel.textContent = editorLoadingMessage();
+    }
+    if (editorViewsEl) {
+      editorViewsEl.setAttribute('aria-busy', active ? 'true' : 'false');
+    }
+    if (editorModeFormBtn) editorModeFormBtn.disabled = active;
+    if (editorModeJsonBtn) editorModeJsonBtn.disabled = active;
+  }
+
+  function waitForPaint() {
+    return new Promise((resolve) => {
+      requestAnimationFrame(() => requestAnimationFrame(resolve));
+    });
+  }
+
+  async function runWithEditorLoading(work) {
+    setEditorLoading(true);
+    await waitForPaint();
+    try {
+      return work();
+    } finally {
+      setEditorLoading(false);
+    }
+  }
+
   function applyEditorModeView() {
     const isForm = editorMode === 'form';
     if (jsonEditorEl) jsonEditorEl.hidden = isForm;
@@ -144,30 +182,32 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     }
   }
 
-  function setEditorMode(mode, { force } = {}) {
+  async function setEditorMode(mode, { force } = {}) {
     if (!force && mode === editorMode) return true;
     const t = labels.tool || {};
 
-    if (mode === 'form') {
-      try {
-        formEditor.setResume(normalizeResume(parseResumeJson(jsonInput.value)));
-        formEditor.mount();
-      } catch (error) {
-        showError(t.formSwitchError || translateError(error));
-        return false;
+    return runWithEditorLoading(() => {
+      if (mode === 'form') {
+        try {
+          formEditor.setResume(normalizeResume(parseResumeJson(jsonInput.value)));
+          formEditor.mount();
+        } catch (error) {
+          showError(t.formSwitchError || translateError(error));
+          return false;
+        }
+      } else {
+        syncTextareaFromForm();
+        formEditor.unmount();
       }
-    } else {
-      syncTextareaFromForm();
-      formEditor.unmount();
-    }
 
-    editorMode = mode;
-    localStorage.setItem(EDITOR_MODE_KEY, mode);
-    applyEditorModeView();
-    updateModeToggle();
-    clearError();
-    render();
-    return true;
+      editorMode = mode;
+      localStorage.setItem(EDITOR_MODE_KEY, mode);
+      applyEditorModeView();
+      updateModeToggle();
+      clearError();
+      render();
+      return true;
+    });
   }
 
   function applyResumeToEditors(data) {
@@ -184,23 +224,23 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     if (ui.labelTemplate) ui.labelTemplate.textContent = t.template || 'Template';
     if (loadFileBtn) {
       loadFileBtn.textContent = t.loadFile || 'Open';
-      loadFileBtn.title = t.loadFileTitle || t.loadFile || 'Open JSON file';
+      setTooltip(loadFileBtn, t.loadFileTitle || t.loadFile || 'Open JSON file');
     }
     if (loadExampleBtn) {
       loadExampleBtn.textContent = t.loadExample || 'Example';
-      loadExampleBtn.title = t.loadExampleTitle || t.loadExample || 'Load example';
+      setTooltip(loadExampleBtn, t.loadExampleTitle || t.loadExample || 'Load example');
     }
     if (copyJsonBtn) {
       copyJsonBtn.textContent = t.copyJson || 'Copy';
-      copyJsonBtn.title = t.copyJsonTitle || t.copyJson || 'Copy JSON to clipboard';
+      setTooltip(copyJsonBtn, t.copyJsonTitle || t.copyJson || 'Copy JSON to clipboard');
     }
     if (formatJsonBtn) {
       formatJsonBtn.textContent = t.formatJson || 'Format';
-      formatJsonBtn.title = t.formatJsonTitle || t.formatJson || 'Format JSON';
+      setTooltip(formatJsonBtn, t.formatJsonTitle || t.formatJson || 'Format JSON');
     }
     if (downloadJsonBtn) {
       downloadJsonBtn.textContent = t.downloadJson || 'Download';
-      downloadJsonBtn.title = t.downloadJsonTitle || t.downloadJson || 'Download JSON';
+      setTooltip(downloadJsonBtn, t.downloadJsonTitle || t.downloadJson || 'Download JSON');
     }
     if (displayHtmlBtn) displayHtmlBtn.textContent = t.displayHtml || 'Display HTML';
     if (printPdfBtn) printPdfBtn.textContent = t.printPdf || 'Print / PDF';
@@ -304,7 +344,9 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     const res = await fetch(siteConfig.exampleData);
     if (!res.ok) throw new Error(`Example not found: ${siteConfig.exampleData}`);
     const resume = await res.json();
-    applyResumeToEditors(resume);
+    await runWithEditorLoading(() => {
+      applyResumeToEditors(resume);
+    });
     await ensureTemplate(templateSelect.value);
     render();
   }
@@ -318,10 +360,12 @@ export function createGenerator(Handlebars, elements, siteConfig) {
         throw new Error(labels.tool?.importError || 'Import failed : invalid data.');
       }
       const resume = normalizeResume(data);
-      applyResumeToEditors(resume);
+      await runWithEditorLoading(() => {
+        applyResumeToEditors(resume);
+      });
       await ensureTemplate(templateSelect.value);
       if (editorMode === 'form') {
-        setEditorMode('form', { force: true });
+        await setEditorMode('form', { force: true });
       } else {
         render();
       }
@@ -335,8 +379,12 @@ export function createGenerator(Handlebars, elements, siteConfig) {
 
   previewFrame.addEventListener('load', resizePreviewFrame);
 
-  editorModeFormBtn?.addEventListener('click', () => setEditorMode('form'));
-  editorModeJsonBtn?.addEventListener('click', () => setEditorMode('json'));
+  editorModeFormBtn?.addEventListener('click', () => {
+    setEditorMode('form').catch((e) => showError(e.message));
+  });
+  editorModeJsonBtn?.addEventListener('click', () => {
+    setEditorMode('json').catch((e) => showError(e.message));
+  });
 
   async function init(initialLocale) {
     templates = await loadTemplateCatalog();
@@ -353,10 +401,12 @@ export function createGenerator(Handlebars, elements, siteConfig) {
 
     const draft = localStorage.getItem(DRAFT_KEY);
     if (draft) {
-      setJsonInput(draft);
+      await runWithEditorLoading(() => {
+        setJsonInput(draft);
+      });
       if (editorMode === 'form') {
-        if (!setEditorMode('form', { force: true })) {
-          setEditorMode('json', { force: true });
+        if (!(await setEditorMode('form', { force: true }))) {
+          await setEditorMode('json', { force: true });
         }
       } else {
         render();
@@ -364,7 +414,7 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     } else {
       await loadExample();
       if (editorMode === 'form') {
-        setEditorMode('form', { force: true });
+        await setEditorMode('form', { force: true });
       }
     }
   }
@@ -388,11 +438,17 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     const file = jsonFileInput.files?.[0];
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = () => {
+    reader.onload = async () => {
       try {
         const resume = parseResumeJson(reader.result);
-        applyResumeToEditors(resume);
-        render();
+        await runWithEditorLoading(() => {
+          applyResumeToEditors(resume);
+        });
+        if (editorMode === 'form') {
+          await setEditorMode('form', { force: true });
+        } else {
+          render();
+        }
       } catch (error) {
         showError(translateError(error));
       } finally {
