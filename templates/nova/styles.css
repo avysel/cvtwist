@@ -83,6 +83,26 @@ body {
     margin-bottom: 1.25rem;
 }
 
+.header-identity {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+}
+
+.header-identity__body {
+    flex: 1;
+    min-width: 0;
+}
+
+.resume-photo {
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid rgb(0 255 255 / 35%);
+}
+
 .identity-tag {
     font-family: var(--mono);
     font-size: 7pt;

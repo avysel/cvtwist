@@ -14,10 +14,14 @@
         <aside class="sidebar">
             <div class="sidebar-body">
             <header>
-                {{#if basics.image}}
-                <img class="resume-photo" src="{{basics.image}}" alt="{{basics.name}}">
-                {{/if}}
+                <div class="header-identity">
+                    {{#if basics.image}}
+                    <img class="resume-photo" src="{{basics.image}}" alt="{{basics.name}}">
+                    {{/if}}
+                    <div class="header-identity__body">
                 <h1>{{basics.name}}</h1>
+                    </div>
+                </div>
                 <div class="contact-info">
                     {{#if basics.location}}
                     <div>

@@ -9,9 +9,11 @@
 <body>
     <div class="resume">
         <header class="header">
-            {{#if basics.image}}
-            <img class="resume-photo" src="{{basics.image}}" alt="{{basics.name}}">
-            {{/if}}
+            <div class="header-identity">
+                {{#if basics.image}}
+                <img class="resume-photo" src="{{basics.image}}" alt="{{basics.name}}">
+                {{/if}}
+                <div class="header-identity__body">
             <h1>{{basics.name}}</h1>
             {{#if basics.label}}
             <p class="header-label">{{basics.label}}</p>
@@ -33,6 +35,8 @@
                 <li><a href="{{url}}" target="_blank" rel="noopener noreferrer">{{network}}</a></li>
                 {{/each}}
             </ul>
+                </div>
+            </div>
         </header>
 
         {{#if basics.summary}}

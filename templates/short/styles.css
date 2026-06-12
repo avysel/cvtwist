@@ -70,6 +70,29 @@
             margin-top: 0.5em;
         }
 
+        .header-identity {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.65rem;
+        }
+
+        .header-identity__body {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .header-identity__body h1 {
+            margin-bottom: 0;
+        }
+
+        .resume-photo {
+            flex-shrink: 0;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
         .sidebar section:first-of-type {
             margin-top: 0.6em;
         }

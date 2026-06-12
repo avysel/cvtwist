@@ -16,13 +16,17 @@
             <div class="rail-top">
                 <header class="identity">
                     <p class="identity-tag">// profile</p>
-                    {{#if basics.image}}
-                    <img class="resume-photo" src="{{basics.image}}" alt="{{basics.name}}">
-                    {{/if}}
+                    <div class="header-identity">
+                        {{#if basics.image}}
+                        <img class="resume-photo" src="{{basics.image}}" alt="{{basics.name}}">
+                        {{/if}}
+                        <div class="header-identity__body">
                     <h1>{{basics.name}}</h1>
                     {{#if basics.label}}
                     <p class="identity-label">{{basics.label}}</p>
                     {{/if}}
+                        </div>
+                    </div>
                 </header>
 
                 <ul class="contact">
