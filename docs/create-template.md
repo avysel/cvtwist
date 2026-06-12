@@ -12,7 +12,8 @@ Chaque template est un dossier sous `templates/` :
 |---------|------|
 | `templates/mon-template/template.hbs` | Structure HTML (syntaxe [Handlebars](https://handlebarsjs.com/)) |
 | `templates/mon-template/styles.css` | Styles injectés dans la page générée |
-| `templates/mon-template/manifest.json` | Nom affiché et auteur *(optionnel)* |
+| `templates/mon-template/manifest.json` | Nom affiché, auteur et miniature *(optionnel)* |
+| `templates/mon-template/thumbnail-mon-template.webp` | Miniature galerie *(générée par `npm run build`)* |
 
 Le générateur charge ces fichiers, fusionne vos données JSON avec le modèle, et affiche le résultat dans l'aperçu.
 
@@ -45,19 +46,24 @@ Créez `manifest.json` dans le même dossier :
 ```json
 {
   "name": "Mon template",
-  "author": "Votre nom"
+  "author": "Votre nom",
+  "thumbnail": "thumbnail-mon-template.webp"
 }
 ```
 
-Sans ce fichier, le nom est dérivé de l'identifiant du dossier.
+Sans ce fichier, le nom est dérivé de l'identifiant du dossier. Le champ `thumbnail` indique le fichier image servi dans la galerie (par défaut `thumbnail-{id}.webp`).
 
-### 5. Tester
+### 5. Miniature galerie
+
+`npm run build` (ou `npm run thumbnails`) génère `thumbnail-{id}.webp` pour chaque template à partir de `data/example.json` et des labels de la locale par défaut. Format WebP, ratio A4, 280 px de large. Commitez les miniatures pour un `npm run preview` rapide ; régénérez-les après toute modification du template ou des données d'exemple.
+
+### 6. Tester
 
 Lancez `npm run preview` (jamais `file://`), ouvrez le générateur, choisissez votre template dans la liste, vérifiez l'aperçu et **Impression / PDF**.
 
-### 6. Publier
+### 7. Publier
 
-`npm run build` copie `templates/` dans `dist/` et régénère `templates/manifest.json`. Déployez `dist/` uniquement.
+`npm run build` régénère les miniatures, copie `templates/` dans `dist/` et met à jour `templates/manifest.json`. Déployez `dist/` uniquement.
 
 ## Helpers Handlebars disponibles
 

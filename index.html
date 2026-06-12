@@ -16,6 +16,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="public/generator.css">
     <link rel="stylesheet" href="public/form-editor.css">
+    <link rel="preload" as="image" href="templates/default/thumbnail-default.webp" type="image/webp">
+    <link rel="preload" as="image" href="templates/classic/thumbnail-classic.webp" type="image/webp">
+    <link rel="preload" as="image" href="templates/folio/thumbnail-folio.webp" type="image/webp">
     <script>
         (function () {
             var theme = localStorage.getItem('cv-generator-theme');
@@ -34,27 +37,33 @@
 
     <div id="error" class="site-error" role="alert"></div>
 
-    <section class="generator-hero landing-hero" id="intro" aria-labelledby="hero-title">
-        <div class="generator-hero__inner">
-            <h1 class="generator-hero__title" id="hero-title">Générateur de CV gratuit</h1>
-            <p class="generator-hero__lead" id="hero-lead">Saisissez, prévisualisez et exportez en PDF — en local, gratuitement, sans compte.</p>
-            <p class="hero-format-line" id="hero-format-line">
-                <span id="hero-format-prefix">Le standard</span>
-                <a class="hero-format-name" id="hero-format-link" href="https://jsonresume.org/schema" target="_blank" rel="noopener noreferrer"><strong id="hero-format-name">JSON Resume</strong></a>
-                <span id="hero-format-suffix">sépare le contenu du rendu :</span>
-                <span class="hero-format-flow" aria-hidden="true"><span id="hero-format-step-data">données</span> → <span id="hero-format-template">template</span> → <span id="hero-format-export">PDF</span></span>
-            </p>
-            <ul class="hero-benefits" id="hero-benefits" aria-label="Pourquoi ce générateur">
-                <li class="hero-benefits__pill">Formulaire ou JSON</li>
-                <li class="hero-benefits__pill">Plusieurs templates</li>
-                <li class="hero-benefits__pill">Sans compte</li>
-                <li class="hero-benefits__pill">PDF en un clic</li>
-                <li class="hero-benefits__pill">Gratuit, sans limite</li>
-            </ul>
-            <div class="template-gallery" id="hero-template-gallery" aria-labelledby="hero-gallery-title"></div>
-            <div class="landing-hero__actions">
-                <button type="button" id="hero-cta" class="landing-cta-btn landing-cta-btn--primary">Créer mon CV</button>
-                <a href="faq.html" id="hero-cta-secondary" class="landing-cta-btn landing-cta-btn--secondary">En savoir plus</a>
+    <section class="landing-intro" id="intro" aria-labelledby="hero-title">
+        <div class="landing-zone landing-zone--hero">
+            <div class="landing-zone__inner generator-hero__inner">
+                <h1 class="generator-hero__title" id="hero-title">Générateur de CV gratuit</h1>
+                <p class="generator-hero__lead" id="hero-lead">Saisissez, prévisualisez et exportez en PDF — en local, gratuitement, sans compte.</p>
+                <p class="hero-format-line" id="hero-format-line">
+                    <span id="hero-format-prefix">Le standard</span>
+                    <a class="hero-format-name" id="hero-format-link" href="https://jsonresume.org/schema" target="_blank" rel="noopener noreferrer"><strong id="hero-format-name">JSON Resume</strong></a>
+                    <span id="hero-format-suffix">sépare le contenu du rendu :</span>
+                    <span class="hero-format-flow" aria-hidden="true"><span id="hero-format-step-data">données</span> → <span id="hero-format-template">template</span> → <span id="hero-format-export">PDF</span></span>
+                </p>
+                <ul class="hero-benefits" id="hero-benefits" aria-label="Pourquoi ce générateur">
+                    <li class="hero-benefits__pill">Formulaire ou JSON</li>
+                    <li class="hero-benefits__pill">Plusieurs templates</li>
+                    <li class="hero-benefits__pill">Sans compte</li>
+                    <li class="hero-benefits__pill">PDF en un clic</li>
+                    <li class="hero-benefits__pill">Gratuit, sans limite</li>
+                </ul>
+                <div class="landing-hero__actions">
+                    <button type="button" id="hero-cta" class="landing-cta-btn landing-cta-btn--primary">Créer mon CV</button>
+                    <a href="faq.html" id="hero-cta-secondary" class="landing-cta-btn landing-cta-btn--secondary">En savoir plus</a>
+                </div>
+            </div>
+        </div>
+        <div class="landing-zone landing-zone--gallery">
+            <div class="landing-zone__inner">
+                <div class="template-gallery" id="hero-template-gallery" aria-labelledby="hero-gallery-title"></div>
             </div>
         </div>
     </section>
@@ -144,7 +153,9 @@
             const { setupImportBridge, signalImportReady } = await import('./public/import-bridge.js');
             const { applyLandingI18n, initPageChrome } = await import('./public/landing.js');
             const { initTemplateGallery } = await import('./public/template-gallery.js');
+            const { loadTemplateCatalog } = await import('./lib/templates.js');
             const siteConfig = await loadSiteConfig();
+            const templatesCatalogPromise = loadTemplateCatalog();
 
             const pageChrome = initPageChrome();
 
@@ -204,21 +215,18 @@
 
             await applyLanding(shell.locale);
 
+            templateGallery = initTemplateGallery({
+                rootEl: document.getElementById('hero-template-gallery'),
+                labels: landingLabels,
+                templatesPromise: templatesCatalogPromise,
+                onSelectTemplate: async (templateId) => {
+                    const ok = await generator.selectTemplate(templateId);
+                    if (ok) pageChrome.enterAppFocus();
+                },
+            });
+
             generator.init(shell.locale)
-                .then(() => {
-                    templateGallery = initTemplateGallery({
-                        Handlebars,
-                        rootEl: document.getElementById('hero-template-gallery'),
-                        siteConfig,
-                        locale: shell.locale,
-                        labels: landingLabels,
-                        onSelectTemplate: async (templateId) => {
-                            const ok = await generator.selectTemplate(templateId);
-                            if (ok) pageChrome.enterAppFocus();
-                        },
-                    });
-                    signalImportReady();
-                })
+                .then(() => signalImportReady())
                 .catch((error) => {
                     document.getElementById('error').textContent = error.message;
                     document.getElementById('error').classList.add('visible');

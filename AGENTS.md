@@ -8,7 +8,8 @@ Vanilla JS (ES modules), Handlebars (CDN navigateur + `lib/render.js` Node). Pas
 
 ```bash
 npm install && npm run preview   # dev
-npm run build                    # → dist/
+npm run build                    # → dist/ (+ thumbnails)
+npm run thumbnails               # régénère templates/*/thumbnail-{id}.webp
 ```
 
 ## Fichiers clés
@@ -18,7 +19,7 @@ npm run build                    # → dist/
 | App | `public/generator.js`, `public/form-editor.js`, `public/landing.js`, `lib/resume-form.js` |
 | Shell | `public/shell.js`, `public/theme.js`, `public/confirm-dialog.js` |
 | Rendu | `lib/render.js`, `lib/helpers.js`, `lib/validate.js` |
-| Templates | `templates/{id}/` (`template.hbs`, `styles.css`, `manifest.json` optionnel : `name`, `author`) ; catalogue `templates/manifest.json` généré |
+| Templates | `templates/{id}/` (`template.hbs`, `styles.css`, `manifest.json` optionnel : `name`, `author`, `thumbnail` ; `thumbnail-{id}.webp` généré au build) ; catalogue `templates/manifest.json` généré |
 | i18n | `i18n/fr.json`, `en.json`, `faq-*.json`, `guide-*.json` |
 | Build | `build.mjs`, `config/site.json` |
 

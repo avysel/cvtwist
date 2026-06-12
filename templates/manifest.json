@@ -1,43 +1,63 @@
 {
   "templates": [
     {
-      "id": "classic",
-      "name": "Classic",
+      "id": "default",
+      "name": "Default",
+      "thumbnail": "thumbnail-default.webp",
       "author": "CV Generator"
     },
     {
-      "id": "default",
-      "name": "Default",
+      "id": "classic",
+      "name": "Classic",
+      "thumbnail": "thumbnail-classic.webp",
       "author": "CV Generator"
     },
     {
       "id": "folio",
       "name": "Folio",
+      "thumbnail": "thumbnail-folio.webp",
       "author": "CV Generator"
     },
     {
       "id": "formal",
       "name": "Formal",
+      "thumbnail": "thumbnail-formal.webp",
       "author": "CV Generator"
     },
     {
       "id": "modern",
       "name": "Modern",
+      "thumbnail": "thumbnail-modern.webp",
+      "author": "CV Generator"
+    },
+    {
+      "id": "mono",
+      "name": "Mono",
+      "thumbnail": "thumbnail-mono.webp",
       "author": "CV Generator"
     },
     {
       "id": "nova",
       "name": "Nova",
+      "thumbnail": "thumbnail-nova.webp",
       "author": "CV Generator"
     },
     {
       "id": "psyche",
       "name": "Psychedelic",
+      "thumbnail": "thumbnail-psyche.webp",
       "author": "CV Generator"
     },
     {
       "id": "short",
       "name": "Sidebar",
+      "thumbnail": "thumbnail-short.webp",
+      "author": "CV Generator"
+    },
+    {
+      "id": "swiss",
+      "name": "Swiss",
+      "thumbnail": "thumbnail-swiss.webp",
       "author": "CV Generator"
     }
   ]

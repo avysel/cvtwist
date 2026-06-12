@@ -2,6 +2,7 @@ import { writeFile, mkdir, cp, rm } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { generateDataManifest } from './lib/manifest.mjs';
+import { generateTemplateThumbnails } from './lib/generate-thumbnails.mjs';
 import { generateTemplateManifest } from './lib/template-manifest.mjs';
 import { generateSeoFiles } from './lib/seo.mjs';
 
@@ -40,6 +41,7 @@ async function copyStaticSite(distDir) {
 
 async function main() {
   await generateDataManifest(__dirname);
+  await generateTemplateThumbnails(__dirname);
   await generateTemplateManifest(__dirname);
   const distDir = join(__dirname, 'dist');
   await rm(distDir, { recursive: true, force: true });

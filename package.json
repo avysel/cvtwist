@@ -4,9 +4,14 @@
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
+    "thumbnails": "node scripts/generate-thumbnails.mjs",
     "preview": "node scripts/generate-manifest.mjs && npx --yes serve . -p 3456 -c serve.json"
   },
   "dependencies": {
     "handlebars": "^4.7.8"
+  },
+  "devDependencies": {
+    "puppeteer": "^24.10.0",
+    "sharp": "^0.34.2"
   }
 }

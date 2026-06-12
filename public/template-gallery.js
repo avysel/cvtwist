@@ -1,41 +1,8 @@
-import { registerHandlebarsHelpers, buildRenderContext } from '../lib/helpers.js';
-import { injectPrintUtilities } from '../lib/print-utils.js';
-import { normalizeResume } from '../lib/resume-form.js';
-import {
-  loadTemplateCatalog,
-  TEMPLATE_HBS,
-  TEMPLATE_CSS,
-} from '../lib/templates.js';
+import { loadTemplateCatalog } from '../lib/templates.js';
 
-const previewCache = new Map();
-
-function cacheKey(templateId, locale) {
-  return `${templateId}:${locale}`;
-}
-
-async function loadTemplateAssets(templateId) {
-  const [hbsRes, cssRes] = await Promise.all([
-    fetch(`templates/${templateId}/${TEMPLATE_HBS}`),
-    fetch(`templates/${templateId}/${TEMPLATE_CSS}`),
-  ]);
-  if (!hbsRes.ok || !cssRes.ok) throw new Error('Could not load template');
-  return {
-    source: await hbsRes.text(),
-    styles: await cssRes.text(),
-  };
-}
-
-async function renderPreviewHtml(Handlebars, templateId, resume, locale, labels) {
-  const key = cacheKey(templateId, locale);
-  if (previewCache.has(key)) return previewCache.get(key);
-
-  const assets = await loadTemplateAssets(templateId);
-  const compiled = Handlebars.compile(assets.source);
-  const context = buildRenderContext(resume, locale, labels, assets.styles);
-  const html = injectPrintUtilities(compiled(context));
-  previewCache.set(key, html);
-  return html;
-}
+const EAGER_THUMB_COUNT = 4;
+const THUMB_WIDTH = 280;
+const THUMB_HEIGHT = 396;
 
 function scrollTrack(track, direction) {
   const card = track.querySelector('.template-gallery__card');
@@ -44,24 +11,20 @@ function scrollTrack(track, direction) {
   track.scrollBy({ left: direction * step, behavior: 'smooth' });
 }
 
+function thumbnailUrl(template) {
+  const file = template.thumbnail || `thumbnail-${template.id}.webp`;
+  return `templates/${template.id}/${file}`;
+}
+
 export function initTemplateGallery({
-  Handlebars,
   rootEl,
-  siteConfig,
-  locale,
   labels,
   onSelectTemplate,
+  templatesPromise = loadTemplateCatalog(),
 }) {
   if (!rootEl) return null;
 
-  registerHandlebarsHelpers(Handlebars);
-
-  let currentLocale = locale;
   let currentLabels = labels;
-  let exampleResume = null;
-  let templates = [];
-  const renderedCards = new Set();
-  let observer;
 
   const t = () => currentLabels?.tool || {};
 
@@ -96,98 +59,31 @@ export function initTemplateGallery({
     });
   }
 
-  function buildCard(template) {
+  function buildCard(template, index) {
     const card = document.createElement('button');
     card.type = 'button';
     card.className = 'template-gallery__card';
     card.dataset.templateId = template.id;
     card.setAttribute('role', 'listitem');
+    const eager = index < EAGER_THUMB_COUNT;
     card.innerHTML = `
       <span class="template-gallery__frame">
-        <span class="template-gallery__placeholder" aria-hidden="true"></span>
-        <iframe class="template-gallery__iframe" title="" tabindex="-1" hidden></iframe>
+        <img class="template-gallery__thumb" alt="" width="${THUMB_WIDTH}" height="${THUMB_HEIGHT}"${
+          eager ? ' loading="eager" fetchpriority="high"' : ' loading="lazy" decoding="async"'
+        }>
       </span>
       <span class="template-gallery__meta">
         <span class="template-gallery__name"></span>
-        <span class="template-gallery__author"></span>
       </span>
     `;
+    const img = card.querySelector('.template-gallery__thumb');
+    img.src = thumbnailUrl(template);
+    img.alt = template.name;
     card.querySelector('.template-gallery__name').textContent = template.name;
-    const authorEl = card.querySelector('.template-gallery__author');
-    if (template.author) {
-      authorEl.textContent = template.author;
-    } else {
-      authorEl.hidden = true;
-    }
     card.addEventListener('click', () => {
       onSelectTemplate?.(template.id);
     });
     return card;
-  }
-
-  async function ensureExampleResume() {
-    if (exampleResume) return exampleResume;
-    const res = await fetch(siteConfig.exampleData);
-    if (!res.ok) throw new Error('Example not found');
-    exampleResume = normalizeResume(await res.json());
-    return exampleResume;
-  }
-
-  async function loadCardPreview(card) {
-    const templateId = card.dataset.templateId;
-    if (!templateId || renderedCards.has(templateId)) return;
-    renderedCards.add(templateId);
-
-    const iframe = card.querySelector('.template-gallery__iframe');
-    const placeholder = card.querySelector('.template-gallery__placeholder');
-    const name = card.querySelector('.template-gallery__name')?.textContent || templateId;
-    if (iframe) iframe.title = name;
-
-    try {
-      const resume = await ensureExampleResume();
-      const html = await renderPreviewHtml(
-        Handlebars,
-        templateId,
-        resume,
-        currentLocale,
-        currentLabels,
-      );
-      if (iframe) {
-        iframe.srcdoc = html;
-        iframe.hidden = false;
-      }
-      if (placeholder) placeholder.hidden = true;
-    } catch {
-      if (placeholder) {
-        placeholder.textContent = t().heroGalleryError || 'Preview unavailable';
-        placeholder.classList.add('template-gallery__placeholder--error');
-      }
-    }
-  }
-
-  function observeCards() {
-    observer?.disconnect();
-    observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            loadCardPreview(entry.target);
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { root: trackEl, rootMargin: '120px', threshold: 0.1 },
-    );
-    trackEl.querySelectorAll('.template-gallery__card').forEach((card) => {
-      observer.observe(card);
-    });
-  }
-
-  async function mountCatalog() {
-    templates = await loadTemplateCatalog();
-    trackEl.replaceChildren(...templates.map(buildCard));
-    applyI18n();
-    observeCards();
   }
 
   function updateNavButtons() {
@@ -208,38 +104,23 @@ export function initTemplateGallery({
   trackEl?.addEventListener('scroll', updateNavButtons, { passive: true });
 
   applyI18n();
-  mountCatalog()
-    .then(() => requestAnimationFrame(updateNavButtons))
+  templatesPromise
+    .then((templates) => {
+      trackEl.replaceChildren(...templates.map((template, index) => buildCard(template, index)));
+      applyI18n();
+      requestAnimationFrame(updateNavButtons);
+    })
     .catch(() => {
       rootEl.hidden = true;
     });
 
   return {
-    updateLocale(locale, labels) {
-      currentLocale = locale;
+    updateLocale(_locale, labels) {
       currentLabels = labels;
-      previewCache.clear();
-      renderedCards.clear();
-      trackEl.querySelectorAll('.template-gallery__card').forEach((card) => {
-        const iframe = card.querySelector('.template-gallery__iframe');
-        const placeholder = card.querySelector('.template-gallery__placeholder');
-        if (iframe) {
-          iframe.hidden = true;
-          iframe.removeAttribute('srcdoc');
-        }
-        if (placeholder) {
-          placeholder.hidden = false;
-          placeholder.textContent = '';
-          placeholder.classList.remove('template-gallery__placeholder--error');
-        }
-      });
       applyI18n();
-      observeCards();
       trackEl.scrollLeft = 0;
       requestAnimationFrame(updateNavButtons);
     },
-    destroy() {
-      observer?.disconnect();
-    },
+    destroy() {},
   };
 }
