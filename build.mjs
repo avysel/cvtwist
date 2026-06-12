@@ -9,6 +9,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const COPY_DIRS = ['i18n', 'templates', 'lib', 'public', 'config'];
 const COPY_FILES = [
   'index.html',
+  'app.html',
   'preview.html',
   'create-template.html',
   'faq.html',

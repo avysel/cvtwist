@@ -220,7 +220,9 @@ export function createGenerator(Handlebars, elements, siteConfig) {
 
   function applyToolI18n() {
     const t = labels.tool || {};
-    if (pageTitle) pageTitle.textContent = t.pageTitle || 'CV Generator';
+    if (pageTitle) {
+      pageTitle.textContent = t.homePageTitle || t.pageTitle || 'CV Generator';
+    }
     if (ui.labelTemplate) ui.labelTemplate.textContent = t.template || 'Template';
     if (loadFileBtn) {
       loadFileBtn.textContent = t.loadFile || 'Open';

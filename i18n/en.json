@@ -1,6 +1,7 @@
 {
   "tool": {
-    "pageTitle": "Resume Generator · JSON Resume",
+    "pageTitle": "Editor · CV Generator",
+    "homePageTitle": "CV Generator · JSON Resume → PDF",
     "navTitle": "CV Generator",
     "navTagline": "JSON Resume → HTML → PDF",
     "template": "Template",
@@ -32,6 +33,14 @@
     "editorLabelLink": "JSON Resume",
     "editorLabelSuffix": " format",
     "previewLabel": "Preview",
+    "heroTitle": "Free resume generator",
+    "heroLead": "Enter your career data as JSON Resume or via the form, preview live, and export to HTML or PDF. Your data never leaves your browser.",
+    "heroFeature1": "Form or JSON editor",
+    "heroFeature2": "Ready-made templates",
+    "heroFeature3": "HTML & PDF export",
+    "heroFeaturesLabel": "Features",
+    "heroCta": "Create my resume",
+    "heroCtaSecondary": "Learn more",
     "jsonPlaceholder": "Paste your JSON Resume here…",
     "footerTagline": "Your data stays in your browser. Nothing is sent to a server.",
     "navGenerator": "Generator",

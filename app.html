@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="0; url=./index.html#app">
+    <title>Redirecting…</title>
+    <script>
+        var url = new URL('index.html', location.href);
+        url.search = location.search;
+        url.hash = 'app';
+        location.replace(url);
+    </script>
+</head>
+<body>
+    <p>Redirecting to <a id="link" href="./index.html#app">CV Generator</a>…</p>
+</body>
+</html>

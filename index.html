@@ -28,10 +28,26 @@
 
     <div id="error" class="site-error" role="alert"></div>
 
-    <main class="generator-main">
+    <section class="generator-hero landing-hero" id="intro" aria-labelledby="hero-title">
+        <div class="generator-hero__inner">
+            <div class="generator-hero__copy">
+                <h1 class="generator-hero__title" id="hero-title">Free resume generator</h1>
+                <p class="generator-hero__lead" id="hero-lead">Enter your career data as JSON Resume or via the form, preview live, and export to HTML or PDF. Your data never leaves your browser.</p>
+            </div>
+            <ul class="generator-hero__features" id="hero-features" aria-label="Features"></ul>
+            <div class="landing-hero__actions">
+                <button type="button" id="hero-cta" class="landing-cta-btn landing-cta-btn--primary">Create my resume</button>
+                <a href="faq.html" id="hero-cta-secondary" class="landing-cta-btn landing-cta-btn--secondary">Learn more</a>
+            </div>
+        </div>
+    </section>
+
+    <main class="generator-main" id="app">
         <div class="editor-pane">
             <div class="pane-header pane-header--editor">
-                <span id="editor-label">Données, au format <a href="https://jsonresume.org/schema" target="_blank" rel="noopener noreferrer">JSON Resume</a></span>
+                <div class="pane-header__start">
+                    <span id="editor-label">Données, au format <a href="https://jsonresume.org/schema" target="_blank" rel="noopener noreferrer">JSON Resume</a></span>
+                </div>
                 <div class="pane-header__actions">
                     <div class="editor-mode-toggle" role="group" aria-label="Editor mode">
                         <button type="button" id="editor-mode-form" class="editor-mode-toggle__btn" data-mode="form">Form</button>
@@ -105,7 +121,10 @@
             const { mountShell } = await import('./public/shell.js');
             const { loadSiteConfig, createGenerator } = await import('./public/generator.js');
             const { setupImportBridge, signalImportReady } = await import('./public/import-bridge.js');
+            const { applyLandingI18n, initPageChrome } = await import('./public/landing.js');
             const siteConfig = await loadSiteConfig();
+
+            initPageChrome();
 
             const generator = createGenerator(Handlebars, {
                 confirmDialogEl: document.getElementById('confirm-dialog'),
@@ -137,12 +156,24 @@
                 },
             }, siteConfig);
 
+            async function applyLanding(locale) {
+                const res = await fetch(`i18n/${locale}.json`);
+                if (!res.ok) throw new Error(`Locale not found: ${locale}`);
+                const labels = await res.json();
+                applyLandingI18n(labels, locale);
+            }
+
             const shell = await mountShell({
                 siteConfig,
-                onLocaleChange: (locale) => generator.setLocale(locale),
+                onLocaleChange: async (locale) => {
+                    await generator.setLocale(locale);
+                    await applyLanding(locale);
+                },
             });
 
             setupImportBridge(generator);
+
+            await applyLanding(shell.locale);
 
             generator.init(shell.locale)
                 .then(() => signalImportReady())

@@ -15,6 +15,7 @@ export function getLocale(defaultLocale = 'fr') {
 
 const PAGE_IDS = {
   'index.html': 'generator',
+  'app.html': 'generator',
   'linkedin-import.html': 'linkedin',
   'create-template.html': 'guide',
   'faq.html': 'faq',
@@ -29,6 +30,7 @@ export function getCurrentPage() {
 
   const lower = segment.toLowerCase();
   if (lower === 'index.html' || lower === 'index') return 'generator';
+  if (lower === 'app.html' || lower === 'app') return 'generator';
   if (lower.includes('linkedin-import')) return 'linkedin';
   if (lower.includes('create-template')) return 'guide';
   if (lower.includes('faq')) return 'faq';
@@ -107,7 +109,7 @@ function renderHeader() {
         </a>
       </div>
       <nav class="site-nav__pages" aria-label="Pages">
-        <a href="index.html" id="nav-generator"></a>
+        <a href="index.html#app" id="nav-generator"></a>
         <a href="linkedin-import.html" id="nav-linkedin"></a>
         <a href="create-template.html" id="nav-guide"></a>
         <a href="faq.html" id="nav-faq"></a>
@@ -129,7 +131,7 @@ function renderFooter() {
     <footer class="site-footer">
       <p id="footer-tagline"></p>
       <nav class="site-footer__links" aria-label="Footer">
-        <a href="index.html" id="footer-generator"></a>
+        <a href="index.html#app" id="footer-generator"></a>
         <a href="linkedin-import.html" id="footer-linkedin"></a>
         <a href="create-template.html" id="footer-create-template"></a>
         <a href="faq.html" id="footer-faq"></a>
@@ -138,9 +140,12 @@ function renderFooter() {
   `;
 }
 
-function localeHref(path, locale) {
-  if (locale === 'fr') return path;
-  return `${path}?lang=${locale}`;
+export function localeHref(path, locale) {
+  const hashIndex = path.indexOf('#');
+  const base = hashIndex === -1 ? path : path.slice(0, hashIndex);
+  const hash = hashIndex === -1 ? '' : path.slice(hashIndex);
+  if (locale === 'fr') return `${base}${hash}`;
+  return `${base}?lang=${locale}${hash}`;
 }
 
 function applyShellI18n(tool, siteConfig, locale) {
@@ -166,7 +171,7 @@ function applyShellI18n(tool, siteConfig, locale) {
   if (footerTagline) footerTagline.textContent = tool.footerTagline || '';
   if (navGenerator) {
     navGenerator.textContent = tool.navGenerator || tool.footerGenerator || 'Generator';
-    navGenerator.href = localeHref('index.html', locale);
+    navGenerator.href = localeHref('index.html#app', locale);
   }
   if (navLinkedin) {
     navLinkedin.textContent = tool.navLinkedIn || 'LinkedIn';
@@ -182,7 +187,7 @@ function applyShellI18n(tool, siteConfig, locale) {
   }
   if (footerGenerator) {
     footerGenerator.textContent = tool.footerGenerator || tool.navTitle || siteConfig.title;
-    footerGenerator.href = localeHref('index.html', locale);
+    footerGenerator.href = localeHref('index.html#app', locale);
   }
   if (footerLinkedin) {
     footerLinkedin.textContent = tool.footerLinkedIn || tool.navLinkedIn || 'LinkedIn';

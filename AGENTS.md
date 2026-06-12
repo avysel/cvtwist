@@ -15,7 +15,7 @@ npm run build                    # → dist/
 
 | Zone | Fichiers |
 |------|----------|
-| App | `public/generator.js`, `public/form-editor.js`, `lib/resume-form.js` |
+| App | `public/generator.js`, `public/form-editor.js`, `public/landing.js`, `lib/resume-form.js` |
 | Shell | `public/shell.js`, `public/theme.js`, `public/confirm-dialog.js` |
 | Rendu | `lib/render.js`, `lib/helpers.js`, `lib/validate.js` |
 | Templates | `templates/{id}/` (`template.hbs`, `styles.css`, `manifest.json` optionnel) ; catalogue `templates/manifest.json` généré |
@@ -24,7 +24,7 @@ npm run build                    # → dist/
 
 Templates : `default` (défaut), `short`, `classic`, `modern`, `formal`, `nova`, `psyche`. Locales : `fr`, `en`.
 
-Pages : `index.html` (`generator`), `linkedin-import.html` (`linkedin`), `create-template.html` (`guide`), `faq.html` (`faq`) : nav header + footer via `shell.js`. Extension Chrome : `extension/`.
+Pages : `index.html` (`generator`, hero + éditeur scrollable ; mode focus plein écran via CTA ou `#app`), `app.html` (redirige vers `index.html#app`), `linkedin-import.html` (`linkedin`), `create-template.html` (`guide`), `faq.html` (`faq`) : nav header + footer via `shell.js`. Hero / focus : `public/landing.js`. Extension Chrome : `extension/` (import → `/?import=1`).
 
 ## Conventions
 
