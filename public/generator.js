@@ -595,5 +595,28 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     printWindow.print();
   });
 
-  return { init, setLocale, importResume, getLastHtml: () => lastHtml };
+  async function selectTemplate(templateId) {
+    if (!getTemplate(templates, templateId)) return false;
+    templateSelect.value = templateId;
+    const gen = ++templateLoadGen;
+    setPreviewLoading(true);
+    try {
+      await ensureTemplate(templateId);
+      if (gen === templateLoadGen) render();
+      return gen === templateLoadGen;
+    } catch (error) {
+      if (gen === templateLoadGen) showError(error.message);
+      return false;
+    } finally {
+      if (gen === templateLoadGen) setPreviewLoading(false);
+    }
+  }
+
+  return {
+    init,
+    setLocale,
+    importResume,
+    selectTemplate,
+    getLastHtml: () => lastHtml,
+  };
 }

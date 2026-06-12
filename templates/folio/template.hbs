@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{basics.name}} - CV</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>{{{styles}}}</style>
+</head>
+<body>
+    <div class="resume">
+        <header class="masthead">
+            <div class="masthead__inner">
+                <div class="masthead__identity">
+                    {{#if basics.image}}
+                    <img class="masthead__photo" src="{{basics.image}}" alt="{{basics.name}}">
+                    {{/if}}
+                    <div class="masthead__text">
+                        <p class="masthead__kicker">Curriculum Vitae</p>
+                        <h1>{{basics.name}}</h1>
+                        {{#if basics.label}}
+                        <p class="masthead__label">{{basics.label}}</p>
+                        {{/if}}
+                    </div>
+                </div>
+                <ul class="masthead__contact">
+                    {{#if basics.email}}
+                    <li><a href="mailto:{{basics.email}}">{{basics.email}}</a></li>
+                    {{/if}}
+                    {{#if basics.phone}}
+                    <li><a href="tel:{{basics.phone}}">{{basics.phone}}</a></li>
+                    {{/if}}
+                    {{#if basics.url}}
+                    <li><a href="{{basics.url}}" target="_blank" rel="noopener noreferrer">{{profileShortUrl basics.url}}</a></li>
+                    {{/if}}
+                    {{#if basics.location}}
+                    <li>{{locationLine basics.location}}</li>
+                    {{/if}}
+                    {{#each basics.profiles}}
+                    <li><a href="{{url}}" target="_blank" rel="noopener noreferrer">{{network}}</a></li>
+                    {{/each}}
+                </ul>
+            </div>
+        </header>
+
+        <div class="resume-body">
+            <main class="resume-main">
+                {{#if basics.summary}}
+                <section class="block">
+                    <h2>{{labels.profile}}</h2>
+                    <p class="lead">{{basics.summary}}</p>
+                </section>
+                {{/if}}
+
+                {{#if work}}
+                <section class="block">
+                    <h2>{{labels.experience}}</h2>
+                    {{#each work}}
+                    <article class="entry">
+                        <div class="entry__head">
+                            <div>
+                                <h3>{{position}}</h3>
+                                <p class="entry__meta">{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{companyLine name summary}}</a>{{else}}{{companyLine name summary}}{{/if}}</p>
+                            </div>
+                            <time>{{formatDateRange startDate endDate}}</time>
+                        </div>
+                        {{#if highlights}}
+                        <ul class="entry__list">
+                            {{#each highlights}}
+                            {{#unless (isTechLine this)}}
+                            <li>{{{highlightHtml this}}}</li>
+                            {{/unless}}
+                            {{/each}}
+                        </ul>
+                        {{/if}}
+                        {{#each highlights}}
+                        {{#if (isTechLine this)}}
+                        <p class="tech-line">{{this}}</p>
+                        {{/if}}
+                        {{/each}}
+                    </article>
+                    {{/each}}
+                </section>
+                {{/if}}
+
+                {{#if volunteer}}
+                <section class="block">
+                    <h2>{{labels.volunteer}}</h2>
+                    {{#each volunteer}}
+                    <article class="entry">
+                        <div class="entry__head">
+                            <div>
+                                <h3>{{position}}</h3>
+                                <p class="entry__meta">{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{volunteerOrgLine organization summary}}</a>{{else}}{{volunteerOrgLine organization summary}}{{/if}}</p>
+                            </div>
+                            <time>{{formatDateRange startDate endDate}}</time>
+                        </div>
+                        {{#if highlights}}
+                        <ul class="entry__list">
+                            {{#each highlights}}
+                            <li>{{{highlightHtml this}}}</li>
+                            {{/each}}
+                        </ul>
+                        {{/if}}
+                    </article>
+                    {{/each}}
+                </section>
+                {{/if}}
+
+                {{#if projects}}
+                <section class="block">
+                    <h2>{{labels.projects}}</h2>
+                    {{#each projects}}
+                    <article class="entry">
+                        <div class="entry__head">
+                            <div>
+                                <h3>{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{name}}</a>{{else}}{{name}}{{/if}}</h3>
+                                {{#if description}}
+                                <p class="entry__meta">{{description}}</p>
+                                {{/if}}
+                            </div>
+                            <time>{{formatDateRange startDate endDate}}</time>
+                        </div>
+                        {{#if highlights}}
+                        <ul class="entry__list">
+                            {{#each highlights}}
+                            {{#unless (isTechLine this)}}
+                            <li>{{{highlightHtml this}}}</li>
+                            {{/unless}}
+                            {{/each}}
+                        </ul>
+                        {{/if}}
+                    </article>
+                    {{/each}}
+                </section>
+                {{/if}}
+
+                {{#if awards}}
+                <section class="block">
+                    <h2>{{labels.awards}}</h2>
+                    {{#each awards}}
+                    <article class="entry entry--compact">
+                        <div class="entry__head">
+                            <div>
+                                <h3>{{title}}</h3>
+                                {{#if awarder}}<p class="entry__meta">{{awarder}}</p>{{/if}}
+                            </div>
+                            {{#if date}}<time>{{formatDate date}}</time>{{/if}}
+                        </div>
+                        {{#if summary}}<p class="entry__note">{{summary}}</p>{{/if}}
+                    </article>
+                    {{/each}}
+                </section>
+                {{/if}}
+
+                {{#if publications}}
+                <section class="block">
+                    <h2>{{labels.publications}}</h2>
+                    {{#each publications}}
+                    <article class="entry entry--compact">
+                        <div class="entry__head">
+                            <div>
+                                <h3>{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{name}}</a>{{else}}{{name}}{{/if}}</h3>
+                                {{#if publisher}}<p class="entry__meta">{{publisher}}</p>{{/if}}
+                            </div>
+                            {{#if releaseDate}}<time>{{formatDate releaseDate}}</time>{{/if}}
+                        </div>
+                        {{#if summary}}<p class="entry__note">{{summary}}</p>{{/if}}
+                    </article>
+                    {{/each}}
+                </section>
+                {{/if}}
+            </main>
+
+            <aside class="resume-aside">
+                {{#if skills}}
+                <section class="aside-block">
+                    <h2>{{labels.skills}}</h2>
+                    {{#each skills}}
+                    <div class="skill-group">
+                        <h3>{{name}}{{#if level}} <span class="skill-level">({{level}})</span>{{/if}}</h3>
+                        <div class="skill-pills">
+                            {{#each keywords}}
+                            {{{skillPill this}}}
+                            {{/each}}
+                        </div>
+                    </div>
+                    {{/each}}
+                </section>
+                {{/if}}
+
+                {{#if education}}
+                <section class="aside-block">
+                    <h2>{{labels.education}}</h2>
+                    {{#each education}}
+                    <div class="aside-item">
+                        <h3>{{educationTitle this}}</h3>
+                        <p>{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{educationSchool this}}</a>{{else}}{{educationSchool this}}{{/if}}{{#if score}} · {{score}}{{/if}}</p>
+                    </div>
+                    {{/each}}
+                </section>
+                {{/if}}
+
+                {{#if languages}}
+                <section class="aside-block">
+                    <h2>{{labels.languages}}</h2>
+                    <ul class="lang-list">
+                        {{#each languages}}
+                        <li><span class="lang-name">{{language}}</span><span class="lang-level">{{fluency}}</span></li>
+                        {{/each}}
+                    </ul>
+                </section>
+                {{/if}}
+
+                {{#if certificates}}
+                <section class="aside-block">
+                    <h2>{{labels.certificates}}</h2>
+                    <ul class="aside-list">
+                        {{#each certificates}}
+                        <li>{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{name}}</a>{{else}}{{name}}{{/if}}{{#if issuer}} — {{issuer}}{{/if}}</li>
+                        {{/each}}
+                    </ul>
+                </section>
+                {{/if}}
+
+                {{#if interests}}
+                <section class="aside-block">
+                    <h2>{{labels.interests}}</h2>
+                    <ul class="aside-list">
+                        {{#each interests}}
+                        <li>{{name}}{{#if keywords}}: {{join keywords ", "}}{{/if}}</li>
+                        {{/each}}
+                    </ul>
+                </section>
+                {{/if}}
+
+                {{#if references}}
+                <section class="aside-block">
+                    <h2>{{labels.references}}</h2>
+                    {{#each references}}
+                    <blockquote class="reference">
+                        {{#if reference}}<p>{{reference}}</p>{{/if}}
+                        {{#if name}}<cite>— {{name}}</cite>{{/if}}
+                    </blockquote>
+                    {{/each}}
+                </section>
+                {{/if}}
+            </aside>
+        </div>
+    </div>
+</body>
+</html>

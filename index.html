@@ -6,6 +6,11 @@
     <meta name="description" content="Générateur de CV gratuit au format JSON Resume. Plusieurs templates, prévisualisation en direct, export PDF — sans compte, données 100 % locales.">
     <title>Générateur de CV gratuit · JSON Resume → PDF</title>
     <link rel="icon" href="public/favicon.svg" type="image/svg+xml">
+    <link rel="canonical" href="https://cvgen.bluemossa.com/">
+    <link rel="alternate" hreflang="fr" href="https://cvgen.bluemossa.com/">
+    <link rel="alternate" hreflang="en" href="https://cvgen.bluemossa.com/?lang=en">
+    <link rel="alternate" hreflang="x-default" href="https://cvgen.bluemossa.com/">
+    <meta property="og:url" content="https://cvgen.bluemossa.com/">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -46,6 +51,7 @@
                 <li class="hero-benefits__pill">PDF en un clic</li>
                 <li class="hero-benefits__pill">Gratuit, sans limite</li>
             </ul>
+            <div class="template-gallery" id="hero-template-gallery" aria-labelledby="hero-gallery-title"></div>
             <div class="landing-hero__actions">
                 <button type="button" id="hero-cta" class="landing-cta-btn landing-cta-btn--primary">Créer mon CV</button>
                 <a href="faq.html" id="hero-cta-secondary" class="landing-cta-btn landing-cta-btn--secondary">En savoir plus</a>
@@ -137,9 +143,10 @@
             const { loadSiteConfig, createGenerator } = await import('./public/generator.js');
             const { setupImportBridge, signalImportReady } = await import('./public/import-bridge.js');
             const { applyLandingI18n, initPageChrome } = await import('./public/landing.js');
+            const { initTemplateGallery } = await import('./public/template-gallery.js');
             const siteConfig = await loadSiteConfig();
 
-            initPageChrome();
+            const pageChrome = initPageChrome();
 
             const generator = createGenerator(Handlebars, {
                 confirmDialogEl: document.getElementById('confirm-dialog'),
@@ -174,11 +181,15 @@
                 },
             }, siteConfig);
 
+            let templateGallery;
+            let landingLabels = null;
+
             async function applyLanding(locale) {
                 const res = await fetch(`i18n/${locale}.json`);
                 if (!res.ok) throw new Error(`Locale not found: ${locale}`);
-                const labels = await res.json();
-                applyLandingI18n(labels, locale, siteConfig);
+                landingLabels = await res.json();
+                applyLandingI18n(landingLabels, locale, siteConfig);
+                templateGallery?.updateLocale(locale, landingLabels);
             }
 
             const shell = await mountShell({
@@ -194,7 +205,20 @@
             await applyLanding(shell.locale);
 
             generator.init(shell.locale)
-                .then(() => signalImportReady())
+                .then(() => {
+                    templateGallery = initTemplateGallery({
+                        Handlebars,
+                        rootEl: document.getElementById('hero-template-gallery'),
+                        siteConfig,
+                        locale: shell.locale,
+                        labels: landingLabels,
+                        onSelectTemplate: async (templateId) => {
+                            const ok = await generator.selectTemplate(templateId);
+                            if (ok) pageChrome.enterAppFocus();
+                        },
+                    });
+                    signalImportReady();
+                })
                 .catch((error) => {
                     document.getElementById('error').textContent = error.message;
                     document.getElementById('error').classList.add('visible');

@@ -12,7 +12,7 @@ Chaque template est un dossier sous `templates/` :
 |---------|------|
 | `templates/mon-template/template.hbs` | Structure HTML (syntaxe [Handlebars](https://handlebarsjs.com/)) |
 | `templates/mon-template/styles.css` | Styles injectés dans la page générée |
-| `templates/mon-template/manifest.json` | Nom affiché dans le menu Template *(optionnel)* |
+| `templates/mon-template/manifest.json` | Nom affiché et auteur *(optionnel)* |
 
 Le générateur charge ces fichiers, fusionne vos données JSON avec le modèle, et affiche le résultat dans l'aperçu.
 
@@ -43,7 +43,10 @@ Feuille de style embarquée dans la page. Pensez à une variante `@media print` 
 Créez `manifest.json` dans le même dossier :
 
 ```json
-{ "name": "Mon template" }
+{
+  "name": "Mon template",
+  "author": "Votre nom"
+}
 ```
 
 Sans ce fichier, le nom est dérivé de l'identifiant du dossier.

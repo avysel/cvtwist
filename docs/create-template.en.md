@@ -12,7 +12,7 @@ Each template is a folder under `templates/`:
 |------|------|
 | `templates/my-template/template.hbs` | HTML structure ([Handlebars](https://handlebarsjs.com/) syntax) |
 | `templates/my-template/styles.css` | Styles injected into the generated page |
-| `templates/my-template/manifest.json` | Display name in the Template menu *(optional)* |
+| `templates/my-template/manifest.json` | Display name and author *(optional)* |
 
 The generator loads these files, merges your JSON data with the template, and shows the result in the preview.
 
@@ -43,7 +43,10 @@ Stylesheet embedded in the page. Include an `@media print` block: `@page` margin
 Add `manifest.json` in the same folder:
 
 ```json
-{ "name": "My template" }
+{
+  "name": "My template",
+  "author": "Your name"
+}
 ```
 
 Without it, the name is derived from the folder id.

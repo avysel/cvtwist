@@ -2,31 +2,43 @@
   "templates": [
     {
       "id": "classic",
-      "name": "Classic"
+      "name": "Classic",
+      "author": "CV Generator"
     },
     {
       "id": "default",
-      "name": "Default"
+      "name": "Default",
+      "author": "CV Generator"
+    },
+    {
+      "id": "folio",
+      "name": "Folio",
+      "author": "CV Generator"
     },
     {
       "id": "formal",
-      "name": "Formal"
+      "name": "Formal",
+      "author": "CV Generator"
     },
     {
       "id": "modern",
-      "name": "Modern"
+      "name": "Modern",
+      "author": "CV Generator"
     },
     {
       "id": "nova",
-      "name": "Nova"
+      "name": "Nova",
+      "author": "CV Generator"
     },
     {
       "id": "psyche",
-      "name": "Psychedelic"
+      "name": "Psychedelic",
+      "author": "CV Generator"
     },
     {
       "id": "short",
-      "name": "Sidebar"
+      "name": "Sidebar",
+      "author": "CV Generator"
     }
   ]
 }
