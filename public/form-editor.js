@@ -70,6 +70,7 @@ const SECTION_IDS = [
 export function createFormEditor(container, { onChange, confirmRemove }) {
   let resume = normalizeResume({ basics: { name: '' } });
   let labels = {};
+  let mounted = false;
   const sectionOpen = new Map(SECTION_IDS.map((id) => [id, true]));
 
   function L(key, fallback) {
@@ -110,9 +111,13 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
     return sectionOpen.get(sectionId) !== false;
   }
 
+  function refresh() {
+    if (mounted) render();
+  }
+
   function toggleSection(sectionId) {
     sectionOpen.set(sectionId, !isSectionOpen(sectionId));
-    render();
+    refresh();
   }
 
   function section(sectionId, title, addLabel, onAdd, bodyChildren) {
@@ -224,7 +229,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
     profilesHead.appendChild(el('h3', 'form-subsection__title', [L('sectionProfiles', 'Profiles')]));
     profilesHead.appendChild(addBtn(L('addProfile', 'Add profile'), () => {
       b.profiles.push(emptyProfile());
-      render();
+          refresh();
     }));
     profilesWrap.appendChild(profilesHead);
     const profileList = el('div', 'form-card-list');
@@ -233,7 +238,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
         profile.network || `${L('profile', 'Profile')} ${index + 1}`,
         () => {
           b.profiles.splice(index, 1);
-          render();
+          refresh();
           emit();
         },
         [
@@ -265,7 +270,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
         item.position || item.name || `${L('work', 'Experience')} ${index + 1}`,
         () => {
           resume.work.splice(index, 1);
-          render();
+          refresh();
           emit();
         },
         [
@@ -309,7 +314,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
       L('addWork', 'Add experience'),
       () => {
         resume.work.push(emptyWork());
-        render();
+        refresh();
       },
       [list]
     );
@@ -322,7 +327,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
         item.position || item.organization || `${L('volunteer', 'Volunteer')} ${index + 1}`,
         () => {
           resume.volunteer.splice(index, 1);
-          render();
+          refresh();
           emit();
         },
         [
@@ -366,7 +371,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
       L('addVolunteer', 'Add volunteer experience'),
       () => {
         resume.volunteer.push(emptyVolunteer());
-        render();
+        refresh();
       },
       [list]
     );
@@ -379,7 +384,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
         item.institution || `${L('education', 'Education')} ${index + 1}`,
         () => {
           resume.education.splice(index, 1);
-          render();
+          refresh();
           emit();
         },
         [
@@ -427,7 +432,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
       L('addEducation', 'Add education'),
       () => {
         resume.education.push(emptyEducation());
-        render();
+        refresh();
       },
       [list]
     );
@@ -440,7 +445,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
         item.name || `${L('skills', 'Skills')} ${index + 1}`,
         () => {
           resume.skills.splice(index, 1);
-          render();
+          refresh();
           emit();
         },
         [
@@ -466,7 +471,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
       L('addSkill', 'Add skill group'),
       () => {
         resume.skills.push(emptySkill());
-        render();
+        refresh();
       },
       [list]
     );
@@ -479,7 +484,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
         item.language || `${L('language', 'Language')} ${index + 1}`,
         () => {
           resume.languages.splice(index, 1);
-          render();
+          refresh();
           emit();
         },
         [
@@ -502,7 +507,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
       L('addLanguage', 'Add language'),
       () => {
         resume.languages.push(emptyLanguage());
-        render();
+        refresh();
       },
       [list]
     );
@@ -515,7 +520,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
         item.title || `${L('award', 'Award')} ${index + 1}`,
         () => {
           resume.awards.splice(index, 1);
-          render();
+          refresh();
           emit();
         },
         [
@@ -546,7 +551,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
       L('addAward', 'Add award'),
       () => {
         resume.awards.push(emptyAward());
-        render();
+        refresh();
       },
       [list]
     );
@@ -559,7 +564,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
         item.name || `${L('certificate', 'Certificate')} ${index + 1}`,
         () => {
           resume.certificates.splice(index, 1);
-          render();
+          refresh();
           emit();
         },
         [
@@ -590,7 +595,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
       L('addCertificate', 'Add certificate'),
       () => {
         resume.certificates.push(emptyCertificate());
-        render();
+        refresh();
       },
       [list]
     );
@@ -603,7 +608,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
         item.name || `${L('publication', 'Publication')} ${index + 1}`,
         () => {
           resume.publications.splice(index, 1);
-          render();
+          refresh();
           emit();
         },
         [
@@ -638,7 +643,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
       L('addPublication', 'Add publication'),
       () => {
         resume.publications.push(emptyPublication());
-        render();
+        refresh();
       },
       [list]
     );
@@ -651,7 +656,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
         item.name || `${L('interest', 'Interest')} ${index + 1}`,
         () => {
           resume.interests.splice(index, 1);
-          render();
+          refresh();
           emit();
         },
         [
@@ -673,7 +678,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
       L('addInterest', 'Add interest'),
       () => {
         resume.interests.push(emptyInterest());
-        render();
+        refresh();
       },
       [list]
     );
@@ -686,7 +691,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
         item.name || `${L('reference', 'Reference')} ${index + 1}`,
         () => {
           resume.references.splice(index, 1);
-          render();
+          refresh();
           emit();
         },
         [
@@ -707,7 +712,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
       L('addReference', 'Add reference'),
       () => {
         resume.references.push(emptyReference());
-        render();
+        refresh();
       },
       [list]
     );
@@ -720,7 +725,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
         item.name || `${L('project', 'Project')} ${index + 1}`,
         () => {
           resume.projects.splice(index, 1);
-          render();
+          refresh();
           emit();
         },
         [
@@ -760,15 +765,15 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
       L('addProject', 'Add project'),
       () => {
         resume.projects.push(emptyProject());
-        render();
+        refresh();
       },
       [list]
     );
   }
 
   function render() {
-    container.replaceChildren();
-    container.append(
+    const fragment = document.createDocumentFragment();
+    fragment.append(
       renderBasics(),
       renderWork(),
       renderVolunteer(),
@@ -782,19 +787,33 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
       renderReferences(),
       renderProjects()
     );
+    container.replaceChildren(fragment);
+  }
+
+  function mount() {
+    mounted = true;
+    render();
+  }
+
+  function unmount() {
+    if (!mounted) return;
+    container.replaceChildren();
+    mounted = false;
   }
 
   return {
+    mount,
+    unmount,
     setResume(data) {
       resume = normalizeResume(data);
-      render();
+      refresh();
     },
     getResume() {
       return pruneResume(resume);
     },
     setLabels(formLabels) {
       labels = formLabels || {};
-      render();
+      refresh();
     },
   };
 }

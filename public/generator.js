@@ -151,12 +151,14 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     if (mode === 'form') {
       try {
         formEditor.setResume(normalizeResume(parseResumeJson(jsonInput.value)));
+        formEditor.mount();
       } catch (error) {
         showError(t.formSwitchError || translateError(error));
         return false;
       }
     } else {
       syncTextareaFromForm();
+      formEditor.unmount();
     }
 
     editorMode = mode;
