@@ -22,6 +22,9 @@
 
         <header class="zone zone-hero">
             <p class="hero-tag">✦ cosmic resume ✦</p>
+            {{#if basics.image}}
+            <img class="resume-photo" src="{{basics.image}}" alt="{{basics.name}}">
+            {{/if}}
             <h1>{{basics.name}}</h1>
             {{#if basics.label}}
             <p class="hero-label">{{basics.label}}</p>
@@ -32,6 +35,9 @@
                 {{/if}}
                 {{#if basics.phone}}
                 <li><a href="tel:{{basics.phone}}">{{basics.phone}}</a></li>
+                {{/if}}
+                {{#if basics.url}}
+                <li><a href="{{basics.url}}" target="_blank" rel="noopener noreferrer">{{basics.url}}</a></li>
                 {{/if}}
                 {{#if basics.location}}
                 <li>{{locationLine basics.location}}</li>
@@ -58,7 +64,7 @@
                     <div class="bubble-card-head">
                         <div>
                             <h3>{{position}}</h3>
-                            <p class="bubble-sub">{{companyLine name summary}}</p>
+                            <p class="bubble-sub">{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{companyLine name summary}}</a>{{else}}{{companyLine name summary}}{{/if}}</p>
                         </div>
                         <time class="date-bubble">{{formatDateRange startDate endDate}}</time>
                     </div>
@@ -76,6 +82,30 @@
                     <p class="tech-line">{{this}}</p>
                     {{/if}}
                     {{/each}}
+                </article>
+                {{/each}}
+            </section>
+            {{/if}}
+
+            {{#if volunteer}}
+            <section class="zone zone-cyan">
+                <h2><span class="title-bubble">{{labels.volunteer}}</span></h2>
+                {{#each volunteer}}
+                <article class="bubble-card">
+                    <div class="bubble-card-head">
+                        <div>
+                            <h3>{{position}}</h3>
+                            <p class="bubble-sub">{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{volunteerOrgLine organization summary}}</a>{{else}}{{volunteerOrgLine organization summary}}{{/if}}</p>
+                        </div>
+                        <time class="date-bubble">{{formatDateRange startDate endDate}}</time>
+                    </div>
+                    {{#if highlights}}
+                    <ul>
+                        {{#each highlights}}
+                        <li>{{{highlightHtml this}}}</li>
+                        {{/each}}
+                    </ul>
+                    {{/if}}
                 </article>
                 {{/each}}
             </section>
@@ -114,7 +144,7 @@
                 <h2><span class="title-bubble">{{labels.skills}}</span></h2>
                 {{#each skills}}
                 <div class="skill-zone">
-                    <h3>{{name}}</h3>
+                    <h3>{{name}}{{#if level}} <span class="skill-level">({{level}})</span>{{/if}}</h3>
                     <div class="skill-chips">
                         {{#each keywords}}
                         {{{skillPill this}}}
@@ -132,7 +162,12 @@
                     {{#each education}}
                     <div class="mini-bubble">
                         <h3>{{educationTitle this}}</h3>
-                        <p>{{educationSchool this}}</p>
+                        <p>{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{educationSchool this}}</a>{{else}}{{educationSchool this}}{{/if}}{{#if score}} · {{score}}{{/if}}</p>
+                        {{#if courses}}
+                        <ul>
+                            {{#each courses}}<li>{{this}}</li>{{/each}}
+                        </ul>
+                        {{/if}}
                     </div>
                     {{/each}}
                 </section>
@@ -149,6 +184,76 @@
                 </section>
                 {{/if}}
             </div>
+
+            {{#if awards}}
+            <section class="zone zone-yellow">
+                <h2><span class="title-bubble">{{labels.awards}}</span></h2>
+                {{#each awards}}
+                <article class="bubble-card">
+                    <div class="bubble-card-head">
+                        <div>
+                            <h3>{{title}}</h3>
+                            {{#if awarder}}<p class="bubble-sub">{{awarder}}</p>{{/if}}
+                        </div>
+                        {{#if date}}<time class="date-bubble">{{formatDate date}}</time>{{/if}}
+                    </div>
+                    {{#if summary}}<p>{{summary}}</p>{{/if}}
+                </article>
+                {{/each}}
+            </section>
+            {{/if}}
+
+            {{#if certificates}}
+            <section class="zone zone-lime">
+                <h2><span class="title-bubble">{{labels.certificates}}</span></h2>
+                <ul class="lang-list">
+                    {{#each certificates}}
+                    <li>{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{name}}</a>{{else}}{{name}}{{/if}}{{#if issuer}} — {{issuer}}{{/if}}{{#if date}} · {{formatDate date}}{{/if}}</li>
+                    {{/each}}
+                </ul>
+            </section>
+            {{/if}}
+
+            {{#if publications}}
+            <section class="zone zone-yellow">
+                <h2><span class="title-bubble">{{labels.publications}}</span></h2>
+                {{#each publications}}
+                <article class="bubble-card">
+                    <div class="bubble-card-head">
+                        <div>
+                            <h3>{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{name}}</a>{{else}}{{name}}{{/if}}</h3>
+                            {{#if publisher}}<p class="bubble-sub">{{publisher}}</p>{{/if}}
+                        </div>
+                        {{#if releaseDate}}<time class="date-bubble">{{formatDate releaseDate}}</time>{{/if}}
+                    </div>
+                    {{#if summary}}<p>{{summary}}</p>{{/if}}
+                </article>
+                {{/each}}
+            </section>
+            {{/if}}
+
+            {{#if interests}}
+            <section class="zone zone-lime">
+                <h2><span class="title-bubble">{{labels.interests}}</span></h2>
+                <ul class="lang-list">
+                    {{#each interests}}
+                    <li>{{name}}{{#if keywords}}: {{join keywords ", "}}{{/if}}</li>
+                    {{/each}}
+                </ul>
+            </section>
+            {{/if}}
+
+            {{#if references}}
+            <section class="zone zone-violet">
+                <h2><span class="title-bubble">{{labels.references}}</span></h2>
+                {{#each references}}
+                <blockquote class="reference">
+                    {{#if reference}}<p>{{reference}}</p>{{/if}}
+                    {{#if name}}<cite>{{name}}</cite>{{/if}}
+                </blockquote>
+                {{/each}}
+            </section>
+            {{/if}}
         </main>
     </div>
 </body>

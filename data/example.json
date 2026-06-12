@@ -3,11 +3,14 @@
   "basics": {
     "name": "Jane Doe",
     "label": "Senior Software Engineer",
+    "image": "https://api.dicebear.com/9.x/avataaars/png?seed=JaneDoe&size=128",
     "email": "jane.doe@example.com",
     "phone": "+33 6 12 34 56 78",
     "url": "https://janedoe.dev",
     "summary": "Full-stack engineer with 8 years of experience designing and shipping web applications. Strong focus on clean architecture, developer experience, and team mentoring. Comfortable leading technical initiatives from discovery to production.",
     "location": {
+      "address": "42 rue de la Paix",
+      "postalCode": "75002",
       "city": "Paris",
       "countryCode": "FR",
       "region": "Île-de-France"
@@ -29,6 +32,7 @@
     {
       "name": "Acme Corp",
       "position": "Senior Software Engineer",
+      "url": "https://acme.example.com",
       "startDate": "2021-03",
       "summary": "Product platform team · B2B SaaS",
       "highlights": [
@@ -41,6 +45,7 @@
     {
       "name": "StartupXYZ",
       "position": "Full-Stack Developer",
+      "url": "https://startupxyz.example.com",
       "startDate": "2018-06",
       "endDate": "2021-02",
       "summary": "Early-stage fintech startup",
@@ -54,6 +59,7 @@
     {
       "name": "Digital Agency Pro",
       "position": "Web Developer",
+      "url": "https://digitalagency.example.com",
       "startDate": "2016-01",
       "endDate": "2018-05",
       "summary": "Client projects for retail and media",
@@ -66,6 +72,7 @@
     {
       "name": "University Lab",
       "position": "Research Assistant",
+      "url": "https://university-lab.example.edu",
       "startDate": "2014-09",
       "endDate": "2015-12",
       "summary": "Human-computer interaction research",
@@ -75,37 +82,125 @@
       ]
     }
   ],
+  "volunteer": [
+    {
+      "organization": "Code for Paris",
+      "position": "Technical mentor",
+      "url": "https://codeforparis.example.org",
+      "startDate": "2020-01",
+      "summary": "Civic-tech nonprofit · open data projects",
+      "highlights": [
+        "Mentored 3 cohorts of junior developers on public-interest web apps.",
+        "Led workshops on accessible front-end patterns for city services."
+      ]
+    },
+    {
+      "organization": "Rails Girls Paris",
+      "position": "Coach",
+      "url": "https://railsgirls.example.org/paris",
+      "startDate": "2017-06",
+      "endDate": "2019-12",
+      "summary": "Weekend workshops for women entering tech",
+      "highlights": [
+        "Coached 40+ participants across 6 editions.",
+        "Awarded volunteer of the year in 2018."
+      ]
+    }
+  ],
   "education": [
     {
       "institution": "École Nationale Supérieure d'Informatique",
+      "url": "https://ensi.example.edu",
       "area": "Computer Science",
       "studyType": "Master of Engineering",
       "startDate": "2014",
-      "endDate": "2018"
+      "endDate": "2018",
+      "score": "16.5/20",
+      "courses": [
+        "Distributed Systems",
+        "Algorithms & Complexity",
+        "Software Architecture",
+        "Human-Computer Interaction"
+      ]
     },
     {
       "institution": "Lycée Louis-le-Grand",
+      "url": "https://llg.example.edu",
       "area": "Mathematics & Computer Science",
       "studyType": "Preparatory Classes",
       "startDate": "2012",
-      "endDate": "2014"
+      "endDate": "2014",
+      "score": "Mention Très Bien",
+      "courses": [
+        "Advanced Mathematics",
+        "Physics",
+        "Computer Science fundamentals"
+      ]
+    }
+  ],
+  "awards": [
+    {
+      "title": "Best Internal Tool",
+      "date": "2023-11",
+      "awarder": "Acme Corp",
+      "summary": "Platform observability dashboard adopted by all product teams."
+    },
+    {
+      "title": "Open Source Contributor Award",
+      "date": "2022-06",
+      "awarder": "ParisJS Community",
+      "summary": "Recognized for sustained contributions to local developer tooling."
+    }
+  ],
+  "certificates": [
+    {
+      "name": "AWS Certified Solutions Architect – Associate",
+      "date": "2022-09",
+      "issuer": "Amazon Web Services",
+      "url": "https://aws.amazon.com/certification/"
+    },
+    {
+      "name": "Professional Scrum Master I (PSM I)",
+      "date": "2021-04",
+      "issuer": "Scrum.org",
+      "url": "https://www.scrum.org/professional-scrum-certifications"
+    }
+  ],
+  "publications": [
+    {
+      "name": "Pragmatic Event Sourcing for Product Teams",
+      "publisher": "Acme Engineering Blog",
+      "releaseDate": "2023-05",
+      "url": "https://engineering.acme.example.com/event-sourcing",
+      "summary": "A practical guide to introducing event-driven patterns without rewriting the whole stack."
+    },
+    {
+      "name": "Accessible Forms in Modern SPAs",
+      "publisher": "Fronteers Magazine",
+      "releaseDate": "2020-02",
+      "url": "https://fronteers.example.com/accessible-forms",
+      "summary": "Patterns and checklists for WCAG-compliant form UX in React and Vue applications."
     }
   ],
   "skills": [
     {
       "name": "Languages",
+      "level": "Expert",
       "keywords": ["TypeScript", "JavaScript", "Python", "SQL"]
     },
     {
       "name": "Backend & Cloud",
+      "level": "Advanced",
       "keywords": ["Node.js", "Spring Boot", "PostgreSQL", "Docker", "Kubernetes", "AWS"]
     },
     {
       "name": "Frontend",
+      "level": "Advanced",
       "keywords": ["React", "Vue.js", "HTML/CSS", "Accessibility (WCAG)"]
     },
     {
       "name": "Leadership & Methods",
+      "level": "Advanced",
       "keywords": ["Code review", "Mentoring", "Agile", "PSM I"]
     }
   ],
@@ -113,6 +208,26 @@
     { "language": "French", "fluency": "Native" },
     { "language": "English", "fluency": "Fluent" },
     { "language": "Spanish", "fluency": "Intermediate" }
+  ],
+  "interests": [
+    {
+      "name": "Open source",
+      "keywords": ["CLI tooling", "Developer experience", "Documentation"]
+    },
+    {
+      "name": "Outdoors",
+      "keywords": ["Hiking", "Photography", "Urban sketching"]
+    }
+  ],
+  "references": [
+    {
+      "name": "Alex Martin",
+      "reference": "Jane combines strong system design skills with a calm, mentoring leadership style. She was instrumental in our platform modernization."
+    },
+    {
+      "name": "Sophie Bernard",
+      "reference": "A reliable full-stack engineer who ships quality code and raises the bar for testing and accessibility on every project."
+    }
   ],
   "projects": [
     {
@@ -139,10 +254,13 @@
     {
       "name": "Paris Tech Meetup",
       "description": "Monthly community meetup for web developers",
+      "url": "https://paristechmeetup.example.com",
       "startDate": "2019-03",
+      "endDate": "2022-12",
       "highlights": [
         "Organized 40+ events, 200+ regular attendees",
-        "Invited speakers from major tech companies"
+        "Invited speakers from major tech companies",
+        "Won local community prize in 2021"
       ]
     }
   ]

@@ -14,6 +14,9 @@
         <aside class="sidebar">
             <div class="sidebar-body">
             <header>
+                {{#if basics.image}}
+                <img class="resume-photo" src="{{basics.image}}" alt="{{basics.name}}">
+                {{/if}}
                 <h1>{{basics.name}}</h1>
                 <div class="contact-info">
                     {{#if basics.location}}
@@ -42,6 +45,15 @@
                         <a href="tel:{{basics.phone}}">{{basics.phone}}</a>
                     </div>
                     {{/if}}
+                    {{#if basics.url}}
+                    <div>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                        </svg>
+                        <a href="{{basics.url}}" target="_blank" rel="noopener noreferrer">{{basics.url}}</a>
+                    </div>
+                    {{/if}}
                     {{#if basics.profiles}}
                     <div class="contact-social">
                         {{#each basics.profiles}}
@@ -67,7 +79,7 @@
                 <ul class="skills-list">
                     {{#each skills}}
                     <li>
-                        <strong>{{name}} :</strong>
+                        <strong>{{name}}{{#if level}} ({{level}}){{/if}} :</strong>
                         <ul>
                             <li>{{{skillKeywords keywords}}}</li>
                         </ul>
@@ -83,7 +95,12 @@
                 {{#each education}}
                 <div class="education-item">
                     <div class="education-item-title">{{educationTitle this}}</div>
-                    <div class="education-item-school">{{educationSchool this}}</div>
+                    <div class="education-item-school">{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{educationSchool this}}</a>{{else}}{{educationSchool this}}{{/if}}{{#if score}} · {{score}}{{/if}}</div>
+                    {{#if courses}}
+                    <ul>
+                        {{#each courses}}<li>{{this}}</li>{{/each}}
+                    </ul>
+                    {{/if}}
                 </div>
                 {{/each}}
             </section>
@@ -98,6 +115,41 @@
                     <div class="language-level">{{fluency}}</div>
                 </div>
                 {{/each}}
+            </section>
+            {{/if}}
+
+            {{#if awards}}
+            <section>
+                <h2>{{labels.awards}}</h2>
+                {{#each awards}}
+                <div class="education-item">
+                    <div class="education-item-title">{{title}}</div>
+                    {{#if awarder}}<div class="education-item-school">{{awarder}}</div>{{/if}}
+                    {{#if date}}<div class="education-item-dates">{{formatDate date}}</div>{{/if}}
+                </div>
+                {{/each}}
+            </section>
+            {{/if}}
+
+            {{#if certificates}}
+            <section>
+                <h2>{{labels.certificates}}</h2>
+                <ul>
+                    {{#each certificates}}
+                    <li>{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{name}}</a>{{else}}{{name}}{{/if}}{{#if issuer}} — {{issuer}}{{/if}}{{#if date}} · {{formatDate date}}{{/if}}</li>
+                    {{/each}}
+                </ul>
+            </section>
+            {{/if}}
+
+            {{#if interests}}
+            <section>
+                <h2>{{labels.interests}}</h2>
+                <ul>
+                    {{#each interests}}
+                    <li>{{name}}{{#if keywords}}: {{join keywords ", "}}{{/if}}</li>
+                    {{/each}}
+                </ul>
             </section>
             {{/if}}
             </div>
@@ -123,7 +175,7 @@
                     <div class="experience-header">
                         <div>
                             <div class="experience-title">{{position}}</div>
-                            <div class="experience-company">{{companyLine name summary}}</div>
+                            <div class="experience-company">{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{companyLine name summary}}</a>{{else}}{{companyLine name summary}}{{/if}}</div>
                         </div>
                         <div class="experience-dates">{{formatDateRange startDate endDate}}</div>
                     </div>
@@ -141,6 +193,30 @@
                     <p class="technologies">{{this}}</p>
                     {{/if}}
                     {{/each}}
+                </article>
+                {{/each}}
+            </section>
+            {{/if}}
+
+            {{#if volunteer}}
+            <section>
+                <h2>{{labels.volunteer}}</h2>
+                {{#each volunteer}}
+                <article>
+                    <div class="experience-header">
+                        <div>
+                            <div class="experience-title">{{position}}</div>
+                            <div class="experience-company">{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{volunteerOrgLine organization summary}}</a>{{else}}{{volunteerOrgLine organization summary}}{{/if}}</div>
+                        </div>
+                        <div class="experience-dates">{{formatDateRange startDate endDate}}</div>
+                    </div>
+                    {{#if highlights}}
+                    <ul>
+                        {{#each highlights}}
+                        <li>{{{highlightHtml this}}}</li>
+                        {{/each}}
+                    </ul>
+                    {{/if}}
                 </article>
                 {{/each}}
             </section>
@@ -175,6 +251,36 @@
                     {{/if}}
                     {{/each}}
                 </article>
+                {{/each}}
+            </section>
+            {{/if}}
+
+            {{#if publications}}
+            <section>
+                <h2>{{labels.publications}}</h2>
+                {{#each publications}}
+                <article>
+                    <div class="experience-header">
+                        <div>
+                            <div class="experience-title">{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{name}}</a>{{else}}{{name}}{{/if}}</div>
+                            {{#if publisher}}<div class="experience-company">{{publisher}}</div>{{/if}}
+                        </div>
+                        {{#if releaseDate}}<div class="experience-dates">{{formatDate releaseDate}}</div>{{/if}}
+                    </div>
+                    {{#if summary}}<p>{{summary}}</p>{{/if}}
+                </article>
+                {{/each}}
+            </section>
+            {{/if}}
+
+            {{#if references}}
+            <section>
+                <h2>{{labels.references}}</h2>
+                {{#each references}}
+                <blockquote>
+                    {{#if reference}}<p>{{reference}}</p>{{/if}}
+                    {{#if name}}<cite>{{name}}</cite>{{/if}}
+                </blockquote>
                 {{/each}}
             </section>
             {{/if}}

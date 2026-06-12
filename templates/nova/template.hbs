@@ -16,6 +16,9 @@
             <div class="rail-top">
                 <header class="identity">
                     <p class="identity-tag">// profile</p>
+                    {{#if basics.image}}
+                    <img class="resume-photo" src="{{basics.image}}" alt="{{basics.name}}">
+                    {{/if}}
                     <h1>{{basics.name}}</h1>
                     {{#if basics.label}}
                     <p class="identity-label">{{basics.label}}</p>
@@ -33,6 +36,12 @@
                     <li>
                         <span class="contact-key">phone</span>
                         <a href="tel:{{basics.phone}}">{{basics.phone}}</a>
+                    </li>
+                    {{/if}}
+                    {{#if basics.url}}
+                    <li>
+                        <span class="contact-key">url</span>
+                        <a href="{{basics.url}}" target="_blank" rel="noopener noreferrer">{{basics.url}}</a>
                     </li>
                     {{/if}}
                     {{#if basics.location}}
@@ -60,7 +69,7 @@
                 <h2><span class="section-bracket">[</span>{{labels.skills}}<span class="section-bracket">]</span></h2>
                 {{#each skills}}
                 <div class="skill-group">
-                    <h3>{{name}}</h3>
+                    <h3>{{name}}{{#if level}} <span class="lang-level">{{level}}</span>{{/if}}</h3>
                     <div class="skill-chips">
                         {{#each keywords}}
                         {{{skillPill this}}}
@@ -77,7 +86,12 @@
                 {{#each education}}
                 <div class="rail-item">
                     <h3>{{educationTitle this}}</h3>
-                    <p>{{educationSchool this}}</p>
+                    <p>{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{educationSchool this}}</a>{{else}}{{educationSchool this}}{{/if}}{{#if score}} · {{score}}{{/if}}</p>
+                    {{#if courses}}
+                    <ul>
+                        {{#each courses}}<li>{{this}}</li>{{/each}}
+                    </ul>
+                    {{/if}}
                 </div>
                 {{/each}}
             </section>
@@ -91,6 +105,46 @@
                     <li>
                         <span class="lang-name">{{language}}</span>
                         <span class="lang-level">{{fluency}}</span>
+                    </li>
+                    {{/each}}
+                </ul>
+            </section>
+            {{/if}}
+
+            {{#if awards}}
+            <section class="rail-section">
+                <h2><span class="section-bracket">[</span>{{labels.awards}}<span class="section-bracket">]</span></h2>
+                {{#each awards}}
+                <div class="rail-item">
+                    <h3>{{title}}</h3>
+                    {{#if awarder}}<p>{{awarder}}{{#if date}} · {{formatDate date}}{{/if}}</p>{{else}}{{#if date}}<p>{{formatDate date}}</p>{{/if}}{{/if}}
+                </div>
+                {{/each}}
+            </section>
+            {{/if}}
+
+            {{#if certificates}}
+            <section class="rail-section">
+                <h2><span class="section-bracket">[</span>{{labels.certificates}}<span class="section-bracket">]</span></h2>
+                <ul class="lang-list">
+                    {{#each certificates}}
+                    <li>
+                        <span class="lang-name">{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{name}}</a>{{else}}{{name}}{{/if}}</span>
+                        <span class="lang-level">{{#if issuer}}{{issuer}}{{/if}}{{#if date}}{{#if issuer}} · {{/if}}{{formatDate date}}{{/if}}</span>
+                    </li>
+                    {{/each}}
+                </ul>
+            </section>
+            {{/if}}
+
+            {{#if interests}}
+            <section class="rail-section">
+                <h2><span class="section-bracket">[</span>{{labels.interests}}<span class="section-bracket">]</span></h2>
+                <ul class="lang-list">
+                    {{#each interests}}
+                    <li>
+                        <span class="lang-name">{{name}}</span>
+                        {{#if keywords}}<span class="lang-level">{{join keywords ", "}}</span>{{/if}}
                     </li>
                     {{/each}}
                 </ul>
@@ -114,7 +168,7 @@
                     <div class="entry-head">
                         <div>
                             <h3>{{position}}</h3>
-                            <p class="entry-sub">{{companyLine name summary}}</p>
+                            <p class="entry-sub">{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{companyLine name summary}}</a>{{else}}{{companyLine name summary}}{{/if}}</p>
                         </div>
                         <time>{{formatDateRange startDate endDate}}</time>
                     </div>
@@ -132,6 +186,30 @@
                     <p class="tech-line">{{this}}</p>
                     {{/if}}
                     {{/each}}
+                </article>
+                {{/each}}
+            </section>
+            {{/if}}
+
+            {{#if volunteer}}
+            <section class="main-section">
+                <h2><span class="section-bracket">[</span>{{labels.volunteer}}<span class="section-bracket">]</span></h2>
+                {{#each volunteer}}
+                <article class="entry">
+                    <div class="entry-head">
+                        <div>
+                            <h3>{{position}}</h3>
+                            <p class="entry-sub">{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{volunteerOrgLine organization summary}}</a>{{else}}{{volunteerOrgLine organization summary}}{{/if}}</p>
+                        </div>
+                        <time>{{formatDateRange startDate endDate}}</time>
+                    </div>
+                    {{#if highlights}}
+                    <ul>
+                        {{#each highlights}}
+                        <li>{{{highlightHtml this}}}</li>
+                        {{/each}}
+                    </ul>
+                    {{/if}}
                 </article>
                 {{/each}}
             </section>
@@ -160,6 +238,36 @@
                         {{/each}}
                     </ul>
                     {{/if}}
+                </article>
+                {{/each}}
+            </section>
+            {{/if}}
+
+            {{#if publications}}
+            <section class="main-section">
+                <h2><span class="section-bracket">[</span>{{labels.publications}}<span class="section-bracket">]</span></h2>
+                {{#each publications}}
+                <article class="entry">
+                    <div class="entry-head">
+                        <div>
+                            <h3>{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{name}}</a>{{else}}{{name}}{{/if}}</h3>
+                            {{#if publisher}}<p class="entry-sub">{{publisher}}</p>{{/if}}
+                        </div>
+                        {{#if releaseDate}}<time>{{formatDate releaseDate}}</time>{{/if}}
+                    </div>
+                    {{#if summary}}<p>{{summary}}</p>{{/if}}
+                </article>
+                {{/each}}
+            </section>
+            {{/if}}
+
+            {{#if references}}
+            <section class="main-section">
+                <h2><span class="section-bracket">[</span>{{labels.references}}<span class="section-bracket">]</span></h2>
+                {{#each references}}
+                <article class="entry">
+                    {{#if reference}}<p>{{reference}}</p>{{/if}}
+                    {{#if name}}<cite>{{name}}</cite>{{/if}}
                 </article>
                 {{/each}}
             </section>

@@ -3,9 +3,15 @@ import {
   pruneResume,
   emptyProfile,
   emptyWork,
+  emptyVolunteer,
   emptyEducation,
+  emptyAward,
+  emptyCertificate,
+  emptyPublication,
   emptySkill,
   emptyLanguage,
+  emptyInterest,
+  emptyReference,
   emptyProject,
   linesToArray,
   arrayToLines,
@@ -120,6 +126,10 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
       b.label = v;
       emit();
     })));
+    fields.appendChild(field(L('fieldImage', 'Photo URL'), input('url', b.image, (v) => {
+      b.image = v;
+      emit();
+    })));
     fields.appendChild(field(L('fieldEmail', 'Email'), input('email', b.email, (v) => {
       b.email = v;
       emit();
@@ -130,6 +140,14 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
     })));
     fields.appendChild(field(L('fieldUrl', 'Website'), input('url', b.url, (v) => {
       b.url = v;
+      emit();
+    })));
+    fields.appendChild(field(L('fieldAddress', 'Address'), input('text', loc.address, (v) => {
+      loc.address = v;
+      emit();
+    })));
+    fields.appendChild(field(L('fieldPostalCode', 'Postal code'), input('text', loc.postalCode, (v) => {
+      loc.postalCode = v;
       emit();
     })));
     fields.appendChild(field(L('fieldCity', 'City'), input('text', loc.city, (v) => {
@@ -208,6 +226,10 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
               item.name = v;
               emit();
             })),
+            field(L('fieldWorkUrl', 'Company URL'), input('url', item.url, (v) => {
+              item.url = v;
+              emit();
+            })),
             field(L('fieldStartDate', 'Start'), input('text', item.startDate, (v) => {
               item.startDate = v;
               emit();
@@ -240,6 +262,62 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
     );
   }
 
+  function renderVolunteer() {
+    const list = el('div', 'form-card-list');
+    resume.volunteer.forEach((item, index) => {
+      list.appendChild(card(
+        item.position || item.organization || `${L('volunteer', 'Volunteer')} ${index + 1}`,
+        () => {
+          resume.volunteer.splice(index, 1);
+          render();
+          emit();
+        },
+        [
+          el('div', 'form-grid', [
+            field(L('fieldPosition', 'Position'), input('text', item.position, (v) => {
+              item.position = v;
+              emit();
+            })),
+            field(L('fieldOrganization', 'Organization'), input('text', item.organization, (v) => {
+              item.organization = v;
+              emit();
+            })),
+            field(L('fieldVolunteerUrl', 'URL'), input('url', item.url, (v) => {
+              item.url = v;
+              emit();
+            })),
+            field(L('fieldStartDate', 'Start'), input('text', item.startDate, (v) => {
+              item.startDate = v;
+              emit();
+            })),
+            field(L('fieldEndDate', 'End'), input('text', item.endDate, (v) => {
+              item.endDate = v;
+              emit();
+            })),
+          ]),
+          field(L('fieldVolunteerSummary', 'Summary'), input('text', item.summary, (v) => {
+            item.summary = v;
+            emit();
+          })),
+          field(L('fieldHighlights', 'Highlights'), textArea(arrayToLines(item.highlights), (v) => {
+            item.highlights = linesToArray(v);
+            emit();
+          }, 4)),
+          el('p', 'form-hint', [L('highlightsHint', 'One bullet per line')]),
+        ]
+      ));
+    });
+    return section(
+      L('sectionVolunteer', 'Volunteer'),
+      L('addVolunteer', 'Add volunteer experience'),
+      () => {
+        resume.volunteer.push(emptyVolunteer());
+        render();
+      },
+      [list]
+    );
+  }
+
   function renderEducation() {
     const list = el('div', 'form-card-list');
     resume.education.forEach((item, index) => {
@@ -264,6 +342,14 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
               item.area = v;
               emit();
             })),
+            field(L('fieldEducationUrl', 'URL'), input('url', item.url, (v) => {
+              item.url = v;
+              emit();
+            })),
+            field(L('fieldScore', 'Score'), input('text', item.score, (v) => {
+              item.score = v;
+              emit();
+            })),
             field(L('fieldStartDate', 'Start'), input('text', item.startDate, (v) => {
               item.startDate = v;
               emit();
@@ -273,6 +359,11 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
               emit();
             })),
           ]),
+          field(L('fieldCourses', 'Courses'), textArea(arrayToLines(item.courses), (v) => {
+            item.courses = linesToArray(v);
+            emit();
+          }, 3)),
+          el('p', 'form-hint', [L('coursesHint', 'One course per line')]),
         ]
       ));
     });
@@ -300,6 +391,10 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
         [
           field(L('fieldSkillName', 'Category'), input('text', item.name, (v) => {
             item.name = v;
+            emit();
+          })),
+          field(L('fieldSkillLevel', 'Level'), input('text', item.level, (v) => {
+            item.level = v;
             emit();
           })),
           field(L('fieldKeywords', 'Keywords'), input('text', arrayToCsv(item.keywords), (v) => {
@@ -350,6 +445,206 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
       L('addLanguage', 'Add language'),
       () => {
         resume.languages.push(emptyLanguage());
+        render();
+      },
+      [list]
+    );
+  }
+
+  function renderAwards() {
+    const list = el('div', 'form-card-list');
+    resume.awards.forEach((item, index) => {
+      list.appendChild(card(
+        item.title || `${L('award', 'Award')} ${index + 1}`,
+        () => {
+          resume.awards.splice(index, 1);
+          render();
+          emit();
+        },
+        [
+          el('div', 'form-grid', [
+            field(L('fieldAwardTitle', 'Title'), input('text', item.title, (v) => {
+              item.title = v;
+              emit();
+            })),
+            field(L('fieldAwardDate', 'Date'), input('text', item.date, (v) => {
+              item.date = v;
+              emit();
+            })),
+            field(L('fieldAwarder', 'Awarder'), input('text', item.awarder, (v) => {
+              item.awarder = v;
+              emit();
+            })),
+          ]),
+          field(L('fieldAwardSummary', 'Summary'), textArea(item.summary, (v) => {
+            item.summary = v;
+            emit();
+          }, 2)),
+        ]
+      ));
+    });
+    return section(
+      L('sectionAwards', 'Awards'),
+      L('addAward', 'Add award'),
+      () => {
+        resume.awards.push(emptyAward());
+        render();
+      },
+      [list]
+    );
+  }
+
+  function renderCertificates() {
+    const list = el('div', 'form-card-list');
+    resume.certificates.forEach((item, index) => {
+      list.appendChild(card(
+        item.name || `${L('certificate', 'Certificate')} ${index + 1}`,
+        () => {
+          resume.certificates.splice(index, 1);
+          render();
+          emit();
+        },
+        [
+          el('div', 'form-grid', [
+            field(L('fieldCertificateName', 'Name'), input('text', item.name, (v) => {
+              item.name = v;
+              emit();
+            })),
+            field(L('fieldCertificateDate', 'Date'), input('text', item.date, (v) => {
+              item.date = v;
+              emit();
+            })),
+            field(L('fieldIssuer', 'Issuer'), input('text', item.issuer, (v) => {
+              item.issuer = v;
+              emit();
+            })),
+            field(L('fieldCertificateUrl', 'URL'), input('url', item.url, (v) => {
+              item.url = v;
+              emit();
+            })),
+          ]),
+        ]
+      ));
+    });
+    return section(
+      L('sectionCertificates', 'Certificates'),
+      L('addCertificate', 'Add certificate'),
+      () => {
+        resume.certificates.push(emptyCertificate());
+        render();
+      },
+      [list]
+    );
+  }
+
+  function renderPublications() {
+    const list = el('div', 'form-card-list');
+    resume.publications.forEach((item, index) => {
+      list.appendChild(card(
+        item.name || `${L('publication', 'Publication')} ${index + 1}`,
+        () => {
+          resume.publications.splice(index, 1);
+          render();
+          emit();
+        },
+        [
+          el('div', 'form-grid', [
+            field(L('fieldPublicationName', 'Title'), input('text', item.name, (v) => {
+              item.name = v;
+              emit();
+            })),
+            field(L('fieldPublisher', 'Publisher'), input('text', item.publisher, (v) => {
+              item.publisher = v;
+              emit();
+            })),
+            field(L('fieldReleaseDate', 'Release date'), input('text', item.releaseDate, (v) => {
+              item.releaseDate = v;
+              emit();
+            })),
+            field(L('fieldPublicationUrl', 'URL'), input('url', item.url, (v) => {
+              item.url = v;
+              emit();
+            })),
+          ]),
+          field(L('fieldPublicationSummary', 'Summary'), textArea(item.summary, (v) => {
+            item.summary = v;
+            emit();
+          }, 2)),
+        ]
+      ));
+    });
+    return section(
+      L('sectionPublications', 'Publications'),
+      L('addPublication', 'Add publication'),
+      () => {
+        resume.publications.push(emptyPublication());
+        render();
+      },
+      [list]
+    );
+  }
+
+  function renderInterests() {
+    const list = el('div', 'form-card-list');
+    resume.interests.forEach((item, index) => {
+      list.appendChild(card(
+        item.name || `${L('interest', 'Interest')} ${index + 1}`,
+        () => {
+          resume.interests.splice(index, 1);
+          render();
+          emit();
+        },
+        [
+          field(L('fieldInterestName', 'Name'), input('text', item.name, (v) => {
+            item.name = v;
+            emit();
+          })),
+          field(L('fieldKeywords', 'Keywords'), input('text', arrayToCsv(item.keywords), (v) => {
+            item.keywords = csvToArray(v);
+            emit();
+          })),
+          el('p', 'form-hint', [L('keywordsHint', 'Comma-separated')]),
+        ]
+      ));
+    });
+    return section(
+      L('sectionInterests', 'Interests'),
+      L('addInterest', 'Add interest'),
+      () => {
+        resume.interests.push(emptyInterest());
+        render();
+      },
+      [list]
+    );
+  }
+
+  function renderReferences() {
+    const list = el('div', 'form-card-list');
+    resume.references.forEach((item, index) => {
+      list.appendChild(card(
+        item.name || `${L('reference', 'Reference')} ${index + 1}`,
+        () => {
+          resume.references.splice(index, 1);
+          render();
+          emit();
+        },
+        [
+          field(L('fieldReferenceName', 'Name'), input('text', item.name, (v) => {
+            item.name = v;
+            emit();
+          })),
+          field(L('fieldReferenceText', 'Reference'), textArea(item.reference, (v) => {
+            item.reference = v;
+            emit();
+          }, 3)),
+        ]
+      ));
+    });
+    return section(
+      L('sectionReferences', 'References'),
+      L('addReference', 'Add reference'),
+      () => {
+        resume.references.push(emptyReference());
         render();
       },
       [list]
@@ -413,9 +708,15 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
     container.append(
       renderBasics(),
       renderWork(),
+      renderVolunteer(),
       renderEducation(),
+      renderAwards(),
+      renderCertificates(),
+      renderPublications(),
       renderSkills(),
       renderLanguages(),
+      renderInterests(),
+      renderReferences(),
       renderProjects()
     );
   }
