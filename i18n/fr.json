@@ -29,6 +29,8 @@
     "downloadJson": "Télécharger",
     "downloadJsonTitle": "Télécharger le JSON",
     "displayHtml": "Afficher HTML",
+    "displayHtmlTitle": "Télécharger et ouvrir le CV en HTML",
+    "displayHtmlPopupBlocked": "Popup bloquée. Le fichier HTML a été téléchargé ; autorisez les popups pour l'aperçu dans un onglet.",
     "printPdf": "Imprimer / PDF",
     "editorLabelPrefix": "Données, au format ",
     "editorLabelLink": "JSON Resume",

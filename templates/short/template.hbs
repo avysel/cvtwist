@@ -179,7 +179,7 @@
                     <div class="experience-header">
                         <div>
                             <div class="experience-title">{{position}}</div>
-                            <div class="experience-company">{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{companyLine name summary}}</a>{{else}}{{companyLine name summary}}{{/if}}</div>
+                            <div class="experience-company">{{{companyMetaHtml name summary url}}}</div>
                         </div>
                         <div class="experience-dates">{{formatDateRange startDate endDate}}</div>
                     </div>
@@ -210,7 +210,7 @@
                     <div class="experience-header">
                         <div>
                             <div class="experience-title">{{position}}</div>
-                            <div class="experience-company">{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{volunteerOrgLine organization summary}}</a>{{else}}{{volunteerOrgLine organization summary}}{{/if}}</div>
+                            <div class="experience-company">{{{volunteerOrgMetaHtml organization summary url}}}</div>
                         </div>
                         <div class="experience-dates">{{formatDateRange startDate endDate}}</div>
                     </div>

@@ -68,7 +68,7 @@
                     <div class="bubble-card-head">
                         <div>
                             <h3>{{position}}</h3>
-                            <p class="bubble-sub">{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{companyLine name summary}}</a>{{else}}{{companyLine name summary}}{{/if}}</p>
+                            <p class="bubble-sub">{{{companyMetaHtml name summary url}}}</p>
                         </div>
                         <time class="date-bubble">{{formatDateRange startDate endDate}}</time>
                     </div>
@@ -99,7 +99,7 @@
                     <div class="bubble-card-head">
                         <div>
                             <h3>{{position}}</h3>
-                            <p class="bubble-sub">{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{volunteerOrgLine organization summary}}</a>{{else}}{{volunteerOrgLine organization summary}}{{/if}}</p>
+                            <p class="bubble-sub">{{{volunteerOrgMetaHtml organization summary url}}}</p>
                         </div>
                         <time class="date-bubble">{{formatDateRange startDate endDate}}</time>
                     </div>

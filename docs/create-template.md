@@ -74,7 +74,8 @@ Enregistrés dans [`lib/helpers.js`](../lib/helpers.js) : ne les recopiez pas da
 | `{{labels.*}}` | Titres de sections (fr/en) |
 | `{{formatDateRange start end}}` | Plage de dates localisée |
 | `{{locationLine basics.location}}` | Ville, pays |
-| `{{companyLine name summary}}` | Ligne entreprise · contexte |
+| `{{companyLine name summary}}` | Ligne entreprise · contexte (texte) |
+| `{{{companyMetaHtml name summary url}}}` | Société (lien si `url`) puis contexte |
 | `{{educationTitle this}}` / `{{educationSchool this}}` | Formation |
 | `{{{skillKeywords keywords}}}` | Liste de compétences (HTML) |
 | `{{{skillPill this}}}` | Pastille compétence (`.pill`) |

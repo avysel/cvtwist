@@ -172,7 +172,7 @@
                     <div class="entry-head">
                         <div>
                             <h3>{{position}}</h3>
-                            <p class="entry-sub">{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{companyLine name summary}}</a>{{else}}{{companyLine name summary}}{{/if}}</p>
+                            <p class="entry-sub">{{{companyMetaHtml name summary url}}}</p>
                         </div>
                         <time>{{formatDateRange startDate endDate}}</time>
                     </div>
@@ -203,7 +203,7 @@
                     <div class="entry-head">
                         <div>
                             <h3>{{position}}</h3>
-                            <p class="entry-sub">{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{volunteerOrgLine organization summary}}</a>{{else}}{{volunteerOrgLine organization summary}}{{/if}}</p>
+                            <p class="entry-sub">{{{volunteerOrgMetaHtml organization summary url}}}</p>
                         </div>
                         <time>{{formatDateRange startDate endDate}}</time>
                     </div>

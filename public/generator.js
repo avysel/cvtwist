@@ -5,7 +5,7 @@ import {
 import { injectPrintUtilities } from '../lib/print-utils.js';
 import { parseResumeJson } from '../lib/validate.js';
 import { normalizeResume } from '../lib/resume-form.js';
-import { htmlForDisplay } from '../lib/display-html.js';
+import { downloadHtmlForDisplay, openHtmlForDisplay } from '../lib/display-html.js';
 import { createConfirmDialog } from './confirm-dialog.js';
 import { createFormEditor } from './form-editor.js';
 import { attachJsonLineNumbers } from './json-line-numbers.js';
@@ -265,7 +265,13 @@ export function createGenerator(Handlebars, elements, siteConfig) {
       downloadJsonBtn.textContent = t.downloadJson || 'Download';
       setTooltip(downloadJsonBtn, t.downloadJsonTitle || t.downloadJson || 'Download JSON');
     }
-    if (displayHtmlBtn) displayHtmlBtn.textContent = t.displayHtml || 'Display HTML';
+    if (displayHtmlBtn) {
+      displayHtmlBtn.textContent = t.displayHtml || 'Display HTML';
+      setTooltip(
+        displayHtmlBtn,
+        t.displayHtmlTitle || t.displayHtml || 'Download and open HTML',
+      );
+    }
     if (printPdfBtn) printPdfBtn.textContent = t.printPdf || 'Print / PDF';
     if (ui.editorLabel) {
       const schemaUrl = siteConfig.links?.jsonResume || 'https://jsonresume.org/schema';
@@ -561,14 +567,22 @@ export function createGenerator(Handlebars, elements, siteConfig) {
   displayHtmlBtn.addEventListener('click', () => {
     if (!lastHtml) return;
     clearError();
-    const blob = new Blob([htmlForDisplay(lastHtml)], { type: 'text/html;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    try {
+      const resume = getResumeData();
+      const slug = (resume.basics?.name || 'resume')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '') || 'resume';
+      downloadHtmlForDisplay(lastHtml, `${slug}-cv.html`);
+      if (!openHtmlForDisplay(lastHtml)) {
+        showError(
+          labels.tool?.displayHtmlPopupBlocked
+            || 'Popup blocked. The HTML file was downloaded; allow popups to preview in a tab.',
+        );
+      }
+    } catch (error) {
+      showError(translateError(error));
+    }
   });
 
   printPdfBtn.addEventListener('click', async () => {

@@ -29,6 +29,8 @@
     "downloadJson": "Download",
     "downloadJsonTitle": "Download JSON file",
     "displayHtml": "Display HTML",
+    "displayHtmlTitle": "Download and open resume as HTML",
+    "displayHtmlPopupBlocked": "Popup blocked. The HTML file was downloaded; allow popups to preview in a tab.",
     "printPdf": "Print / PDF",
     "editorLabelPrefix": "Data in ",
     "editorLabelLink": "JSON Resume",

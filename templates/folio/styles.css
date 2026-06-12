@@ -387,6 +387,24 @@ a {
     color: var(--copper);
 }
 
+
+.entry-org-name {
+    font-weight: 500;
+}
+
+.entry-context {
+    font-weight: 400;
+}
+.entry-org-name a {
+    font-weight: inherit;
+    text-decoration: none;
+}
+
+.entry-org-name a:hover {
+    text-decoration: underline;
+}
+
+
 @media print {
     @page {
         margin: var(--page-text-y) 0;

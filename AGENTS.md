@@ -23,7 +23,7 @@ npm run thumbnails               # régénère templates/*/thumbnail-{id}.webp
 | i18n | `i18n/fr.json`, `en.json`, `faq-*.json`, `guide-*.json` |
 | Build | `build.mjs`, `config/site.json` |
 
-Templates : `default` (défaut), `short`, `classic`, `modern`, `formal`, `nova`, `psyche`. Locales : `fr`, `en`.
+Templates : `default` (défaut), `short`, `classic`, `modern`, `formal`, `nova`, `psyche`, `folio`, `swiss`, `mono`, `emerald`, `sapphire`. Locales : `fr`, `en`.
 
 Pages : `index.html` (`generator`, hero + éditeur scrollable ; mode focus plein écran via CTA ou `#app`), `app.html` (redirige vers `index.html#app`), `linkedin-import.html` (`linkedin`), `create-template.html` (`guide`), `faq.html` (`faq`) : nav header + footer via `shell.js`. Hero / focus : `public/landing.js`. Extension Chrome : `extension/` (import → `/?import=1`).
 

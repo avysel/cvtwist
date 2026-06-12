@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{basics.name}} - CV</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>{{{styles}}}</style>
+</head>
+<body>
+    <div class="resume">
+        <header class="header">
+            <div class="header__grid">
+                <div class="header__identity">
+                    {{#if basics.image}}
+                    <img class="resume-photo" src="{{basics.image}}" alt="{{basics.name}}">
+                    {{/if}}
+                    <div>
+                        <h1>{{basics.name}}</h1>
+                        {{#if basics.label}}
+                        <p class="header-label">{{basics.label}}</p>
+                        {{/if}}
+                    </div>
+                </div>
+                <ul class="header-contact">
+                    {{#if basics.email}}
+                    <li><span class="contact-key">@</span><a href="mailto:{{basics.email}}">{{basics.email}}</a></li>
+                    {{/if}}
+                    {{#if basics.phone}}
+                    <li><span class="contact-key">T</span><a href="tel:{{basics.phone}}">{{basics.phone}}</a></li>
+                    {{/if}}
+                    {{#if basics.url}}
+                    <li><span class="contact-key">W</span><a href="{{basics.url}}" target="_blank" rel="noopener noreferrer">{{profileShortUrl basics.url}}</a></li>
+                    {{/if}}
+                    {{#if basics.location}}
+                    <li><span class="contact-key">L</span>{{locationLine basics.location}}</li>
+                    {{/if}}
+                    {{#each basics.profiles}}
+                    <li><span class="contact-key">{{network}}</span><a href="{{url}}" target="_blank" rel="noopener noreferrer">{{profileShortUrl url}}</a></li>
+                    {{/each}}
+                </ul>
+            </div>
+        </header>
+
+        <div class="resume__body">
+            {{#if basics.summary}}
+            <section class="section">
+                <h2>{{labels.profile}}</h2>
+                <p class="summary">{{basics.summary}}</p>
+            </section>
+            {{/if}}
+
+            {{#if work}}
+            <section class="section">
+                <h2>{{labels.experience}}</h2>
+                {{#each work}}
+                <article class="entry">
+                    <div class="entry-row">
+                        <div class="entry-main">
+                            <h3>{{position}}</h3>
+                            <p class="entry-meta">{{{companyMetaHtml name summary url}}}</p>
+                        </div>
+                        <time class="entry-date">{{formatDateRange startDate endDate}}</time>
+                    </div>
+                    {{#if highlights}}
+                    <ul>
+                        {{#each highlights}}
+                        {{#unless (isTechLine this)}}
+                        <li>{{{highlightHtml this}}}</li>
+                        {{/unless}}
+                        {{/each}}
+                    </ul>
+                    {{/if}}
+                    {{#each highlights}}
+                    {{#if (isTechLine this)}}
+                    <p class="tech-line">{{this}}</p>
+                    {{/if}}
+                    {{/each}}
+                </article>
+                {{/each}}
+            </section>
+            {{/if}}
+
+            {{#if volunteer}}
+            <section class="section">
+                <h2>{{labels.volunteer}}</h2>
+                {{#each volunteer}}
+                <article class="entry">
+                    <div class="entry-row">
+                        <div class="entry-main">
+                            <h3>{{position}}</h3>
+                            <p class="entry-meta">{{{volunteerOrgMetaHtml organization summary url}}}</p>
+                        </div>
+                        <time class="entry-date">{{formatDateRange startDate endDate}}</time>
+                    </div>
+                    {{#if highlights}}
+                    <ul>
+                        {{#each highlights}}
+                        <li>{{{highlightHtml this}}}</li>
+                        {{/each}}
+                    </ul>
+                    {{/if}}
+                </article>
+                {{/each}}
+            </section>
+            {{/if}}
+
+            {{#if projects}}
+            <section class="section">
+                <h2>{{labels.projects}}</h2>
+                {{#each projects}}
+                <article class="entry">
+                    <div class="entry-row">
+                        <div class="entry-main">
+                            <h3>{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{name}}</a>{{else}}{{name}}{{/if}}</h3>
+                            {{#if description}}
+                            <p class="entry-meta">{{description}}</p>
+                            {{/if}}
+                        </div>
+                        <time class="entry-date">{{formatDateRange startDate endDate}}</time>
+                    </div>
+                    {{#if highlights}}
+                    <ul>
+                        {{#each highlights}}
+                        {{#unless (isTechLine this)}}
+                        <li>{{{highlightHtml this}}}</li>
+                        {{/unless}}
+                        {{/each}}
+                    </ul>
+                    {{/if}}
+                </article>
+                {{/each}}
+            </section>
+            {{/if}}
+
+            <div class="section-grid">
+                {{#if skills}}
+                <section class="section">
+                    <h2>{{labels.skills}}</h2>
+                    {{#each skills}}
+                    <div class="skill-row">
+                        <span class="skill-name">{{name}}{{#if level}} <span class="skill-level">({{level}})</span>{{/if}}</span>
+                        <span class="skill-values">{{{skillKeywords keywords}}}</span>
+                    </div>
+                    {{/each}}
+                </section>
+                {{/if}}
+
+                {{#if education}}
+                <section class="section">
+                    <h2>{{labels.education}}</h2>
+                    {{#each education}}
+                    <div class="side-entry">
+                        <h3>{{educationTitle this}}</h3>
+                        <p>{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{educationSchool this}}</a>{{else}}{{educationSchool this}}{{/if}}{{#if score}} · {{score}}{{/if}}</p>
+                    </div>
+                    {{/each}}
+                </section>
+                {{/if}}
+            </div>
+
+            {{#if languages}}
+            <section class="section section--compact">
+                <h2>{{labels.languages}}</h2>
+                <ul class="lang-list">
+                    {{#each languages}}
+                    <li><span>{{language}}</span><span>{{fluency}}</span></li>
+                    {{/each}}
+                </ul>
+            </section>
+            {{/if}}
+
+            {{#if awards}}
+            <section class="section">
+                <h2>{{labels.awards}}</h2>
+                {{#each awards}}
+                <article class="entry entry--compact">
+                    <div class="entry-row">
+                        <div class="entry-main">
+                            <h3>{{title}}</h3>
+                            {{#if awarder}}<p class="entry-meta">{{awarder}}</p>{{/if}}
+                        </div>
+                        {{#if date}}<time class="entry-date">{{formatDate date}}</time>{{/if}}
+                    </div>
+                    {{#if summary}}<p>{{summary}}</p>{{/if}}
+                </article>
+                {{/each}}
+            </section>
+            {{/if}}
+
+            {{#if certificates}}
+            <section class="section section--compact">
+                <h2>{{labels.certificates}}</h2>
+                <ul class="simple-list">
+                    {{#each certificates}}
+                    <li>{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{name}}</a>{{else}}{{name}}{{/if}}{{#if issuer}} — {{issuer}}{{/if}}{{#if date}} · {{formatDate date}}{{/if}}</li>
+                    {{/each}}
+                </ul>
+            </section>
+            {{/if}}
+
+            {{#if publications}}
+            <section class="section">
+                <h2>{{labels.publications}}</h2>
+                {{#each publications}}
+                <article class="entry entry--compact">
+                    <div class="entry-row">
+                        <div class="entry-main">
+                            <h3>{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{name}}</a>{{else}}{{name}}{{/if}}</h3>
+                            {{#if publisher}}<p class="entry-meta">{{publisher}}</p>{{/if}}
+                        </div>
+                        {{#if releaseDate}}<time class="entry-date">{{formatDate releaseDate}}</time>{{/if}}
+                    </div>
+                    {{#if summary}}<p>{{summary}}</p>{{/if}}
+                </article>
+                {{/each}}
+            </section>
+            {{/if}}
+
+            {{#if interests}}
+            <section class="section section--compact">
+                <h2>{{labels.interests}}</h2>
+                <ul class="simple-list">
+                    {{#each interests}}
+                    <li>{{name}}{{#if keywords}}: {{join keywords ", "}}{{/if}}</li>
+                    {{/each}}
+                </ul>
+            </section>
+            {{/if}}
+
+            {{#if references}}
+            <section class="section">
+                <h2>{{labels.references}}</h2>
+                {{#each references}}
+                <blockquote class="reference">
+                    {{#if reference}}<p>{{reference}}</p>{{/if}}
+                    {{#if name}}<cite>{{name}}</cite>{{/if}}
+                </blockquote>
+                {{/each}}
+            </section>
+            {{/if}}
+        </div>
+    </div>
+</body>
+</html>

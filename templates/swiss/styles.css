@@ -102,9 +102,10 @@ body {
 
 .header-contact li {
     display: grid;
-    grid-template-columns: 3.5em 1fr;
-    gap: 0.35rem;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 0.5rem;
     margin-bottom: 0.15rem;
+    align-items: baseline;
 }
 
 .contact-key {
@@ -112,6 +113,7 @@ body {
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: var(--light);
+    white-space: nowrap;
 }
 
 .header-contact a {
@@ -316,6 +318,24 @@ body {
 a {
     color: var(--red);
 }
+
+
+.entry-org-name {
+    font-weight: 500;
+}
+
+.entry-context {
+    font-weight: 400;
+}
+.entry-org-name a {
+    font-weight: inherit;
+    text-decoration: none;
+}
+
+.entry-org-name a:hover {
+    text-decoration: underline;
+}
+
 
 @media print {
     @page {

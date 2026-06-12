@@ -74,7 +74,8 @@ Registered in [`lib/helpers.js`](../lib/helpers.js): do not duplicate them in th
 | `{{labels.*}}` | Section headings (fr/en) |
 | `{{formatDateRange start end}}` | Localized date range |
 | `{{locationLine basics.location}}` | City, country |
-| `{{companyLine name summary}}` | Company · context line |
+| `{{companyLine name summary}}` | Company · context line (plain text) |
+| `{{{companyMetaHtml name summary url}}}` | Company (linked if `url`) then context |
 | `{{educationTitle this}}` / `{{educationSchool this}}` | Education |
 | `{{{skillKeywords keywords}}}` | Skill list (HTML) |
 | `{{{skillPill this}}}` | Skill pill (`.pill` class) |
