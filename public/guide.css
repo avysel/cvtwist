@@ -202,21 +202,21 @@
   font-weight: 600;
 }
 
-.guide-cta {
+.guide-article a.guide-cta {
   display: inline-block;
-  margin: 0.5rem 0 1rem;
+  margin: 0.5rem 0.75rem 1rem 0;
   padding: 0.5rem 1rem;
   background: var(--accent);
-  color: white;
+  color: #fff;
   text-decoration: none;
   border-radius: 6px;
   font-weight: 600;
   font-size: 0.9rem;
 }
 
-.guide-cta:hover {
+.guide-article a.guide-cta:hover {
   opacity: 0.92;
-  color: white;
+  color: #fff;
 }
 
 .site-footer__links {
