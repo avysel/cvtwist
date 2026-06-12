@@ -48,7 +48,11 @@
 }
 
 .form-section {
-  margin-bottom: 1.25rem;
+  margin-bottom: 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--panel);
 }
 
 .form-section__head {
@@ -56,13 +60,59 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  margin-bottom: 0.65rem;
+  padding: 0.55rem 0.65rem;
+  cursor: pointer;
+  user-select: none;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.form-section__head:hover {
+  background: var(--panel);
+}
+
+.form-section__head:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.form-section--collapsed .form-section__head {
+  border-bottom: none;
+}
+
+.form-section__head-start {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.form-section__chevron {
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1;
+  transition: transform 0.15s ease;
+}
+
+.form-section--collapsed .form-section__chevron {
+  transform: rotate(-90deg);
 }
 
 .form-section__title {
+  margin: 0;
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--text);
+}
+
+.form-section__body {
+  padding: 0.65rem;
+}
+
+.form-section--collapsed .form-section__body {
+  display: none;
 }
 
 .form-subsection {

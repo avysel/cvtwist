@@ -134,6 +134,8 @@
       "addInterest": "Add interest",
       "addReference": "Add reference",
       "addProject": "Add project",
+      "sectionExpand": "Expand {title} section",
+      "sectionCollapse": "Collapse {title} section",
       "remove": "Remove",
       "removeConfirm": "Remove \"{name}\"?",
       "profile": "Profile",

@@ -134,6 +134,8 @@
       "addInterest": "Ajouter un centre d'intérêt",
       "addReference": "Ajouter une référence",
       "addProject": "Ajouter un projet",
+      "sectionExpand": "Déplier la section {title}",
+      "sectionCollapse": "Replier la section {title}",
       "remove": "Supprimer",
       "removeConfirm": "Supprimer « {name} » ?",
       "profile": "Profil",

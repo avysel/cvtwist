@@ -52,9 +52,25 @@ function textArea(value, onInput, rows = 3) {
   return node;
 }
 
+const SECTION_IDS = [
+  'basics',
+  'work',
+  'volunteer',
+  'education',
+  'awards',
+  'certificates',
+  'publications',
+  'skills',
+  'languages',
+  'interests',
+  'references',
+  'projects',
+];
+
 export function createFormEditor(container, { onChange, confirmRemove }) {
   let resume = normalizeResume({ basics: { name: '' } });
   let labels = {};
+  const sectionOpen = new Map(SECTION_IDS.map((id) => [id, true]));
 
   function L(key, fallback) {
     return labels[key] || fallback;
@@ -90,16 +106,52 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
     return btn;
   }
 
-  function section(title, addLabel, onAdd, bodyChildren) {
-    const wrap = el('section', 'form-section');
+  function isSectionOpen(sectionId) {
+    return sectionOpen.get(sectionId) !== false;
+  }
+
+  function toggleSection(sectionId) {
+    sectionOpen.set(sectionId, !isSectionOpen(sectionId));
+    render();
+  }
+
+  function section(sectionId, title, addLabel, onAdd, bodyChildren) {
+    const open = isSectionOpen(sectionId);
+    const wrap = el('section', open ? 'form-section' : 'form-section form-section--collapsed');
+
     const head = el('div', 'form-section__head');
-    head.appendChild(el('h2', 'form-section__title', [title]));
+    head.setAttribute('role', 'button');
+    head.setAttribute('tabindex', '0');
+    head.setAttribute('aria-expanded', String(open));
+    head.setAttribute('aria-controls', `form-section-${sectionId}`);
+    head.setAttribute('aria-label', (open
+      ? L('sectionCollapse', 'Collapse {title}')
+      : L('sectionExpand', 'Expand {title}')
+    ).replace('{title}', title));
+
+    const headStart = el('div', 'form-section__head-start', [
+      el('span', 'form-section__chevron', ['▾']),
+      el('h2', 'form-section__title', [title]),
+    ]);
+    head.appendChild(headStart);
+
     if (onAdd) {
-      head.appendChild(addBtn(addLabel, onAdd));
+      const add = addBtn(addLabel, onAdd);
+      add.addEventListener('click', (event) => event.stopPropagation());
+      head.appendChild(add);
     }
-    wrap.appendChild(head);
+
+    head.addEventListener('click', () => toggleSection(sectionId));
+    head.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        toggleSection(sectionId);
+      }
+    });
+
     const body = el('div', 'form-section__body', bodyChildren);
-    wrap.appendChild(body);
+    body.id = `form-section-${sectionId}`;
+    wrap.append(head, body);
     return wrap;
   }
 
@@ -203,7 +255,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
     profilesWrap.appendChild(profileList);
 
     const body = el('div', '', [fields, profilesWrap]);
-    return section(L('sectionBasics', 'Identity'), null, null, [body]);
+    return section('basics', L('sectionBasics', 'Identity'), null, null, [body]);
   }
 
   function renderWork() {
@@ -252,6 +304,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
       ));
     });
     return section(
+      'work',
       L('sectionWork', 'Experience'),
       L('addWork', 'Add experience'),
       () => {
@@ -308,6 +361,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
       ));
     });
     return section(
+      'volunteer',
       L('sectionVolunteer', 'Volunteer'),
       L('addVolunteer', 'Add volunteer experience'),
       () => {
@@ -368,6 +422,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
       ));
     });
     return section(
+      'education',
       L('sectionEducation', 'Education'),
       L('addEducation', 'Add education'),
       () => {
@@ -406,6 +461,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
       ));
     });
     return section(
+      'skills',
       L('sectionSkills', 'Skills'),
       L('addSkill', 'Add skill group'),
       () => {
@@ -441,6 +497,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
       ));
     });
     return section(
+      'languages',
       L('sectionLanguages', 'Languages'),
       L('addLanguage', 'Add language'),
       () => {
@@ -484,6 +541,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
       ));
     });
     return section(
+      'awards',
       L('sectionAwards', 'Awards'),
       L('addAward', 'Add award'),
       () => {
@@ -527,6 +585,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
       ));
     });
     return section(
+      'certificates',
       L('sectionCertificates', 'Certificates'),
       L('addCertificate', 'Add certificate'),
       () => {
@@ -574,6 +633,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
       ));
     });
     return section(
+      'publications',
       L('sectionPublications', 'Publications'),
       L('addPublication', 'Add publication'),
       () => {
@@ -608,6 +668,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
       ));
     });
     return section(
+      'interests',
       L('sectionInterests', 'Interests'),
       L('addInterest', 'Add interest'),
       () => {
@@ -641,6 +702,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
       ));
     });
     return section(
+      'references',
       L('sectionReferences', 'References'),
       L('addReference', 'Add reference'),
       () => {
@@ -693,6 +755,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
       ));
     });
     return section(
+      'projects',
       L('sectionProjects', 'Projects'),
       L('addProject', 'Add project'),
       () => {
