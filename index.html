@@ -30,11 +30,15 @@
 
     <section class="generator-hero landing-hero" id="intro" aria-labelledby="hero-title">
         <div class="generator-hero__inner">
-            <div class="generator-hero__copy">
-                <h1 class="generator-hero__title" id="hero-title">Free resume generator</h1>
-                <p class="generator-hero__lead" id="hero-lead">Enter your career data as JSON Resume or via the form, preview live, and export to HTML or PDF. Your data never leaves your browser.</p>
-            </div>
-            <ul class="generator-hero__features" id="hero-features" aria-label="Features"></ul>
+            <h1 class="generator-hero__title" id="hero-title">Free resume generator</h1>
+            <p class="generator-hero__lead" id="hero-lead">Enter your career data as JSON Resume or via the form, preview live, and export to HTML or PDF. Your data never leaves your browser.</p>
+            <p class="hero-format-line" id="hero-format-line">
+                <span id="hero-format-prefix">The</span>
+                <a class="hero-format-name" id="hero-format-link" href="https://jsonresume.org/schema" target="_blank" rel="noopener noreferrer"><strong id="hero-format-name">JSON Resume</strong></a>
+                <span id="hero-format-suffix">standard separates content from layout:</span>
+                <span class="hero-format-flow" aria-hidden="true"><span id="hero-format-step-data">data</span> → <span id="hero-format-template">template</span> → <span id="hero-format-export">PDF</span></span>
+            </p>
+            <ul class="hero-benefits" id="hero-benefits"></ul>
             <div class="landing-hero__actions">
                 <button type="button" id="hero-cta" class="landing-cta-btn landing-cta-btn--primary">Create my resume</button>
                 <a href="faq.html" id="hero-cta-secondary" class="landing-cta-btn landing-cta-btn--secondary">Learn more</a>
@@ -160,7 +164,7 @@
                 const res = await fetch(`i18n/${locale}.json`);
                 if (!res.ok) throw new Error(`Locale not found: ${locale}`);
                 const labels = await res.json();
-                applyLandingI18n(labels, locale);
+                applyLandingI18n(labels, locale, siteConfig);
             }
 
             const shell = await mountShell({

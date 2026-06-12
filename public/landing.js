@@ -2,8 +2,9 @@ import { localeHref } from './shell.js';
 
 const FOCUS_KEY = 'cv-generator-app-focus';
 
-export function applyLandingI18n(labels, locale) {
+export function applyLandingI18n(labels, locale, siteConfig = {}) {
   const t = labels.tool || {};
+  const schemaUrl = siteConfig.links?.jsonResume || 'https://jsonresume.org/schema';
 
   document.title = t.homePageTitle || t.pageTitle || t.navTitle || 'CV Generator';
 
@@ -16,18 +17,53 @@ export function applyLandingI18n(labels, locale) {
       || 'Enter your career data as JSON Resume or via the form, preview live, and export to HTML or PDF. Your data never leaves your browser.';
   }
 
-  const heroFeatures = document.getElementById('hero-features');
-  if (heroFeatures) {
-    const features = [t.heroFeature1, t.heroFeature2, t.heroFeature3].filter(Boolean);
-    heroFeatures.replaceChildren(
-      ...features.map((text) => {
+  const heroFormatPrefix = document.getElementById('hero-format-prefix');
+  if (heroFormatPrefix) heroFormatPrefix.textContent = t.heroFormatPrefix || 'The';
+
+  const heroFormatName = document.getElementById('hero-format-name');
+  if (heroFormatName) heroFormatName.textContent = t.heroFormatName || 'JSON Resume';
+
+  const heroFormatSuffix = document.getElementById('hero-format-suffix');
+  if (heroFormatSuffix) {
+    heroFormatSuffix.textContent = t.heroFormatSuffix || 'standard separates content from layout:';
+  }
+
+  const heroFormatStepData = document.getElementById('hero-format-step-data');
+  if (heroFormatStepData) heroFormatStepData.textContent = t.heroFormatStepData || 'data';
+
+  const heroFormatTemplate = document.getElementById('hero-format-template');
+  if (heroFormatTemplate) heroFormatTemplate.textContent = t.heroFormatTemplate || 'template';
+
+  const heroFormatExport = document.getElementById('hero-format-export');
+  if (heroFormatExport) heroFormatExport.textContent = t.heroFormatExport || 'PDF';
+
+  const heroFormatLink = document.getElementById('hero-format-link');
+  if (heroFormatLink) {
+    heroFormatLink.href = schemaUrl;
+    if (t.heroFormatLinkLabel) {
+      heroFormatLink.setAttribute('aria-label', t.heroFormatLinkLabel);
+    }
+  }
+
+  const heroFormatLine = document.getElementById('hero-format-line');
+  if (heroFormatLine && t.heroFormatLineLabel) {
+    heroFormatLine.setAttribute('aria-label', t.heroFormatLineLabel);
+  }
+
+  const heroBenefits = document.getElementById('hero-benefits');
+  if (heroBenefits) {
+    const benefits = Array.isArray(t.heroBenefits) ? t.heroBenefits : [];
+    heroBenefits.replaceChildren(
+      ...benefits.map((item) => {
+        const label = typeof item === 'string' ? item : (item.title || '');
         const li = document.createElement('li');
-        li.textContent = text;
+        li.className = 'hero-benefits__pill';
+        li.textContent = label;
         return li;
       }),
     );
-    if (t.heroFeaturesLabel) {
-      heroFeatures.setAttribute('aria-label', t.heroFeaturesLabel);
+    if (t.heroBenefitsLabel) {
+      heroBenefits.setAttribute('aria-label', t.heroBenefitsLabel);
     }
   }
 
