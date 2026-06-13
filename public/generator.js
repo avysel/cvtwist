@@ -130,6 +130,18 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     return normalizeResume(parseResumeJson(jsonInput.value));
   }
 
+  function resumeSlug(name) {
+    return (name || 'resume')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '') || 'resume';
+  }
+
+  function resumePrintTitle(name) {
+    const trimmed = typeof name === 'string' ? name.trim() : '';
+    return trimmed ? `${trimmed} - CV` : 'CV';
+  }
+
   function syncTextareaFromForm() {
     setJsonInput(JSON.stringify(formEditor.getResume(), null, 2));
   }
@@ -547,10 +559,7 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     try {
       const resume = getResumeData();
       const content = JSON.stringify(resume, null, 2);
-      const slug = (resume.basics?.name || 'resume')
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-|-$/g, '') || 'resume';
+      const slug = resumeSlug(resume.basics?.name);
       const blob = new Blob([content], { type: 'application/json;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
@@ -569,10 +578,7 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     clearError();
     try {
       const resume = getResumeData();
-      const slug = (resume.basics?.name || 'resume')
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-|-$/g, '') || 'resume';
+      const slug = resumeSlug(resume.basics?.name);
       downloadHtmlForDisplay(lastHtml, `${slug}-cv.html`);
       if (!openHtmlForDisplay(lastHtml)) {
         showError(
@@ -593,15 +599,20 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     const doc = previewFrame.contentDocument;
     if (!doc) return;
 
-    const previousTitle = doc.title;
-    doc.title = '\u00A0';
+    const resume = getResumeData();
+    const printTitle = resumePrintTitle(resume.basics?.name);
+    const previousIframeTitle = doc.title;
+    const previousPageTitle = document.title;
+    doc.title = printTitle;
+    if (pageTitle) pageTitle.textContent = printTitle;
 
     if (doc.fonts?.ready) {
       await doc.fonts.ready;
     }
 
     const restoreTitle = () => {
-      doc.title = previousTitle;
+      doc.title = previousIframeTitle;
+      if (pageTitle) pageTitle.textContent = previousPageTitle;
     };
     printWindow.addEventListener('afterprint', restoreTitle, { once: true });
 

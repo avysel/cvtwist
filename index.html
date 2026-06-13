@@ -68,7 +68,12 @@
         </div>
     </section>
 
-    <main class="generator-main" id="app">
+    <div class="generator-app" id="app">
+        <div class="app-focus-bar">
+            <p class="app-focus-bar__label" id="app-focus-label">Éditeur</p>
+            <button type="button" id="app-focus-toggle" class="app-focus-toggle" aria-pressed="false"></button>
+        </div>
+        <main class="generator-main">
         <div class="editor-pane">
             <div class="pane-header pane-header--editor">
                 <div class="pane-header__start">
@@ -123,7 +128,8 @@
                 </div>
             </div>
         </div>
-    </main>
+        </main>
+    </div>
 
     <div id="site-footer"></div>
 

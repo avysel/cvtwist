@@ -3,6 +3,31 @@ import { applySeo } from './seo.js';
 
 const FOCUS_KEY = 'cv-generator-app-focus';
 
+let focusLabels = null;
+
+export function updateAppFocusToggle(labels) {
+  if (labels) focusLabels = labels;
+  const btn = document.getElementById('app-focus-toggle');
+  const barLabel = document.getElementById('app-focus-label');
+  if (!btn || document.body.dataset.page !== 'generator') return;
+
+  const t = (labels || focusLabels)?.tool || {};
+  if (barLabel) {
+    barLabel.textContent = t.appFocusBarLabel || 'Editor';
+  }
+  const inFocus = document.body.classList.contains('app-focus');
+  btn.setAttribute('aria-pressed', inFocus ? 'true' : 'false');
+  btn.textContent = inFocus
+    ? (t.appFocusExit || 'Back to site')
+    : (t.appFocusEnter || 'Full screen');
+  btn.setAttribute(
+    'aria-label',
+    inFocus
+      ? (t.appFocusExitLabel || t.appFocusExit || 'Leave full screen and return to site')
+      : (t.appFocusEnterLabel || t.appFocusEnter || 'Open editor in full screen'),
+  );
+}
+
 export function applyLandingI18n(labels, locale, siteConfig = {}) {
   const t = labels.tool || {};
   const schemaUrl = siteConfig.links?.jsonResume || 'https://jsonresume.org/schema';
@@ -80,6 +105,8 @@ export function applyLandingI18n(labels, locale, siteConfig = {}) {
     ctaSecondary.href = localeHref('faq.html', locale);
   }
 
+  updateAppFocusToggle(labels);
+
   applySeo({
     siteConfig,
     page: 'generator',
@@ -105,6 +132,7 @@ export function initPageChrome() {
   const app = document.getElementById('app');
   const cta = document.getElementById('hero-cta');
   const footer = document.getElementById('site-footer');
+  const focusToggle = document.getElementById('app-focus-toggle');
 
   function enterAppFocus({ scroll = true } = {}) {
     document.body.classList.add('app-focus');
@@ -112,6 +140,7 @@ export function initPageChrome() {
     if (intro) intro.setAttribute('aria-hidden', 'true');
     if (footer) footer.hidden = true;
     syncUrlFocus(true);
+    updateAppFocusToggle();
     if (scroll && app) {
       app.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -123,12 +152,21 @@ export function initPageChrome() {
     if (intro) intro.removeAttribute('aria-hidden');
     if (footer) footer.hidden = false;
     syncUrlFocus(false);
+    updateAppFocusToggle();
     if (scroll && intro) {
       intro.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
 
   cta?.addEventListener('click', () => enterAppFocus());
+
+  focusToggle?.addEventListener('click', () => {
+    if (document.body.classList.contains('app-focus')) {
+      exitAppFocus();
+    } else {
+      enterAppFocus();
+    }
+  });
 
   document.addEventListener('click', (event) => {
     const brand = event.target.closest('.site-nav__brand-link');
@@ -160,6 +198,8 @@ export function initPageChrome() {
     requestAnimationFrame(() => {
       enterAppFocus({ scroll: location.hash === '#app' || params.get('import') === '1' });
     });
+  } else {
+    updateAppFocusToggle();
   }
 
   return { enterAppFocus, exitAppFocus };
