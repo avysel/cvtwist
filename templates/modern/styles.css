@@ -234,13 +234,6 @@ section h2 {
     background: var(--accent);
 }
 
-.tech-line {
-    font-size: 8pt;
-    color: var(--ink-light);
-    font-style: italic;
-    margin-top: 0.2rem;
-}
-
 /* Skills pills */
 .skill-group {
     margin-bottom: 0.6rem;
@@ -412,11 +405,6 @@ a {
         break-inside: auto;
         page-break-inside: auto;
         padding-bottom: 1mm;
-    }
-
-    .tech-line {
-        break-before: avoid;
-        page-break-before: avoid;
     }
 
     section h2 {

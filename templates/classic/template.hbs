@@ -66,16 +66,9 @@
                     <div class="timeline-content">
                         <ul>
                             {{#each highlights}}
-                            {{#unless (isTechLine this)}}
-                            <li>{{{highlightHtml this}}}</li>
-                            {{/unless}}
+                                <li>{{{highlightHtml this}}}</li>
                             {{/each}}
                         </ul>
-                        {{#each highlights}}
-                        {{#if (isTechLine this)}}
-                        <p class="tech-line">{{this}}</p>
-                        {{/if}}
-                        {{/each}}
                     </div>
                     {{/if}}
                 </div>
@@ -101,7 +94,7 @@
                     <div class="timeline-content">
                         <ul>
                             {{#each highlights}}
-                            <li>{{{highlightHtml this}}}</li>
+                                <li>{{{highlightHtml this}}}</li>
                             {{/each}}
                         </ul>
                     </div>
@@ -131,9 +124,7 @@
                     <div class="timeline-content">
                         <ul>
                             {{#each highlights}}
-                            {{#unless (isTechLine this)}}
-                            <li>{{{highlightHtml this}}}</li>
-                            {{/unless}}
+                                <li>{{{highlightHtml this}}}</li>
                             {{/each}}
                         </ul>
                     </div>

@@ -215,12 +215,6 @@ body {
     font-weight: 600;
 }
 
-.tech-line {
-    font-size: 7.5pt;
-    color: var(--light);
-    margin-top: 0.15rem;
-}
-
 .skill-row {
     margin-bottom: 0.4rem;
     font-size: 8pt;

@@ -39,7 +39,7 @@
         "Led migration from monolith to microservices, cutting deployment time by 60%.",
         "Designed event-driven integration layer used by 5 product teams.",
         "Mentored 4 developers and introduced pair programming practices.",
-        "Tech: TypeScript, Node.js, Kubernetes, PostgreSQL, Kafka"
+        "Stack: TypeScript, Node.js, Kubernetes, PostgreSQL, Kafka"
       ]
     },
     {
@@ -53,7 +53,7 @@
         "Built MVP and first 3 releases as employee #8.",
         "Set up CI/CD with GitHub Actions and automated test suite (85% coverage).",
         "Integrated Stripe payments and KYC provider APIs.",
-        "Tech: React, Node.js, MongoDB, AWS"
+        "Stack: React, Node.js, MongoDB, AWS"
       ]
     },
     {
@@ -66,7 +66,7 @@
       "highlights": [
         "Delivered 12+ client websites and e-commerce integrations.",
         "Improved Core Web Vitals scores by 40% on average across projects.",
-        "Tech: JavaScript, PHP, WordPress, Sass"
+        "Stack: JavaScript, PHP, WordPress, Sass"
       ]
     },
     {
@@ -248,7 +248,7 @@
       "endDate": "2021-08",
       "highlights": [
         "IndexedDB sync with conflict resolution",
-        "Tech: Vue.js, Service Workers, CRDT"
+        "Stack: Vue.js, Service Workers, CRDT"
       ]
     },
     {

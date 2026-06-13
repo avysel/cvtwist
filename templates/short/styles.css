@@ -388,14 +388,6 @@
             text-decoration: underline;
         }
         
-        /* Technologies paragraph */
-        .technologies {
-            font-size: 8.5pt;
-            color: var(--color-text-muted);
-            font-style: italic;
-            margin-top: 0.4em;
-        }
-        
         /* Teaching items - more compact format */
         .teaching-item {
             margin-bottom: 0.8em;

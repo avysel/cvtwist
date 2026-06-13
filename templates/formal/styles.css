@@ -202,13 +202,6 @@ body {
     color: var(--light);
 }
 
-.tech-line {
-    font-size: 8.5pt;
-    color: var(--light);
-    font-style: italic;
-    margin-top: 0.2rem;
-}
-
 /* Footer grid */
 .footer-grid {
     display: grid;

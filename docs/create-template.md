@@ -80,7 +80,6 @@ Enregistrés dans [`lib/helpers.js`](../lib/helpers.js) : ne les recopiez pas da
 | `{{{skillKeywords keywords}}}` | Liste de compétences (HTML) |
 | `{{{skillPill this}}}` | Pastille compétence (`.pill`) |
 | `{{{highlightHtml this}}}` | Puce avec liens cliquables |
-| `{{isTechLine this}}` | Détecte une ligne « Tech : … » |
 | `{{profileShortUrl url}}` | URL courte pour profils |
 | `{{eq a b}}` | Comparaison (ex. réseau GitHub) |
 

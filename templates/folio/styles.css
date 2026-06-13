@@ -254,13 +254,6 @@ body {
     background: var(--copper);
 }
 
-.tech-line {
-    font-size: 8pt;
-    color: var(--ink-light);
-    font-style: italic;
-    margin-top: 0.2rem;
-}
-
 .entry__note {
     font-size: 9pt;
     color: var(--ink-muted);

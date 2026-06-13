@@ -80,7 +80,6 @@ Registered in [`lib/helpers.js`](../lib/helpers.js): do not duplicate them in th
 | `{{{skillKeywords keywords}}}` | Skill list (HTML) |
 | `{{{skillPill this}}}` | Skill pill (`.pill` class) |
 | `{{{highlightHtml this}}}` | Bullet with clickable links |
-| `{{isTechLine this}}` | Detects a "Tech: …" line |
 | `{{profileShortUrl url}}` | Short URL for profiles |
 | `{{eq a b}}` | Equality (e.g. GitHub network) |
 

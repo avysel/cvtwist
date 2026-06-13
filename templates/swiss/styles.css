@@ -224,18 +224,11 @@ body {
 }
 
 .entry ul li::before {
-    content: '—';
+    content: "•";
     position: absolute;
     left: 0;
     color: var(--red);
-    font-weight: 700;
-}
-
-.tech-line {
-    font-size: 8pt;
-    color: var(--light);
-    font-style: italic;
-    margin-top: 0.15rem;
+    font-weight: 600;
 }
 
 .skill-row {

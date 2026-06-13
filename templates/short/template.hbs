@@ -186,17 +186,10 @@
                     {{#if highlights}}
                     <ul>
                         {{#each highlights}}
-                        {{#unless (isTechLine this)}}
-                        <li>{{{highlightHtml this}}}</li>
-                        {{/unless}}
+                            <li>{{{highlightHtml this}}}</li>
                         {{/each}}
                     </ul>
                     {{/if}}
-                    {{#each highlights}}
-                    {{#if (isTechLine this)}}
-                    <p class="technologies">{{this}}</p>
-                    {{/if}}
-                    {{/each}}
                 </article>
                 {{/each}}
             </section>
@@ -217,7 +210,7 @@
                     {{#if highlights}}
                     <ul>
                         {{#each highlights}}
-                        <li>{{{highlightHtml this}}}</li>
+                            <li>{{{highlightHtml this}}}</li>
                         {{/each}}
                     </ul>
                     {{/if}}
@@ -243,17 +236,10 @@
                     {{#if highlights}}
                     <ul>
                         {{#each highlights}}
-                        {{#unless (isTechLine this)}}
-                        <li>{{{highlightHtml this}}}</li>
-                        {{/unless}}
+                            <li>{{{highlightHtml this}}}</li>
                         {{/each}}
                     </ul>
                     {{/if}}
-                    {{#each highlights}}
-                    {{#if (isTechLine this)}}
-                    <p class="technologies">{{this}}</p>
-                    {{/if}}
-                    {{/each}}
                 </article>
                 {{/each}}
             </section>

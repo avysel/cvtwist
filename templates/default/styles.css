@@ -165,12 +165,6 @@ body {
     margin-bottom: 0.12rem;
 }
 
-.tech-line {
-    font-size: 9pt;
-    color: var(--light);
-    margin-top: 0.2rem;
-}
-
 .skill-row {
     display: grid;
     grid-template-columns: 32mm 1fr;
