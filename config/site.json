@@ -10,5 +10,6 @@
     "jsonResume": "https://jsonresume.org/schema",
     "jsonResumeHome": "https://jsonresume.org/",
     "source": "https://github.com/avysel/cv-generator"
-  }
+  },
+  "googleAnalyticsId": "G-JQ83TYTYD2"
 }

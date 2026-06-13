@@ -1,10 +1,11 @@
-import { writeFile, mkdir, cp, rm } from 'node:fs/promises';
+import { writeFile, mkdir, cp, rm, readFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { generateDataManifest } from './lib/manifest.mjs';
 import { generateTemplateThumbnails } from './lib/generate-thumbnails.mjs';
 import { generateTemplateManifest } from './lib/template-manifest.mjs';
 import { generateSeoFiles } from './lib/seo.mjs';
+import { injectAnalyticsIntoHtml } from './lib/analytics.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -47,6 +48,10 @@ async function main() {
   await rm(distDir, { recursive: true, force: true });
   await mkdir(distDir, { recursive: true });
   await copyStaticSite(distDir);
+  const siteConfig = JSON.parse(
+    await readFile(join(__dirname, 'config/site.json'), 'utf8'),
+  );
+  await injectAnalyticsIntoHtml(distDir, siteConfig);
   await generateSeoFiles(__dirname, distDir);
   console.log('✓ static site → dist/');
 }
