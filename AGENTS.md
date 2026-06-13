@@ -1,46 +1,22 @@
-# CV Generator : guide agent
+# CV Generator — guide agent
 
-Générateur public JSON Resume → HTML → PDF. **100 % client**, déployé via `dist/`.
+Générateur JSON Resume → HTML → PDF, **100 % client**. Setup, scripts, layout, build et déploiement : **[DEVELOPERS.md](DEVELOPERS.md)**. Ajouter un template : **[CREATE-TEMPLATE.md](CREATE-TEMPLATE.md)** / **[CONTRIBUTING.md](CONTRIBUTING.md)**.
 
-## Stack
+## Stack (rappel)
 
-Vanilla JS (ES modules), Handlebars (CDN navigateur + `lib/render.js` Node). Pas de backend, pas de bundler/React/Vue sans demande explicite. Tester via `npm run preview` (port 3456), jamais `file://`. Seul `data/example.json` est publié dans `dist/`.
+Vanilla JS (ES modules), Handlebars (`lib/render.js` Node + CDN navigateur). Pas de backend, pas de React/Vue/bundler sans demande explicite.
 
-```bash
-npm install && npm run preview   # dev
-npm run build                    # → dist/ (+ thumbnails)
-npm run thumbnails               # régénère templates/*/thumbnail-{id}.webp
-```
+## Conventions code
 
-## Fichiers clés
+1. **Scope minimal** — patterns existants (modules ES, imports relatifs).
+2. **UI visible** → clé dans `i18n/fr.json` **et** `i18n/en.json` (`tool.*`).
+3. **Confirmations destructives** → `public/confirm-dialog.js`, pas `window.confirm()`.
+4. **Nouveau template** → `templates/{id}/` uniquement ; ne pas éditer `templates/manifest.json` (régénéré au build).
+5. **Nouvelle page** → `data-page` sur `<body>`, entrée dans `PAGE_IDS` (`public/shell.js`).
+6. **Helpers Handlebars** → `lib/helpers.js` ; pas de duplication client/Node.
+7. **Hero / mode focus** → `public/landing.js` ; plein écran via CTA ou `#app`.
 
-| Zone | Fichiers |
-|------|----------|
-| App | `public/generator.js`, `public/form-editor.js`, `public/landing.js`, `lib/resume-form.js` |
-| Shell | `public/shell.js`, `public/theme.js`, `public/confirm-dialog.js` |
-| Rendu | `lib/render.js`, `lib/helpers.js`, `lib/validate.js` |
-| Templates | `templates/{id}/` (`template.hbs`, `styles.css`, `manifest.json` optionnel : `name`, `author`, `thumbnail` ; `thumbnail-{id}.webp` généré au build) ; catalogue `templates/manifest.json` généré |
-| i18n | `i18n/fr.json`, `en.json`, `faq-*.json`, `guide-*.json` |
-| Build | `build.mjs`, `config/site.json` |
-
-Templates : `default` (défaut), `short`, `classic`, `modern`, `formal`, `nova`, `psyche`, `folio`, `swiss`, `mono`, `emerald`, `sapphire`. Locales : `fr`, `en`.
-
-Pages : `index.html` (`generator`, hero + éditeur scrollable ; mode focus plein écran via CTA ou `#app`), `app.html` (redirige vers `index.html#app`), `linkedin-import.html` (`linkedin`), `create-template.html` (`guide`), `faq.html` (`faq`) : nav header + footer via `shell.js`. Hero / focus : `public/landing.js`. Extension Chrome : `extension/` (import → `/?import=1`).
-
-## Conventions
-
-1. Scope minimal, patterns existants (modules ES, imports relatifs).
-2. Chaîne UI visible → clé dans `fr.json` **et** `en.json` (`tool.*`).
-3. Confirmations destructives → `confirm-dialog.js`, pas `window.confirm()`.
-4. Nouveau template → dossier `templates/{id}/` uniquement ; `npm run preview` / `build` régénère `templates/manifest.json`.
-5. Nouvelle page → `data-page` sur `<body>`, `PAGE_IDS` dans `shell.js`.
-6. Logique Handlebars partagée → `lib/helpers.js`, pas de duplication client/Node.
-
-**localStorage** (ne pas renommer sans migration) : `cv-generator-draft`, `cv-generator-editor-mode` (`json`|`form`), `cv-generator-locale`, `cv-generator-theme`.
-
-## Build & hors scope
-
-`build.mjs` copie le statique, régénère `data/manifest.json` et `templates/manifest.json`, filtre `data/` à `example.json`. Déployer `dist/` uniquement. Ne pas ajouter de données perso ni `BUILD_TARGETS` ici.
+**localStorage** — ne pas renommer sans migration : `cv-generator-draft`, `cv-generator-editor-mode` (`json`|`form`), `cv-generator-locale`, `cv-generator-theme`. Détail : [DEVELOPERS.md](DEVELOPERS.md#project-layout).
 
 ## Git
 
@@ -49,7 +25,12 @@ Commit/push **uniquement sur ordre explicite**. Quand demandé : `git commit -S 
 ## Avant de terminer
 
 - [ ] i18n fr + en si textes UI
-- [ ] `npm run preview` (pas `file://`) ; `npm run build` si statique touché
+- [ ] `npm run preview` (jamais `file://`) ; `npm run build` si statique touché — voir [DEVELOPERS.md](DEVELOPERS.md#local-development)
 - [ ] Aucun JSON perso dans `dist/data/`
 
-**Anti-patterns** : dépendance npm lourde inutile, envoi de données CV vers un serveur, édition manuelle de `dist/`.
+## Anti-patterns
+
+- Dépendance npm lourde non justifiée
+- Envoi de données CV vers un serveur
+- Édition manuelle de `dist/`
+- Données perso ou `BUILD_TARGETS` dans ce repo
