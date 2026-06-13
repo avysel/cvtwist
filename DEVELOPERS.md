@@ -114,5 +114,5 @@ npm run build
 
 - [README.md](README.md) — project overview
 - [CONTRIBUTING.md](CONTRIBUTING.md) — contributing, adding a template
-- [docs/create-template.md](docs/create-template.md) — create a template
+- [CREATE-TEMPLATE.md](CREATE-TEMPLATE.md) — create a template
 - [AGENTS.md](AGENTS.md) — conventions for agents / contributors

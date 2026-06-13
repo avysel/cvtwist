@@ -2,7 +2,7 @@
 
 A template is an HTML + CSS layout that turns [JSON Resume](https://jsonresume.org/schema) into a printable CV. This guide explains how to add one to the generator.
 
-> Interactive version: [create-template.html](../create-template.html) on the deployed site, or `npm run preview` then `/create-template.html`.
+> On the deployed site: [create-template.html](create-template.html), or `npm run preview` then `/create-template.html`.
 
 ## In brief
 
@@ -67,7 +67,7 @@ Run `npm run preview` (never `file://`), open the generator, pick your template,
 
 ## Available Handlebars helpers
 
-Registered in [`lib/helpers.js`](../lib/helpers.js): do not duplicate them in the template.
+Registered in [`lib/helpers.js`](lib/helpers.js): do not duplicate them in the template.
 
 | Helper | Purpose |
 |--------|---------|
@@ -85,7 +85,7 @@ Registered in [`lib/helpers.js`](../lib/helpers.js): do not duplicate them in th
 
 ## Print and links
 
-- [`lib/print-utils.js`](../lib/print-utils.js) automatically appends `http(s)` URLs when printing so links stay readable on paper.
+- [`lib/print-utils.js`](lib/print-utils.js) automatically appends `http(s)` URLs when printing so links stay readable on paper.
 - For a PDF without browser headers (URL, page numbers), uncheck **Headers and footers** in the print dialog.
 - Side-column layouts (**Sidebar**, **Nova**) have dedicated print rules: always test multi-page output.
 
@@ -97,4 +97,4 @@ Registered in [`lib/helpers.js`](../lib/helpers.js): do not duplicate them in th
 
 ---
 
-[← README](../README.md) · [FAQ](../faq.html)
+[← README](README.md) · [FAQ](faq.html)

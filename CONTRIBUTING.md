@@ -36,7 +36,7 @@ One PR = one coherent topic. Prefer focused diffs.
 
 ## Adding a template
 
-Full guide: [docs/create-template.md](docs/create-template.md)
+Full guide: [CREATE-TEMPLATE.md](CREATE-TEMPLATE.md)
 
 In short:
 

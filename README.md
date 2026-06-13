@@ -22,8 +22,8 @@ A template is a folder under `templates/{id}/` with Handlebars HTML (`template.h
 
 | Resource | Description |
 |----------|-------------|
-| [create-template.html](create-template.html) | Interactive guide on the site |
-| [docs/create-template.md](docs/create-template.md) | Full guide |
+| [create-template.html](create-template.html) | Guide on the site |
+| [CREATE-TEMPLATE.md](CREATE-TEMPLATE.md) | Full guide |
 
 Shared Handlebars helpers live in `lib/helpers.js` — reuse them instead of duplicating logic.
 
