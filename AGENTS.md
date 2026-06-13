@@ -40,9 +40,7 @@ Pages : `index.html` (`generator`, hero + éditeur scrollable ; mode focus plein
 
 ## Build & hors scope
 
-`build.mjs` copie le statique, régénère `data/manifest.json` et `templates/manifest.json`, filtre `data/` à `example.json`. Déployer `dist/` uniquement.
-
-CV personnels (`data/resume-*.json`) → repo `avysel.github.io/resume/` (`build-personal.mjs`, sibling `../cv-generator/`). Ne pas ajouter de données perso ni `BUILD_TARGETS` ici.
+`build.mjs` copie le statique, régénère `data/manifest.json` et `templates/manifest.json`, filtre `data/` à `example.json`. Déployer `dist/` uniquement. Ne pas ajouter de données perso ni `BUILD_TARGETS` ici.
 
 ## Git
 

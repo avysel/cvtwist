@@ -1,7 +1,7 @@
 {
   "title": "CV Generator",
   "tagline": "JSON Resume → HTML → PDF",
-  "siteUrl": "https://cvgen.bluemossa.com",
+  "siteUrl": "https://avysel.github.io/cv-generator",
   "defaultLocale": "fr",
   "defaultTemplate": "default",
   "exampleData": "data/example.json",

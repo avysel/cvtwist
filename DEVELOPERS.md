@@ -1,10 +1,10 @@
-# Guide développeur
+# Developer guide
 
-Générateur **100 % client** : JSON Resume → HTML → PDF. Aucun backend ; le site publié est le contenu de `dist/`.
+**100 % client-side** JSON Resume → HTML → PDF generator. No backend; the published site is the contents of `dist/`.
 
-## Prérequis
+## Prerequisites
 
-- **Node.js 24** (aligné sur la CI)
+- **Node.js 24** (matches CI)
 - **npm**
 
 ## Installation
@@ -15,7 +15,7 @@ cd cv-generator
 npm install
 ```
 
-## Développement local
+## Local development
 
 ```bash
 npm run preview
@@ -23,97 +23,96 @@ npm run preview
 
 → [http://localhost:3456/](http://localhost:3456/)
 
-**Ne pas ouvrir via `file://`** : les modules ES et `fetch` sont bloqués. Utilisez toujours le serveur de preview.
+**Do not open via `file://`** — ES modules and `fetch` are blocked. Always use the preview server.
 
-Le script régénère `data/manifest.json` puis sert la racine du repo (pas `dist/`).
+The script regenerates `data/manifest.json`, then serves the repo root (not `dist/`).
 
-### Workflow habituel
+### Typical workflow
 
-1. Modifier `public/`, `templates/`, `i18n/`, `index.html`, etc.
-2. Tester sur le générateur (`/`) et les autres pages (`/faq.html`, `/create-template.html`, …).
-3. Texte UI visible → clé dans `i18n/fr.json` **et** `i18n/en.json` (`tool.*`).
-4. Avant de merger : `npm run build` pour vérifier que la build passe.
+1. Edit `public/`, `templates/`, `i18n/`, `index.html`, etc.
+2. Test on the generator (`/`) and other pages (`/faq.html`, `/create-template.html`, …).
+3. New or changed UI copy → key in **both** `i18n/fr.json` and `i18n/en.json` (`tool.*`).
+4. Before merging: run `npm run build` to verify the build passes.
 
-## Scripts npm
+## npm scripts
 
-| Commande | Rôle |
-|----------|------|
-| `npm run preview` | Dev local (port **3456**) |
-| `npm run build` | Build complet → `dist/` |
-| `npm run thumbnails` | Régénère uniquement `templates/*/thumbnail-{id}.webp` |
+| Command | Purpose |
+|---------|---------|
+| `npm run preview` | Local dev (port **3456**) |
+| `npm run build` | Full build → `dist/` |
+| `npm run thumbnails` | Regenerate `templates/*/thumbnail-{id}.webp` only |
 
 ### `npm run build`
 
-Exécuté par `build.mjs` :
+Run by `build.mjs`:
 
-1. Régénère `data/manifest.json`
-2. Génère les miniatures de galerie (Puppeteer + Sharp) dans chaque dossier `templates/{id}/`
-3. Régénère `templates/manifest.json`
-4. Copie le statique vers `dist/` (`i18n/`, `templates/`, `public/`, pages HTML, `config/`, …)
-5. Ne publie dans `dist/data/` que **`example.json`** (pas de JSON perso)
-6. Génère le SEO (`sitemap.xml`, etc.)
+1. Regenerates `data/manifest.json`
+2. Generates gallery thumbnails (Puppeteer + Sharp) in each `templates/{id}/` folder
+3. Regenerates `templates/manifest.json`
+4. Copies static assets to `dist/` (`i18n/`, `templates/`, `public/`, HTML pages, `config/`, …)
+5. Publishes only **`example.json`** under `dist/data/` (no personal JSON)
+6. Generates SEO files (`sitemap.xml`, etc.)
 
-**Déployer uniquement `dist/`**, jamais la racine du repo.
+**Deploy `dist/` only** — never the repo root.
 
-### Miniatures (Puppeteer)
+### Thumbnails (Puppeteer)
 
-Le build lance Chrome via Puppeteer. En CI, Chrome est fourni par `browser-actions/setup-chrome` ; le code passe `--no-sandbox` et `--disable-setuid-sandbox` (`lib/generate-thumbnails.mjs`).
+The build launches Chrome via Puppeteer. In CI, Chrome is provided by `browser-actions/setup-chrome`; the code passes `--no-sandbox` and `--disable-setuid-sandbox` (`lib/generate-thumbnails.mjs`).
 
-En local, `npm install` télécharge Chromium via Puppeteer. Si besoin :
+Locally, `npm install` downloads Chromium via Puppeteer. If needed:
 
 ```bash
 npm run thumbnails
 ```
 
-Commitez les `.webp` générés pour un `npm run preview` rapide sans relancer Puppeteer à chaque fois.
+Commit the generated `.webp` files for faster `npm run preview` without re-running Puppeteer every time.
 
-## Structure du projet
+## Project layout
 
-| Dossier / fichier | Rôle |
-|-------------------|------|
-| `public/generator.js` | Logique générateur (client) |
-| `public/form-editor.js`, `lib/resume-form.js` | Éditeur formulaire |
-| `public/shell.js`, `public/landing.js` | Nav, hero, mode plein écran |
-| `lib/render.js`, `lib/helpers.js` | Rendu Handlebars (Node + navigateur) |
-| `templates/{id}/` | `template.hbs`, `styles.css`, `manifest.json` optionnel |
-| `i18n/` | Labels UI + sections CV (`fr`, `en`) |
-| `config/site.json` | Titre, URL du site, liens, template par défaut |
-| `build.mjs` | Pipeline de build |
-| `dist/` | **Sortie à déployer** (généré, ne pas éditer à la main) |
-| `extension/` | Extension Chrome (import LinkedIn → `/?import=1`) |
+| Path | Role |
+|------|------|
+| `public/generator.js` | Generator logic (client) |
+| `public/form-editor.js`, `lib/resume-form.js` | Form editor |
+| `public/shell.js`, `public/landing.js` | Nav, hero, fullscreen focus mode |
+| `lib/render.js`, `lib/helpers.js` | Handlebars rendering (Node + browser) |
+| `templates/{id}/` | `template.hbs`, `styles.css`, optional `manifest.json` |
+| `i18n/` | UI labels + CV section labels (`fr`, `en`) |
+| `config/site.json` | Site title, URL, links, default template |
+| `build.mjs` | Build pipeline |
+| `dist/` | **Deployable output** (generated — do not edit by hand) |
+| `extension/` | Chrome extension (LinkedIn import → `/?import=1`) |
 
-Pages : `index.html` (générateur), `create-template.html` (guide template), `faq.html`, `linkedin-import.html`. Nav via `public/shell.js`.
+Pages: `index.html` (generator), `create-template.html` (template guide), `faq.html`, `linkedin-import.html`. Nav via `public/shell.js`.
 
-**localStorage** (ne pas renommer sans migration) : `cv-generator-draft`, `cv-generator-editor-mode`, `cv-generator-locale`, `cv-generator-theme`.
+**localStorage** (do not rename without a migration plan): `cv-generator-draft`, `cv-generator-editor-mode`, `cv-generator-locale`, `cv-generator-theme`.
 
-## Déploiement
+## Deployment
 
 ### GitHub Pages (CI)
 
-Le workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml) :
+Workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml):
 
-- **Pull request / push sur `main`** → `npm ci` + `npm run build` (vérifie la build)
-- **Push sur `main`** → upload de `dist/` + déploiement GitHub Pages
+- **Pull request / push to `main`** → `npm ci` + `npm run build` (build check)
+- **Push to `main`** → upload `dist/` + deploy to GitHub Pages
 
-Configuration repo (une fois) : **Settings → Pages → Source : GitHub Actions**.
+One-time repo setup: **Settings → Pages → Source: GitHub Actions**.
 
-Site de prod configuré dans `config/site.json` → `siteUrl`.
+Production URL in `config/site.json` → `siteUrl`.
 
-### Déploiement manuel
+### Manual deployment
 
 ```bash
 npm run build
-# Publier le contenu de dist/ (GitHub Pages, Netlify, S3, …)
+# Publish dist/ (GitHub Pages, Netlify, S3, …)
 ```
 
-## Hors scope de ce repo
+## Out of scope for this repo
 
-- CV personnels (`data/resume-*.json`) → repo [`avysel.github.io/resume`](https://github.com/avysel/avysel.github.io) (`build-personal.mjs`, dossier sibling)
-- Ne pas ajouter de données perso ni modifier `dist/` manuellement
+- Do not add personal data or edit `dist/` manually
 
-## Voir aussi
+## See also
 
-- [README.md](README.md) — présentation du projet
-- [CONTRIBUTING.md](CONTRIBUTING.md) — contribuer, ajouter un template
-- [docs/create-template.md](docs/create-template.md) — créer un template (FR) · [EN](docs/create-template.en.md)
-- [AGENTS.md](AGENTS.md) — conventions pour les agents / contributeurs
+- [README.md](README.md) — project overview
+- [CONTRIBUTING.md](CONTRIBUTING.md) — contributing, adding a template
+- [docs/create-template.md](docs/create-template.md) — create a template
+- [AGENTS.md](AGENTS.md) — conventions for agents / contributors

@@ -1,69 +1,69 @@
-# Contribuer
+# Contributing
 
-Merci de votre intérêt pour ce projet. Les contributions (corrections, templates, i18n, doc) sont les bienvenues.
+Thanks for your interest in this project. Bug fixes, templates, i18n, and docs are welcome.
 
-## Avant de commencer
+## Before you start
 
-- Parcourez les [issues](https://github.com/avysel/cv-generator/issues) ou ouvrez-en une pour discuter d’un changement large.
-- Restez dans le scope : **générateur 100 % client**, pas de backend ni envoi de données CV vers un serveur.
-- Ne commitez **jamais** de JSON personnel (`data/resume-*.json`) ni de contenu dans `dist/` (dossier généré).
+- Check [issues](https://github.com/avysel/cv-generator/issues) or open one to discuss larger changes.
+- Stay in scope: **client-side generator only** — no backend, no sending CV data to a server.
+- Never commit personal JSON (`data/resume-*.json`) or anything under `dist/` (generated folder).
 
-Setup local, scripts et déploiement : [DEVELOPERS.md](DEVELOPERS.md).
+Local setup, scripts, and deployment: [DEVELOPERS.md](DEVELOPERS.md).
 
-## Proposer une modification
+## Submitting changes
 
-1. Forkez le repo et créez une branche depuis `main`.
-2. Développez et testez avec `npm run preview` (jamais `file://`).
-3. Vérifiez que `npm run build` passe.
-4. Ouvrez une **pull request** vers `main` avec une description claire (quoi / pourquoi / comment tester).
+1. Fork the repo and create a branch from `main`.
+2. Develop and test with `npm run preview` (never `file://`).
+3. Ensure `npm run build` passes.
+4. Open a **pull request** to `main` with a clear description (what / why / how to test).
 
 ### Commits
 
-[Conventional Commits](https://www.conventionalcommits.org/) en anglais, par ex. :
+Use [Conventional Commits](https://www.conventionalcommits.org/), e.g.:
 
 - `feat(templates): add Aurora layout`
 - `fix(generator): form preview debounce`
 - `docs: update create-template guide`
 
-Une PR = un sujet cohérent. Privilégiez les diffs focalisés.
+One PR = one coherent topic. Prefer focused diffs.
 
-### Checklist PR
+### PR checklist
 
-- [ ] `npm run build` OK
-- [ ] Textes UI ajoutés ou modifiés → `i18n/fr.json` **et** `i18n/en.json`
-- [ ] Pas de données perso, pas d’édition manuelle de `dist/`
-- [ ] Nouveau template → miniature `.webp` incluse (voir ci-dessous)
+- [ ] `npm run build` passes
+- [ ] UI copy added or changed → **both** `i18n/fr.json` and `i18n/en.json`
+- [ ] No personal data, no manual edits to `dist/`
+- [ ] New template → `.webp` thumbnail included (see below)
 
-## Ajouter un template
+## Adding a template
 
-Guide complet : [docs/create-template.md](docs/create-template.md) · [EN](docs/create-template.en.md)
+Full guide: [docs/create-template.md](docs/create-template.md)
 
-En bref :
+In short:
 
-1. Créez `templates/{id}/` (`id` court, minuscules, sans espaces).
-2. Ajoutez `template.hbs` (HTML Handlebars complet) et `styles.css`.
-3. Optionnel : `manifest.json` (`name`, `author`, `thumbnail`).
-4. Partez de `templates/default/` ou d’un layout proche.
-5. Réutilisez les helpers de [`lib/helpers.js`](lib/helpers.js) (`formatDateRange`, `companyMetaHtml`, `highlightHtml`, …) — ne pas dupliquer la logique.
-6. Testez l’aperçu et **Impression / PDF** (plusieurs pages si mise en page en colonnes).
-7. Lancez `npm run build` (ou `npm run thumbnails`) et **commitez** `thumbnail-{id}.webp`.
+1. Create `templates/{id}/` (short lowercase id, no spaces).
+2. Add `template.hbs` (full Handlebars HTML) and `styles.css`.
+3. Optional: `manifest.json` (`name`, `author`, `thumbnail`).
+4. Start from `templates/default/` or a similar layout.
+5. Reuse helpers from [`lib/helpers.js`](lib/helpers.js) (`formatDateRange`, `companyMetaHtml`, `highlightHtml`, …) — do not duplicate logic.
+6. Test preview and **Print / PDF** (multi-page if using a sidebar layout).
+7. Run `npm run build` (or `npm run thumbnails`) and **commit** `thumbnail-{id}.webp`.
 
-Le catalogue `templates/manifest.json` est régénéré au build ; ne l’éditez pas à la main.
+`templates/manifest.json` is regenerated at build time — do not edit it by hand.
 
 ## Conventions
 
-- **Vanilla JS** (modules ES), Handlebars — pas de React/Vue/bundler sans accord préalable.
-- Logique partagée client/Node → `lib/helpers.js`.
-- Confirmations destructives → `public/confirm-dialog.js`.
-- Scope minimal : suivez les patterns existants du fichier que vous touchez.
+- **Vanilla JS** (ES modules), Handlebars — no React/Vue/bundler without prior agreement.
+- Shared client/Node logic → `lib/helpers.js`.
+- Destructive confirmations → `public/confirm-dialog.js`.
+- Minimal scope: follow existing patterns in the files you touch.
 
-## Ce que nous n’acceptons généralement pas
+## What we usually decline
 
-- Dépendances lourdes non justifiées
-- Collecte ou envoi de données CV vers un serveur
-- Templates copiés sans licence claire ou contenu non original problématique
-- Modifications de `localStorage` keys sans plan de migration
+- Unjustified heavy dependencies
+- Collecting or sending CV data to a server
+- Templates copied without a clear license or problematic non-original content
+- `localStorage` key renames without a migration plan
 
 ## Questions
 
-Ouvrez une issue ou commentez une PR existante.
+Open an issue or comment on an existing PR.

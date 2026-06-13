@@ -6,7 +6,7 @@ Reads the **open** LinkedIn profile in the browser and opens CV Generator with p
 
 1. `chrome://extensions` → Developer mode
 2. **Load unpacked** → select this `extension/` folder
-3. Edit `config.js` with your generator URL (e.g. `http://cvgen.bluemossa.com`)
+3. Edit `config.js` with your generator URL (e.g. `https://avysel.github.io/cv-generator`)
 4. Add the same host to `manifest.json` → `host_permissions` and bridge `content_scripts.matches` if you use a custom domain
 
 ## Use

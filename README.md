@@ -2,12 +2,12 @@
 
 Free, browser-based resume generator: enter your [JSON Resume](https://jsonresume.org/) data, pick a layout, export HTML or print to PDF. **No account, no server** — your data stays in the browser.
 
-**Live site:** [cvgen.bluemossa.com](https://cvgen.bluemossa.com)
+**Live site:** [avysel.github.io/cv-generator](https://avysel.github.io/cv-generator/)
 
 ## What it does
 
 - **Form or JSON editor** with live preview
-- **Multiple templates** (Classic, Modern, Sidebar, Nova, …)
+- **Multiple templates**
 - **HTML download** and **Print / PDF** from the browser
 - **French and English** UI
 - **LinkedIn import** via optional [Chrome extension](extension/)
@@ -23,8 +23,7 @@ A template is a folder under `templates/{id}/` with Handlebars HTML (`template.h
 | Resource | Description |
 |----------|-------------|
 | [create-template.html](create-template.html) | Interactive guide on the site |
-| [docs/create-template.md](docs/create-template.md) | Full guide (French) |
-| [docs/create-template.en.md](docs/create-template.en.md) | Full guide (English) |
+| [docs/create-template.md](docs/create-template.md) | Full guide |
 
 Shared Handlebars helpers live in `lib/helpers.js` — reuse them instead of duplicating logic.
 

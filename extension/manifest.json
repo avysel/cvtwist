@@ -8,8 +8,7 @@
     "https://*.linkedin.com/*",
     "http://localhost:3456/*",
     "https://avysel.github.io/*",
-    "http://cvgen.bluemossa.com/*",
-    "https://cvgen.bluemossa.com/*"
+    "https://avysel.github.io/cv-generator/*"
   ],
   "action": {
     "default_popup": "popup.html",
@@ -27,9 +26,7 @@
     {
       "matches": [
         "http://localhost:3456/*",
-        "https://avysel.github.io/cv-generator/*",
-        "http://cvgen.bluemossa.com/*",
-        "https://cvgen.bluemossa.com/*"
+        "https://avysel.github.io/cv-generator/*"
       ],
       "js": ["bridge.js"],
       "run_at": "document_idle"
