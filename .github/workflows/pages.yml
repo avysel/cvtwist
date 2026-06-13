@@ -24,6 +24,8 @@ jobs:
         with:
           node-version: 24
       - run: npm ci
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: 'true'
       - run: npx puppeteer browsers install chrome
       - run: npm run build
 
