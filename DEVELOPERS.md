@@ -84,6 +84,8 @@ Commit the generated `.webp` files for faster `npm run preview` without re-runni
 
 Pages: `index.html` (generator), `create-template.html` (template guide), `faq.html`, `linkedin-import.html`. Nav via `public/shell.js`.
 
+**Locale** (`public/shell.js` → `getLocale`): URL `?lang=` → `localStorage` (`cv-generator-locale`) → browser language (`navigator.languages`) → `defaultLocale` in `config/site.json`.
+
 **localStorage** (do not rename without a migration plan): `cv-generator-draft`, `cv-generator-editor-mode`, `cv-generator-locale`, `cv-generator-theme`.
 
 ## Deployment

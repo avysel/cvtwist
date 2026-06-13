@@ -62,10 +62,6 @@
     </section>
 
     <div class="generator-app" id="app">
-        <div class="app-focus-bar">
-            <p class="app-focus-bar__label" id="app-focus-label">Éditeur</p>
-            <button type="button" id="app-focus-toggle" class="app-focus-toggle" aria-pressed="false"></button>
-        </div>
         <main class="generator-main">
         <div class="editor-pane">
             <div class="pane-header pane-header--editor">
@@ -103,7 +99,10 @@
         </div>
         <div class="preview-pane">
             <div class="pane-header pane-header--preview">
-                <span id="preview-label">Preview</span>
+                <div class="pane-header__preview-start">
+                    <span id="preview-label">Preview</span>
+                    <button type="button" id="app-focus-toggle" class="app-focus-toggle" aria-pressed="false"></button>
+                </div>
                 <div class="pane-header__actions">
                     <label for="template-select" id="label-template">Template</label>
                     <select id="template-select" class="pane-select"></select>

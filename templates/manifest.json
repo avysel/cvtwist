@@ -7,6 +7,12 @@
       "author": "CV Generator"
     },
     {
+      "id": "aurora",
+      "name": "Aurora",
+      "thumbnail": "thumbnail-aurora.webp",
+      "author": "avysel"
+    },
+    {
       "id": "classic",
       "name": "Classic",
       "thumbnail": "thumbnail-classic.webp",

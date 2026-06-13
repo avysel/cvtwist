@@ -3,14 +3,28 @@ import { setTooltip } from './tooltip.js';
 import { LOCALES } from '../lib/templates.js';
 
 const LOCALE_KEY = 'cv-generator-locale';
+const SUPPORTED_LOCALES = new Set(['fr', 'en']);
+
+/** First supported locale from navigator.languages, else fallback. */
+export function detectBrowserLocale(fallback = 'fr') {
+  const tags = navigator.languages?.length
+    ? navigator.languages
+    : [navigator.language].filter(Boolean);
+  for (const tag of tags) {
+    const lower = String(tag).toLowerCase();
+    if (lower.startsWith('fr')) return 'fr';
+    if (lower.startsWith('en')) return 'en';
+  }
+  return fallback;
+}
 
 export function getLocale(defaultLocale = 'fr') {
   const params = new URLSearchParams(location.search);
   const fromUrl = params.get('lang');
-  if (fromUrl === 'fr' || fromUrl === 'en') return fromUrl;
+  if (SUPPORTED_LOCALES.has(fromUrl)) return fromUrl;
   const stored = localStorage.getItem(LOCALE_KEY);
-  if (stored === 'fr' || stored === 'en') return stored;
-  return defaultLocale;
+  if (SUPPORTED_LOCALES.has(stored)) return stored;
+  return detectBrowserLocale(defaultLocale);
 }
 
 const PAGE_IDS = {
@@ -74,8 +88,6 @@ function populateLocaleSelect(select, current) {
 function setActiveNavLink(page) {
   const links = {
     generator: document.getElementById('nav-generator'),
-    linkedin: document.getElementById('nav-linkedin'),
-    guide: document.getElementById('nav-guide'),
     faq: document.getElementById('nav-faq'),
   };
   for (const [id, el] of Object.entries(links)) {
@@ -88,8 +100,6 @@ function setActiveNavLink(page) {
 function setActiveFooterLink(page) {
   const links = {
     generator: document.getElementById('footer-generator'),
-    linkedin: document.getElementById('footer-linkedin'),
-    guide: document.getElementById('footer-create-template'),
     faq: document.getElementById('footer-faq'),
   };
   for (const [id, el] of Object.entries(links)) {
@@ -113,8 +123,6 @@ function renderHeader() {
       </div>
       <nav class="site-nav__pages" aria-label="Pages">
         <a href="index.html#app" id="nav-generator"></a>
-        <a href="linkedin-import.html" id="nav-linkedin"></a>
-        <a href="create-template.html" id="nav-guide"></a>
         <a href="faq.html" id="nav-faq"></a>
       </nav>
       <div class="site-nav__controls">
@@ -147,8 +155,6 @@ function renderFooter() {
       <p id="footer-tagline"></p>
       <nav class="site-footer__links" aria-label="Footer">
         <a href="index.html#app" id="footer-generator"></a>
-        <a href="linkedin-import.html" id="footer-linkedin"></a>
-        <a href="create-template.html" id="footer-create-template"></a>
         <a href="faq.html" id="footer-faq"></a>
       </nav>
     </footer>
@@ -170,12 +176,8 @@ function applyShellI18n(tool, siteConfig, locale) {
   const labelLocale = document.getElementById('label-locale');
   const footerTagline = document.getElementById('footer-tagline');
   const navGenerator = document.getElementById('nav-generator');
-  const navLinkedin = document.getElementById('nav-linkedin');
-  const navGuide = document.getElementById('nav-guide');
   const navFaq = document.getElementById('nav-faq');
   const footerGenerator = document.getElementById('footer-generator');
-  const footerLinkedin = document.getElementById('footer-linkedin');
-  const footerCreateTemplate = document.getElementById('footer-create-template');
   const footerFaq = document.getElementById('footer-faq');
   const navGithub = document.getElementById('nav-github');
   const themeToggleBtn = document.getElementById('theme-toggle');
@@ -198,14 +200,6 @@ function applyShellI18n(tool, siteConfig, locale) {
     navGenerator.textContent = tool.navGenerator || tool.footerGenerator || 'Generator';
     navGenerator.href = localeHref('index.html#app', locale);
   }
-  if (navLinkedin) {
-    navLinkedin.textContent = tool.navLinkedIn || 'LinkedIn';
-    navLinkedin.href = localeHref('linkedin-import.html', locale);
-  }
-  if (navGuide) {
-    navGuide.textContent = tool.navCreateTemplate || tool.footerCreateTemplate || 'Create a template';
-    navGuide.href = localeHref('create-template.html', locale);
-  }
   if (navFaq) {
     navFaq.textContent = tool.navFaq || tool.footerFaq || 'FAQ';
     navFaq.href = localeHref('faq.html', locale);
@@ -213,14 +207,6 @@ function applyShellI18n(tool, siteConfig, locale) {
   if (footerGenerator) {
     footerGenerator.textContent = tool.footerGenerator || tool.navTitle || siteConfig.title;
     footerGenerator.href = localeHref('index.html#app', locale);
-  }
-  if (footerLinkedin) {
-    footerLinkedin.textContent = tool.footerLinkedIn || tool.navLinkedIn || 'LinkedIn';
-    footerLinkedin.href = localeHref('linkedin-import.html', locale);
-  }
-  if (footerCreateTemplate) {
-    footerCreateTemplate.textContent = tool.footerCreateTemplate || 'Create a template';
-    footerCreateTemplate.href = localeHref('create-template.html', locale);
   }
   if (footerFaq) {
     footerFaq.textContent = tool.footerFaq || 'FAQ';

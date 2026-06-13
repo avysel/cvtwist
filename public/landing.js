@@ -8,13 +8,9 @@ let focusLabels = null;
 export function updateAppFocusToggle(labels) {
   if (labels) focusLabels = labels;
   const btn = document.getElementById('app-focus-toggle');
-  const barLabel = document.getElementById('app-focus-label');
   if (!btn || document.body.dataset.page !== 'generator') return;
 
   const t = (labels || focusLabels)?.tool || {};
-  if (barLabel) {
-    barLabel.textContent = t.appFocusBarLabel || 'Editor';
-  }
   const inFocus = document.body.classList.contains('app-focus');
   btn.setAttribute('aria-pressed', inFocus ? 'true' : 'false');
   btn.textContent = inFocus
@@ -163,7 +159,6 @@ export function initPageChrome() {
   const params = new URLSearchParams(location.search);
   const shouldFocus = params.get('import') === '1'
     || params.get('focus') === '1'
-    || sessionStorage.getItem(FOCUS_KEY) === '1'
     || location.hash === '#app';
 
   if (shouldFocus) {
@@ -171,6 +166,7 @@ export function initPageChrome() {
       enterAppFocus({ scroll: location.hash === '#app' || params.get('import') === '1' });
     });
   } else {
+    sessionStorage.removeItem(FOCUS_KEY);
     updateAppFocusToggle();
   }
 
