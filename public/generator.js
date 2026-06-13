@@ -87,10 +87,7 @@ export function createGenerator(Handlebars, elements, siteConfig) {
   let editorMode = localStorage.getItem(EDITOR_MODE_KEY) === 'form' ? 'form' : 'json';
 
   const formEditor = createFormEditor(formEditorEl, {
-    onChange: () => {
-      syncTextareaFromForm();
-      scheduleRender();
-    },
+    onChange: () => scheduleRender(),
     confirmRemove: (message) => confirmAction(message),
   });
 
@@ -98,9 +95,9 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     ? attachJsonLineNumbers(jsonInput, jsonLineGutter)
     : () => {};
 
-  function setJsonInput(value) {
+  function setJsonInput(value, { refreshGutter = editorMode === 'json' } = {}) {
     jsonInput.value = value;
-    refreshJsonLineNumbers();
+    if (refreshGutter) refreshJsonLineNumbers();
   }
 
   function showError(message) {
@@ -143,7 +140,7 @@ export function createGenerator(Handlebars, elements, siteConfig) {
   }
 
   function syncTextareaFromForm() {
-    setJsonInput(JSON.stringify(formEditor.getResume(), null, 2));
+    setJsonInput(JSON.stringify(formEditor.getResume(), null, 2), { refreshGutter: true });
   }
 
   function editorLoadingMessage() {
@@ -355,13 +352,16 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     clearError();
     try {
       const resume = getResumeData();
+      const draftJson = editorMode === 'form'
+        ? JSON.stringify(resume, null, 2)
+        : jsonInput.value;
       if (editorMode === 'form') {
-        setJsonInput(JSON.stringify(resume, null, 2));
+        jsonInput.value = draftJson;
       }
       const context = buildRenderContext(resume, locale, labels, styles);
       lastHtml = injectPrintUtilities(compiledTemplate(context));
       previewFrame.srcdoc = lastHtml;
-      localStorage.setItem(DRAFT_KEY, jsonInput.value);
+      localStorage.setItem(DRAFT_KEY, draftJson);
       requestAnimationFrame(resizePreviewFrame);
     } catch (error) {
       lastHtml = '';
@@ -533,7 +533,10 @@ export function createGenerator(Handlebars, elements, siteConfig) {
   copyJsonBtn?.addEventListener('click', async () => {
     const t = labels.tool || {};
     try {
-      await navigator.clipboard.writeText(jsonInput.value);
+      const json = editorMode === 'form'
+        ? JSON.stringify(getResumeData(), null, 2)
+        : jsonInput.value;
+      await navigator.clipboard.writeText(json);
       clearError();
       const label = copyJsonBtn.textContent;
       copyJsonBtn.textContent = t.copyJsonCopied || 'Copied!';

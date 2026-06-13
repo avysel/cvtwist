@@ -59,6 +59,8 @@ export function attachJsonLineNumbers(textarea, gutter) {
   const mirror = createMeasureMirror(textarea);
 
   function refresh() {
+    if (textarea.hidden || textarea.offsetParent === null) return;
+
     const logicalLines = textarea.value.split('\n');
     const logicalCount = Math.max(1, logicalLines.length);
     const lineHeights = measureLogicalLineHeights(textarea, mirror, logicalLines);
