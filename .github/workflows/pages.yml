@@ -29,18 +29,12 @@ jobs:
         env:
           PUPPETEER_SKIP_DOWNLOAD: 'true'
 
-      - uses: actions/cache@v4
-        id: puppeteer-cache
-        with:
-          path: ~/.cache/puppeteer
-          key: ${{ runner.os }}-puppeteer-${{ hashFiles('package-lock.json') }}
-
-      - if: steps.puppeteer-cache.outputs.cache-hit != 'true'
-        run: node node_modules/puppeteer/install.mjs
-
-      - run: find ~/.cache/puppeteer -type f -iname "chrome*"
+      - uses: browser-actions/setup-chrome@v1
+        id: setup-chrome
 
       - run: npm run build
+        env:
+          PUPPETEER_EXECUTABLE_PATH: ${{ steps.setup-chrome.outputs.chrome-path }}
 
       - if: github.event_name == 'push'
         uses: actions/upload-pages-artifact@v3
