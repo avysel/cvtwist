@@ -1,61 +1,35 @@
-# CV Generator : JSON Resume
+# CV Generator
 
-Public resume generator: paste your JSON Resume, pick a template, download HTML or print to PDF. Everything runs in the browser.
+Free, browser-based resume generator: enter your [JSON Resume](https://jsonresume.org/) data, pick a layout, export HTML or print to PDF. **No account, no server** — your data stays in the browser.
 
-## Pages
+**Live site:** [cvgen.bluemossa.com](https://cvgen.bluemossa.com)
 
-| URL | Role |
-|-----|------|
-| `/` (`index.html`) | Hero + editor (scroll) ; CTA or `#app` for fullscreen focus mode |
-| `/app.html` | Redirects to `/#app` (legacy URL) |
-| `/create-template.html` | Guide : create your own Handlebars + CSS template |
-| [`docs/create-template.md`](docs/create-template.md) | Same guide in Markdown (FR) for GitHub readers — [EN](docs/create-template.en.md) |
-| `/faq.html` | FAQ : usage, privacy, PDF export |
-| `/linkedin-import.html` | LinkedIn import : Chrome extension setup |
-| `/preview.html` | Redirects to `/` |
+## What it does
 
-## Architecture
+- **Form or JSON editor** with live preview
+- **Multiple templates** (Classic, Modern, Sidebar, Nova, …)
+- **HTML download** and **Print / PDF** from the browser
+- **French and English** UI
+- **LinkedIn import** via optional [Chrome extension](extension/)
 
-| Folder | Role |
-|--------|------|
-| `data/example.json` | Anonymous sample (only JSON published in `dist/`) |
-| `templates/` | One folder per layout (`{id}/template.hbs`, `styles.css`, optional `manifest.json`) |
-| `i18n/` | UI labels (`tool.*`) + CV section labels |
-| `config/site.json` | Title, footer links, defaults |
-| `public/shell.js` | Shared header / footer (locale, theme, nav) |
-| `public/generator.js` | Generator logic (client) |
-| `dist/` | Output of `npm run build` : deploy this folder |
+Draft is saved in `localStorage`. Only anonymous sample data ships in the public build.
 
-## Development
+## Create your own template
 
-```bash
-cd cv-generator
-npm install
-npm run preview
-```
+A template is a folder under `templates/{id}/` with Handlebars HTML (`template.hbs`) and CSS (`styles.css`). The generator merges your JSON Resume with that layout for preview and export.
 
-→ http://localhost:3456/
+**Recommended starting point:** copy `templates/default/` and adapt.
 
-Do not open via `file://` (ES modules and fetch are blocked).
+| Resource | Description |
+|----------|-------------|
+| [create-template.html](create-template.html) | Interactive guide on the site |
+| [docs/create-template.md](docs/create-template.md) | Full guide (French) |
+| [docs/create-template.en.md](docs/create-template.en.md) | Full guide (English) |
 
-## Usage (visitor)
+Shared Handlebars helpers live in `lib/helpers.js` — reuse them instead of duplicating logic.
 
-1. Paste JSON Resume (or click **Example**)
-2. Choose **Template** and **Language**
-3. **Show HTML** (new tab) or **Print / PDF**
+## Developers
 
-Draft is saved in `localStorage`. No data is sent to a server.
+Run, build, deploy, and project layout: **[DEVELOPERS.md](DEVELOPERS.md)**
 
-## Build & deploy
-
-```bash
-npm run build
-```
-
-Publish `dist/` to GitHub Pages or Netlify. Only `data/example.json` is included : no personal data.
-
-## Editing workflow
-
-1. Edit `templates/` or `data/example.json`
-2. Test on `/`
-3. `npm run build` then deploy
+Contributing (PRs, templates): **[CONTRIBUTING.md](CONTRIBUTING.md)**
