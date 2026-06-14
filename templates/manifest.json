@@ -37,6 +37,12 @@
       "author": "CV Generator"
     },
     {
+      "id": "meridian",
+      "name": "Meridian",
+      "thumbnail": "thumbnail-meridian.webp",
+      "author": "CV Generator"
+    },
+    {
       "id": "modern",
       "name": "Modern",
       "thumbnail": "thumbnail-modern.webp",
