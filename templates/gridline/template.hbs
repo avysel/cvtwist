@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{basics.name}} - CV</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&display=swap" rel="stylesheet">
+    <style>{{{styles}}}</style>
+</head>
+<body>
+    <div class="resume">
+        <header class="masthead">
+            <div class="masthead__brand">
+                {{#if basics.image}}
+                <img class="masthead__logo" src="{{basics.image}}" alt="">
+                {{else}}
+                <div class="masthead__monogram" aria-hidden="true">{{initial basics.name}}</div>
+                {{/if}}
+            </div>
+            <div class="masthead__identity">
+                <h1>{{basics.name}}</h1>
+                {{#if basics.label}}
+                <p class="masthead__label">{{basics.label}}</p>
+                {{/if}}
+            </div>
+        </header>
+
+        {{#if basics.summary}}
+        <hr class="rule">
+        <section class="split">
+            <h2 class="split__label">{{labels.abstract}}</h2>
+            <div class="split__content prose">{{basics.summary}}</div>
+        </section>
+        {{/if}}
+
+        {{#hasContactInfo}}
+        <hr class="rule">
+        <section class="split">
+            <h2 class="split__label">{{labels.socialNetworks}}</h2>
+            <ul class="social-grid split__content">
+                {{#if basics.email}}
+                <li>
+                    <span class="social-grid__label">{{labels.contactEmail}}</span>
+                    <a href="mailto:{{basics.email}}">{{basics.email}}</a>
+                </li>
+                {{/if}}
+                {{#if basics.phone}}
+                <li>
+                    <span class="social-grid__label">{{labels.contactPhone}}</span>
+                    <a href="tel:{{basics.phone}}">{{basics.phone}}</a>
+                </li>
+                {{/if}}
+                {{#if basics.url}}
+                <li>
+                    <span class="social-grid__label">{{labels.contactWebsite}}</span>
+                    <a href="{{basics.url}}" target="_blank" rel="noopener noreferrer">{{profileShortUrl basics.url}}</a>
+                </li>
+                {{/if}}
+                {{#each basics.profiles}}
+                <li>
+                    <span class="social-grid__label">{{network}}</span>
+                    <a href="{{url}}" target="_blank" rel="noopener noreferrer">{{#if username}}{{username}}{{else}}{{profileShortUrl url}}{{/if}}</a>
+                </li>
+                {{/each}}
+            </ul>
+        </section>
+        {{/hasContactInfo}}
+
+        {{#if work}}
+        <hr class="rule">
+        <section class="split">
+            <h2 class="split__label">{{labels.recentExperience}}</h2>
+            <div class="split__content">
+                {{#each work}}
+                <article class="work-block">
+                    <div class="work-company">
+                        <div>
+                            <h3 class="work-company__name">{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{name}}</a>{{else}}{{name}}{{/if}}</h3>
+                            <p class="work-company__tenure">{{formatDateRange startDate endDate}}</p>
+                        </div>
+                    </div>
+                    <div class="work-role">
+                        <div class="work-role__head">
+                            <h4>{{position}}</h4>
+                            <p class="work-role__meta">
+                                <time>{{formatDateRange startDate endDate}}</time>
+                                <span class="work-role__sep">|</span>
+                                <span>{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{name}}</a>{{else}}{{name}}{{/if}}{{#if location}} ({{locationLine location}}){{/if}}</span>
+                            </p>
+                        </div>
+                        {{#if summary}}
+                        {{#if (workMissionLine summary)}}
+                        <p class="work-field prose"><span class="field-label">{{@root.labels.mission}} :</span> {{workMissionLine summary}}</p>
+                        {{/if}}
+                        {{#if (workClientLine summary)}}
+                        <p class="work-field prose"><span class="field-label">{{@root.labels.client}} :</span> {{workClientLine summary}}</p>
+                        {{/if}}
+                        {{/if}}
+                        {{#if highlights}}
+                        {{#each highlights}}
+                        {{#if (isStackHighlight this)}}
+                        <p class="work-field prose"><span class="field-label">{{@root.labels.technologies}} :</span> {{{stackHighlightHtml this}}}</p>
+                        {{/if}}
+                        {{/each}}
+                        <ul class="work-bullets prose">
+                            {{#each highlights}}
+                            {{#unless (isStackHighlight this)}}
+                            <li>{{{highlightHtml this}}}</li>
+                            {{/unless}}
+                            {{/each}}
+                        </ul>
+                        {{/if}}
+                    </div>
+                </article>
+                {{/each}}
+            </div>
+        </section>
+        {{/if}}
+
+        {{#if education}}
+        <hr class="rule">
+        <section class="split">
+            <h2 class="split__label">{{labels.education}}</h2>
+            <div class="split__content">
+                {{#each education}}
+                <article class="side-entry">
+                    <div class="side-entry__head">
+                        <h3>{{educationTitle this}}</h3>
+                        <time class="side-entry__date">{{formatDateRange startDate endDate}}</time>
+                    </div>
+                    <p class="prose">{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{educationSchool this}}</a>{{else}}{{educationSchool this}}{{/if}}{{#if score}} · {{score}}{{/if}}</p>
+                    {{#if courses}}
+                    <ul class="work-bullets prose">
+                        {{#each courses}}<li>{{this}}</li>{{/each}}
+                    </ul>
+                    {{/if}}
+                </article>
+                {{/each}}
+            </div>
+        </section>
+        {{/if}}
+
+        {{#if skills}}
+        <hr class="rule">
+        <section class="split">
+            <h2 class="split__label">{{labels.skills}}</h2>
+            <div class="split__content">
+                {{#each skills}}
+                <div class="skill-row">
+                    <span class="skill-name">{{name}}{{#if level}} <span class="skill-level">({{level}})</span>{{/if}}</span>
+                    <span class="skill-values prose">{{{skillKeywords keywords}}}</span>
+                </div>
+                {{/each}}
+            </div>
+        </section>
+        {{/if}}
+
+        {{#if projects}}
+        <hr class="rule">
+        <section class="split">
+            <h2 class="split__label">{{labels.projects}}</h2>
+            <div class="split__content">
+                {{#each projects}}
+                <article class="work-block">
+                    <div class="work-role">
+                        <div class="work-role__head">
+                            <h4>{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{name}}</a>{{else}}{{name}}{{/if}}</h4>
+                            <p class="work-role__meta"><time>{{formatDateRange startDate endDate}}</time></p>
+                        </div>
+                        {{#if description}}
+                        <p class="work-field prose">{{description}}</p>
+                        {{/if}}
+                        {{#if highlights}}
+                        <ul class="work-bullets prose">
+                            {{#each highlights}}
+                            <li>{{{highlightHtml this}}}</li>
+                            {{/each}}
+                        </ul>
+                        {{/if}}
+                    </div>
+                </article>
+                {{/each}}
+            </div>
+        </section>
+        {{/if}}
+
+        {{#if volunteer}}
+        <hr class="rule">
+        <section class="split">
+            <h2 class="split__label">{{labels.volunteer}}</h2>
+            <div class="split__content">
+                {{#each volunteer}}
+                <article class="work-block">
+                    <div class="work-company">
+                        <div>
+                            <h3 class="work-company__name">{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{organization}}</a>{{else}}{{organization}}{{/if}}</h3>
+                            <p class="work-company__tenure">{{formatDateRange startDate endDate}}</p>
+                        </div>
+                    </div>
+                    <div class="work-role">
+                        <div class="work-role__head">
+                            <h4>{{position}}</h4>
+                            <p class="work-role__meta"><time>{{formatDateRange startDate endDate}}</time></p>
+                        </div>
+                        {{#if summary}}
+                        <p class="work-field prose">{{summary}}</p>
+                        {{/if}}
+                        {{#if highlights}}
+                        <ul class="work-bullets prose">
+                            {{#each highlights}}
+                            <li>{{{highlightHtml this}}}</li>
+                            {{/each}}
+                        </ul>
+                        {{/if}}
+                    </div>
+                </article>
+                {{/each}}
+            </div>
+        </section>
+        {{/if}}
+
+        {{#if languages}}
+        <hr class="rule">
+        <section class="split split--compact">
+            <h2 class="split__label">{{labels.languages}}</h2>
+            <ul class="lang-list split__content prose">
+                {{#each languages}}
+                <li><span>{{language}}</span><span>{{fluency}}</span></li>
+                {{/each}}
+            </ul>
+        </section>
+        {{/if}}
+
+        {{#if awards}}
+        <hr class="rule">
+        <section class="split">
+            <h2 class="split__label">{{labels.awards}}</h2>
+            <div class="split__content">
+                {{#each awards}}
+                <article class="side-entry">
+                    <div class="side-entry__head">
+                        <h3>{{title}}</h3>
+                        {{#if date}}<time class="side-entry__date">{{formatDate date}}</time>{{/if}}
+                    </div>
+                    {{#if awarder}}<p class="prose entry-meta">{{awarder}}</p>{{/if}}
+                    {{#if summary}}<p class="prose">{{summary}}</p>{{/if}}
+                </article>
+                {{/each}}
+            </div>
+        </section>
+        {{/if}}
+
+        {{#if certificates}}
+        <hr class="rule">
+        <section class="split split--compact">
+            <h2 class="split__label">{{labels.certificates}}</h2>
+            <ul class="simple-list split__content prose">
+                {{#each certificates}}
+                <li>{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{name}}</a>{{else}}{{name}}{{/if}}{{#if issuer}} — {{issuer}}{{/if}}{{#if date}} · {{formatDate date}}{{/if}}</li>
+                {{/each}}
+            </ul>
+        </section>
+        {{/if}}
+
+        {{#if publications}}
+        <hr class="rule">
+        <section class="split">
+            <h2 class="split__label">{{labels.publications}}</h2>
+            <div class="split__content">
+                {{#each publications}}
+                <article class="side-entry">
+                    <div class="side-entry__head">
+                        <h3>{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{name}}</a>{{else}}{{name}}{{/if}}</h3>
+                        {{#if releaseDate}}<time class="side-entry__date">{{formatDate releaseDate}}</time>{{/if}}
+                    </div>
+                    {{#if publisher}}<p class="prose entry-meta">{{publisher}}</p>{{/if}}
+                    {{#if summary}}<p class="prose">{{summary}}</p>{{/if}}
+                </article>
+                {{/each}}
+            </div>
+        </section>
+        {{/if}}
+
+        {{#if interests}}
+        <hr class="rule">
+        <section class="split split--compact">
+            <h2 class="split__label">{{labels.interests}}</h2>
+            <ul class="simple-list split__content prose">
+                {{#each interests}}
+                <li>{{name}}{{#if keywords}}: {{join keywords ", "}}{{/if}}</li>
+                {{/each}}
+            </ul>
+        </section>
+        {{/if}}
+
+        {{#if references}}
+        <hr class="rule">
+        <section class="split">
+            <h2 class="split__label">{{labels.references}}</h2>
+            <div class="split__content">
+                {{#each references}}
+                <blockquote class="reference prose">
+                    {{#if reference}}<p>{{reference}}</p>{{/if}}
+                    {{#if name}}<cite>{{name}}</cite>{{/if}}
+                </blockquote>
+                {{/each}}
+            </div>
+        </section>
+        {{/if}}
+    </div>
+</body>
+</html>

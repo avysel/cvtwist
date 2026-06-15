@@ -37,6 +37,12 @@
       "author": "CV Generator"
     },
     {
+      "id": "gridline",
+      "name": "Gridline",
+      "thumbnail": "thumbnail-gridline.webp",
+      "author": "CV Generator"
+    },
+    {
       "id": "meridian",
       "name": "Meridian",
       "thumbnail": "thumbnail-meridian.webp",
