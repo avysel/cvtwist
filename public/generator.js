@@ -15,7 +15,10 @@ import {
   TEMPLATE_CSS,
   TEMPLATE_HBS,
   getTemplate,
+  getTemplateIdFromUrl,
   loadTemplateCatalog,
+  resolveTemplateId,
+  syncTemplateUrl,
 } from '../lib/templates.js';
 
 const DRAFT_KEY = 'cv-generator-draft';
@@ -376,13 +379,13 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     debounceTimer = setTimeout(render, 300);
   }
 
-  function populateTemplateSelect() {
+  function populateTemplateSelect(selectedId) {
     templateSelect.replaceChildren();
     for (const t of templates) {
       const option = document.createElement('option');
       option.value = t.id;
       option.textContent = t.name;
-      if (t.id === siteConfig.defaultTemplate) option.selected = true;
+      option.selected = t.id === selectedId;
       templateSelect.appendChild(option);
     }
   }
@@ -436,7 +439,14 @@ export function createGenerator(Handlebars, elements, siteConfig) {
   async function init(initialLocale) {
     templates = await loadTemplateCatalog();
     if (!templates.length) throw new Error('No templates found');
-    populateTemplateSelect();
+    const initialTemplateId = resolveTemplateId(
+      templates,
+      getTemplateIdFromUrl(),
+      siteConfig.defaultTemplate,
+    );
+    populateTemplateSelect(initialTemplateId);
+    templateSelect.value = initialTemplateId;
+    syncTemplateUrl(initialTemplateId);
     await loadLabels(initialLocale);
     await ensureTemplate(templateSelect.value);
     applyEditorModeView();
@@ -468,6 +478,7 @@ export function createGenerator(Handlebars, elements, siteConfig) {
 
   templateSelect.addEventListener('change', () => {
     const templateId = templateSelect.value;
+    syncTemplateUrl(templateId);
     const gen = ++templateLoadGen;
     setPreviewLoading(true);
     ensureTemplate(templateId)
@@ -626,6 +637,7 @@ export function createGenerator(Handlebars, elements, siteConfig) {
   async function selectTemplate(templateId) {
     if (!getTemplate(templates, templateId)) return false;
     templateSelect.value = templateId;
+    syncTemplateUrl(templateId);
     const gen = ++templateLoadGen;
     setPreviewLoading(true);
     try {

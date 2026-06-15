@@ -1,6 +1,6 @@
 import { initTheme, toggleTheme } from './theme.js';
 import { setTooltip } from './tooltip.js';
-import { LOCALES } from '../lib/templates.js';
+import { LOCALES, TEMPLATE_URL_PARAM } from '../lib/templates.js';
 
 const LOCALE_KEY = 'cv-generator-locale';
 const SUPPORTED_LOCALES = new Set(['fr', 'en']);
@@ -165,8 +165,12 @@ export function localeHref(path, locale) {
   const hashIndex = path.indexOf('#');
   const base = hashIndex === -1 ? path : path.slice(0, hashIndex);
   const hash = hashIndex === -1 ? '' : path.slice(hashIndex);
-  if (locale === 'fr') return `${base}${hash}`;
-  return `${base}?lang=${locale}${hash}`;
+  const params = new URLSearchParams();
+  if (locale !== 'fr') params.set('lang', locale);
+  const template = new URLSearchParams(location.search).get(TEMPLATE_URL_PARAM);
+  if (template) params.set(TEMPLATE_URL_PARAM, template);
+  const qs = params.toString();
+  return `${base}${qs ? `?${qs}` : ''}${hash}`;
 }
 
 function applyShellI18n(tool, siteConfig, locale) {
