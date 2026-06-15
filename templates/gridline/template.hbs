@@ -11,14 +11,12 @@
 </head>
 <body>
     <div class="resume">
-        <header class="masthead">
+        <header class="masthead{{#unless basics.image}} masthead--no-photo{{/unless}}">
+            {{#if basics.image}}
             <div class="masthead__brand">
-                {{#if basics.image}}
                 <img class="masthead__logo" src="{{basics.image}}" alt="">
-                {{else}}
-                <div class="masthead__monogram" aria-hidden="true">{{initial basics.name}}</div>
-                {{/if}}
             </div>
+            {{/if}}
             <div class="masthead__identity">
                 <h1>{{basics.name}}</h1>
                 {{#if basics.label}}
@@ -75,15 +73,9 @@
             <div class="split__content">
                 {{#each work}}
                 <article class="work-block">
-                    <div class="work-company">
-                        <div>
-                            <h3 class="work-company__name">{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{name}}</a>{{else}}{{name}}{{/if}}</h3>
-                            <p class="work-company__tenure">{{formatDateRange startDate endDate}}</p>
-                        </div>
-                    </div>
                     <div class="work-role">
                         <div class="work-role__head">
-                            <h4>{{position}}</h4>
+                            <h3 class="work-role__title">{{position}}</h3>
                             <p class="work-role__meta">
                                 <time>{{formatDateRange startDate endDate}}</time>
                                 <span class="work-role__sep">|</span>
@@ -92,7 +84,7 @@
                         </div>
                         {{#if summary}}
                         {{#if (workMissionLine summary)}}
-                        <p class="work-field prose"><span class="field-label">{{@root.labels.mission}} :</span> {{workMissionLine summary}}</p>
+                        <p class="work-field prose">{{workMissionLine summary}}</p>
                         {{/if}}
                         {{#if (workClientLine summary)}}
                         <p class="work-field prose"><span class="field-label">{{@root.labels.client}} :</span> {{workClientLine summary}}</p>
@@ -104,7 +96,7 @@
                         <p class="work-field prose"><span class="field-label">{{@root.labels.technologies}} :</span> {{{stackHighlightHtml this}}}</p>
                         {{/if}}
                         {{/each}}
-                        <ul class="work-bullets prose">
+                        <ul class="work-bullets">
                             {{#each highlights}}
                             {{#unless (isStackHighlight this)}}
                             <li>{{{highlightHtml this}}}</li>
@@ -132,7 +124,7 @@
                     </div>
                     <p class="prose">{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{educationSchool this}}</a>{{else}}{{educationSchool this}}{{/if}}{{#if score}} · {{score}}{{/if}}</p>
                     {{#if courses}}
-                    <ul class="work-bullets prose">
+                    <ul class="work-bullets">
                         {{#each courses}}<li>{{this}}</li>{{/each}}
                     </ul>
                     {{/if}}
@@ -166,14 +158,14 @@
                 <article class="work-block">
                     <div class="work-role">
                         <div class="work-role__head">
-                            <h4>{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{name}}</a>{{else}}{{name}}{{/if}}</h4>
+                            <h3 class="work-role__title">{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{name}}</a>{{else}}{{name}}{{/if}}</h3>
                             <p class="work-role__meta"><time>{{formatDateRange startDate endDate}}</time></p>
                         </div>
                         {{#if description}}
                         <p class="work-field prose">{{description}}</p>
                         {{/if}}
                         {{#if highlights}}
-                        <ul class="work-bullets prose">
+                        <ul class="work-bullets">
                             {{#each highlights}}
                             <li>{{{highlightHtml this}}}</li>
                             {{/each}}
@@ -193,22 +185,20 @@
             <div class="split__content">
                 {{#each volunteer}}
                 <article class="work-block">
-                    <div class="work-company">
-                        <div>
-                            <h3 class="work-company__name">{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{organization}}</a>{{else}}{{organization}}{{/if}}</h3>
-                            <p class="work-company__tenure">{{formatDateRange startDate endDate}}</p>
-                        </div>
-                    </div>
                     <div class="work-role">
                         <div class="work-role__head">
-                            <h4>{{position}}</h4>
-                            <p class="work-role__meta"><time>{{formatDateRange startDate endDate}}</time></p>
+                            <h3 class="work-role__title">{{position}}</h3>
+                            <p class="work-role__meta">
+                                <time>{{formatDateRange startDate endDate}}</time>
+                                <span class="work-role__sep">|</span>
+                                <span>{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{organization}}</a>{{else}}{{organization}}{{/if}}</span>
+                            </p>
                         </div>
                         {{#if summary}}
                         <p class="work-field prose">{{summary}}</p>
                         {{/if}}
                         {{#if highlights}}
-                        <ul class="work-bullets prose">
+                        <ul class="work-bullets">
                             {{#each highlights}}
                             <li>{{{highlightHtml this}}}</li>
                             {{/each}}
@@ -256,7 +246,7 @@
         <hr class="rule">
         <section class="split split--compact">
             <h2 class="split__label">{{labels.certificates}}</h2>
-            <ul class="simple-list split__content prose">
+            <ul class="simple-list split__content">
                 {{#each certificates}}
                 <li>{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{name}}</a>{{else}}{{name}}{{/if}}{{#if issuer}} — {{issuer}}{{/if}}{{#if date}} · {{formatDate date}}{{/if}}</li>
                 {{/each}}
@@ -287,7 +277,7 @@
         <hr class="rule">
         <section class="split split--compact">
             <h2 class="split__label">{{labels.interests}}</h2>
-            <ul class="simple-list split__content prose">
+            <ul class="simple-list split__content">
                 {{#each interests}}
                 <li>{{name}}{{#if keywords}}: {{join keywords ", "}}{{/if}}</li>
                 {{/each}}
