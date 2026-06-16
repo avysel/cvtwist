@@ -73,6 +73,7 @@
     "footerLinkedIn": "LinkedIn",
     "footerCreateTemplate": "Créer un template",
     "footerFaq": "FAQ",
+    "footerTerms": "Mentions légales",
     "importConfirm": "Importer ce profil LinkedIn ? Le JSON en cours sera remplacé.",
     "importError": "Import impossible : données invalides.",
     "footerSchema": "Schéma JSON Resume",

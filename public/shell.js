@@ -33,6 +33,7 @@ const PAGE_IDS = {
   'linkedin-import.html': 'linkedin',
   'create-template.html': 'guide',
   'faq.html': 'faq',
+  'terms.html': 'terms',
 };
 
 export function getCurrentPage() {
@@ -48,6 +49,7 @@ export function getCurrentPage() {
   if (lower.includes('linkedin-import')) return 'linkedin';
   if (lower.includes('create-template')) return 'guide';
   if (lower.includes('faq')) return 'faq';
+  if (lower.includes('terms')) return 'terms';
   return 'generator';
 }
 
@@ -101,6 +103,7 @@ function setActiveFooterLink(page) {
   const links = {
     generator: document.getElementById('footer-generator'),
     faq: document.getElementById('footer-faq'),
+    terms: document.getElementById('footer-terms'),
   };
   for (const [id, el] of Object.entries(links)) {
     if (!el) continue;
@@ -156,6 +159,7 @@ function renderFooter() {
       <nav class="site-footer__links" aria-label="Footer">
         <a href="index.html#app" id="footer-generator"></a>
         <a href="faq.html" id="footer-faq"></a>
+        <a href="terms.html" id="footer-terms"></a>
       </nav>
     </footer>
   `;
@@ -183,6 +187,7 @@ function applyShellI18n(tool, siteConfig, locale) {
   const navFaq = document.getElementById('nav-faq');
   const footerGenerator = document.getElementById('footer-generator');
   const footerFaq = document.getElementById('footer-faq');
+  const footerTerms = document.getElementById('footer-terms');
   const navGithub = document.getElementById('nav-github');
   const themeToggleBtn = document.getElementById('theme-toggle');
 
@@ -215,6 +220,10 @@ function applyShellI18n(tool, siteConfig, locale) {
   if (footerFaq) {
     footerFaq.textContent = tool.footerFaq || 'FAQ';
     footerFaq.href = localeHref('faq.html', locale);
+  }
+  if (footerTerms) {
+    footerTerms.textContent = tool.footerTerms || 'Legal';
+    footerTerms.href = localeHref('terms.html', locale);
   }
   updateThemeToggle(themeToggleBtn, tool);
 }

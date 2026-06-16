@@ -2,6 +2,8 @@
 
 Thanks for your interest in this project. Bug fixes, templates, i18n, and docs are welcome.
 
+By contributing, you agree that your contributions will be licensed under the same [Business Source License 1.1](LICENSE) as the project.
+
 ## Before you start
 
 - Check [issues](https://github.com/avysel/cv-generator/issues) or open one to discuss larger changes.

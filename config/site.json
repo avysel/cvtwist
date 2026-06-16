@@ -12,6 +12,16 @@
     "source": "https://github.com/avysel/cv-generator"
   },
   "googleAnalyticsId": "G-JQ83TYTYD2",
+  "legal": {
+    "publisher": "avysel",
+    "contactUrl": "https://github.com/avysel/cv-generator/issues",
+    "lastUpdated": "2026-06-16",
+    "hosting": {
+      "name": "GitHub Pages",
+      "company": "GitHub, Inc.",
+      "address": "88 Colin P. Kelly Jr. St, San Francisco, CA 94107, États-Unis"
+    }
+  },
   "provenance": {
     "id": "cv-generator",
     "version": "1",

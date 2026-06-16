@@ -3,6 +3,7 @@ const PAGE_PATHS = {
   faq: 'faq.html',
   guide: 'create-template.html',
   linkedin: 'linkedin-import.html',
+  terms: 'terms.html',
 };
 
 function siteBase(siteConfig) {

@@ -16,6 +16,7 @@ const COPY_FILES = [
   'preview.html',
   'create-template.html',
   'faq.html',
+  'terms.html',
   'linkedin-import.html',
 ];
 

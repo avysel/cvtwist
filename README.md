@@ -32,3 +32,9 @@ Shared Handlebars helpers live in `lib/helpers.js` — reuse them instead of dup
 Run, build, deploy, and project layout: **[DEVELOPERS.md](DEVELOPERS.md)**
 
 Contributing (PRs, templates): **[CONTRIBUTING.md](CONTRIBUTING.md)**
+
+## License
+
+Source code is licensed under the [Business Source License 1.1](LICENSE) (BUSL-1.1). It is **not** an OSI open-source license today; on **2030-06-16** it automatically converts to [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0).
+
+Production use is permitted for personal résumé creation and non-competitive self-hosting. Offering a competing hosted commercial service based on this code requires a separate license — see [LICENSE](LICENSE) for details.

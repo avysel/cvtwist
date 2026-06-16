@@ -1,6 +1,7 @@
 {
   "name": "cv-generator",
   "private": true,
+  "license": "BUSL-1.1",
   "type": "module",
   "scripts": {
     "build": "node build.mjs",
