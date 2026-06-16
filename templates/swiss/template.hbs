@@ -39,7 +39,7 @@
                     <li><span class="contact-key">L</span>{{locationLine basics.location}}</li>
                     {{/if}}
                     {{#each basics.profiles}}
-                    <li><span class="contact-key">{{network}}</span>{{{profileLinkHtml network username url}}}</li>
+                    <li>{{{profileLinkHtml network username url compact=true}}}</li>
                     {{/each}}
                 </ul>
             </div>

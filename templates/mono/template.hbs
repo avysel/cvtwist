@@ -39,8 +39,8 @@
                 {{#if basics.location}}
                 <li><span class="contact-key">loc:</span> {{locationLine basics.location}}</li>
                 {{/if}}
-                {{#each basics.profiles}}
-                <li><span class="contact-key">{{network}}:</span> {{{profileLinkHtml network username url}}}</li>
+            {{#each basics.profiles}}
+                <li>{{{profileLinkHtml network username url compact=true}}}</li>
                 {{/each}}
             </ul>
         </header>

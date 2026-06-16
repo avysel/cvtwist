@@ -60,8 +60,7 @@
                 <ul class="contact contact-social">
                     {{#each basics.profiles}}
                     <li>
-                        <span class="contact-key">{{network}}</span>
-                        {{{profileLinkHtml network username url}}}
+                        {{{profileLinkHtml network username url compact=true}}}
                     </li>
                     {{/each}}
                 </ul>
