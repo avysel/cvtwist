@@ -92,9 +92,9 @@
       "dateFormat": "numeric"
     },
     {
-      "id": "short",
+      "id": "sidebar",
       "name": "Sidebar",
-      "thumbnail": "thumbnail-short.webp",
+      "thumbnail": "thumbnail-sidebar.webp",
       "author": "CV Generator",
       "dateFormat": "full"
     },

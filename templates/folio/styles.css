@@ -11,6 +11,7 @@
     --copper-line: #d97706;
     --border: #e7e0d5;
     --font-serif: 'Instrument Serif', Georgia, serif;
+    --font-name: 'Lora', Georgia, serif;
     --font-sans: 'Instrument Sans', system-ui, sans-serif;
     --inner-x: 14mm;
     --inner-y: 13mm;
@@ -91,11 +92,11 @@ body {
 }
 
 .masthead h1 {
-    font-family: var(--font-serif);
+    font-family: var(--font-name);
     font-size: 28pt;
-    font-weight: 400;
-    line-height: 1.02;
-    letter-spacing: -0.02em;
+    font-weight: 500;
+    line-height: 1.16;
+    letter-spacing: 0.025em;
 }
 
 .masthead__label {
@@ -164,9 +165,11 @@ body {
 
 .block h2,
 .aside-block h2 {
-    font-family: var(--font-serif);
+    font-family: var(--font-name);
     font-size: 13pt;
-    font-weight: 400;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: 0.03em;
     color: var(--ink);
     margin-bottom: 0.55rem;
     padding-bottom: 0.25rem;
@@ -175,6 +178,7 @@ body {
 
 .aside-block h2 {
     font-size: 11pt;
+    letter-spacing: 0.025em;
 }
 
 .lead {
