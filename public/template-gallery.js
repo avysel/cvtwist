@@ -88,27 +88,42 @@ export function initTemplateGallery({
 
   function updateNavButtons() {
     if (!trackEl || !prevBtn || !nextBtn) return;
-    const maxScroll = trackEl.scrollWidth - trackEl.clientWidth;
-    prevBtn.disabled = trackEl.scrollLeft <= 1;
-    nextBtn.disabled = maxScroll <= 1 || trackEl.scrollLeft >= maxScroll - 1;
+    const { scrollLeft, clientWidth, scrollWidth } = trackEl;
+    // Skip while hidden (e.g. intro display:none in app-focus) — stale sizes disable nav wrongly.
+    if (clientWidth === 0) return;
+    const maxScroll = scrollWidth - clientWidth;
+    prevBtn.disabled = scrollLeft <= 1;
+    nextBtn.disabled = maxScroll <= 1 || scrollLeft >= maxScroll - 1;
+  }
+
+  function scheduleNavUpdate() {
+    requestAnimationFrame(() => {
+      updateNavButtons();
+      requestAnimationFrame(updateNavButtons);
+    });
   }
 
   prevBtn?.addEventListener('click', () => {
     scrollTrack(trackEl, -1);
-    requestAnimationFrame(updateNavButtons);
   });
   nextBtn?.addEventListener('click', () => {
     scrollTrack(trackEl, 1);
-    requestAnimationFrame(updateNavButtons);
   });
   trackEl?.addEventListener('scroll', updateNavButtons, { passive: true });
+  trackEl?.addEventListener('scrollend', updateNavButtons, { passive: true });
+  window.addEventListener('resize', updateNavButtons, { passive: true });
+
+  const resizeObserver = typeof ResizeObserver !== 'undefined'
+    ? new ResizeObserver(() => updateNavButtons())
+    : null;
+  resizeObserver?.observe(trackEl);
 
   applyI18n();
   templatesPromise
     .then((templates) => {
       trackEl.replaceChildren(...templates.map((template, index) => buildCard(template, index)));
       applyI18n();
-      requestAnimationFrame(updateNavButtons);
+      scheduleNavUpdate();
     })
     .catch(() => {
       rootEl.hidden = true;
@@ -119,8 +134,13 @@ export function initTemplateGallery({
       currentLabels = labels;
       applyI18n();
       trackEl.scrollLeft = 0;
-      requestAnimationFrame(updateNavButtons);
+      scheduleNavUpdate();
     },
-    destroy() {},
+    refresh() {
+      scheduleNavUpdate();
+    },
+    destroy() {
+      resizeObserver?.disconnect();
+    },
   };
 }
