@@ -82,15 +82,6 @@ body {
     flex-shrink: 0;
 }
 
-.masthead__kicker {
-    font-size: 7pt;
-    font-weight: 600;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--copper-line);
-    margin-bottom: 0.35rem;
-}
-
 .masthead h1 {
     font-family: var(--font-name);
     font-size: 28pt;
@@ -100,9 +91,11 @@ body {
 }
 
 .masthead__label {
-    margin-top: 0.35rem;
-    font-size: 11pt;
-    font-weight: 500;
+    margin-top: 0.4rem;
+    font-size: 11.5pt;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0.05em;
     color: #d6d3d1;
     font-style: italic;
     font-family: var(--font-serif);
@@ -404,24 +397,20 @@ a {
 
 @media print {
     @page {
-        margin: var(--page-text-y) 0;
-    }
-
-    @page:first {
-        margin-top: 0;
+        margin: 0;
     }
 
     html,
     body {
         min-height: auto;
-        background: #fff !important;
+        background: var(--paper) !important;
         print-color-adjust: exact;
         -webkit-print-color-adjust: exact;
     }
 
     .resume {
         min-height: auto;
-        background: #fff !important;
+        background: var(--paper) !important;
     }
 
     .resume-body {
@@ -434,14 +423,12 @@ a {
     .resume-main {
         flex: 1 1 auto !important;
         width: auto !important;
-        padding-top: 0;
-        padding-bottom: 0;
+        padding: var(--inner-y) var(--inner-x);
+        background: var(--paper) !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
         -webkit-box-decoration-break: clone;
         box-decoration-break: clone;
-    }
-
-    .resume-main > :first-child {
-        padding-top: calc(var(--inner-y) - var(--page-text-y));
     }
 
     .resume-aside {
@@ -449,15 +436,12 @@ a {
         width: var(--aside-width) !important;
         max-width: var(--aside-width) !important;
         min-width: var(--aside-width) !important;
-        padding-top: 0;
-        padding-bottom: 0;
+        padding: var(--inner-y) 10mm var(--inner-y) 8mm;
         background: var(--paper-side) !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
         -webkit-box-decoration-break: clone;
         box-decoration-break: clone;
-    }
-
-    .resume-aside > :first-child {
-        padding-top: calc(var(--inner-y) - var(--page-text-y));
     }
 
     .masthead {

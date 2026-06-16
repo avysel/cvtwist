@@ -10,7 +10,7 @@
     --font-display: 'Lora', Georgia, 'Times New Roman', serif;
     --inner-x: 18mm;
     --inner-y: 14mm;
-    --page-text-y: 3mm;
+    --page-text-y: 6mm;
 }
 
 * {
@@ -166,12 +166,14 @@ body {
     white-space: nowrap;
 }
 
-.entry ul {
+.entry ul,
+.side-entry ul {
     margin-top: 0.35rem;
     padding-left: 1.1rem;
 }
 
-.entry li + li {
+.entry li + li,
+.side-entry li + li {
     margin-top: 0.15rem;
 }
 
@@ -258,6 +260,10 @@ body {
 }
 
 @media print {
+    @page {
+        margin: 0;
+    }
+
     * {
         print-color-adjust: exact;
         -webkit-print-color-adjust: exact;
@@ -266,17 +272,24 @@ body {
     html,
     body {
         min-height: auto;
-        background: #fff !important;
+        background: var(--paper) !important;
     }
 
     .resume {
         min-height: auto;
-        padding-bottom: var(--inner-y);
+        background: var(--paper) !important;
     }
 
     .section {
+        padding: var(--page-text-y) var(--inner-x);
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
         break-inside: auto;
         page-break-inside: auto;
+    }
+
+    .resume > .section:last-child {
+        padding-bottom: var(--inner-y);
     }
 
     .entry,

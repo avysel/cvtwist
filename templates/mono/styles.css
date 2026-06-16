@@ -322,29 +322,25 @@ a {
 
 @media print {
     @page {
-        margin: var(--page-text-y) 0;
-    }
-
-    @page:first {
-        margin-top: 0;
+        margin: 0;
     }
 
     html,
     body {
         min-height: auto;
-        background: #fff !important;
+        background: var(--paper) !important;
         print-color-adjust: exact;
         -webkit-print-color-adjust: exact;
     }
 
     .resume {
         min-height: auto;
-        padding-top: 0;
-        padding-bottom: 0;
-    }
-
-    .resume > :first-child {
-        margin-top: calc(var(--inner-y) - var(--page-text-y));
+        padding: var(--inner-y) var(--inner-x);
+        background: var(--paper) !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
     }
 
     .section {
