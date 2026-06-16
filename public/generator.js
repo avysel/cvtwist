@@ -365,7 +365,7 @@ export function createGenerator(Handlebars, elements, siteConfig) {
         jsonInput.value = draftJson;
       }
       const context = buildRenderContext(resume, locale, labels, styles, templateOptions);
-      lastHtml = injectPrintUtilities(compiledTemplate(context));
+      lastHtml = injectPrintUtilities(compiledTemplate(context), siteConfig);
       previewFrame.srcdoc = lastHtml;
       localStorage.setItem(DRAFT_KEY, draftJson);
       requestAnimationFrame(resizePreviewFrame);

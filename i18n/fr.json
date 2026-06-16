@@ -57,7 +57,7 @@
     "appFocusEnterLabel": "Ouvrir l'éditeur en plein écran",
     "appFocusExitLabel": "Quitter le plein écran et revenir au site",
     "heroGalleryTitle": "Aperçu des templates",
-    "heroGallerySubtitle": "Cliquez sur une carte pour l'essayer dans l'éditeur",
+    "heroGallerySubtitle": "Cliquez sur une vignette pour l'essayer dans l'éditeur",
     "heroGalleryPrev": "Templates précédents",
     "heroGalleryNext": "Templates suivants",
     "heroGallerySelect": "Utiliser le template {name}",

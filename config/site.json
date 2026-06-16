@@ -11,5 +11,11 @@
     "jsonResumeHome": "https://jsonresume.org/",
     "source": "https://github.com/avysel/cv-generator"
   },
-  "googleAnalyticsId": "G-JQ83TYTYD2"
+  "googleAnalyticsId": "G-JQ83TYTYD2",
+  "provenance": {
+    "id": "cv-generator",
+    "version": "1",
+    "generatorName": "CV Generator",
+    "watermarkLabel": "CV Generator"
+  }
 }
