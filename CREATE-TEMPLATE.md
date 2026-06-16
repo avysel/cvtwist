@@ -46,7 +46,7 @@ Add `manifest.json` in the same folder:
 ```json
 {
   "name": "My template",
-  "author": "Your name"
+  "author": "Your name or email or whatever you want to identity yourself as author"
 }
 ```
 
@@ -78,13 +78,16 @@ Registered in [`lib/helpers.js`](lib/helpers.js): do not duplicate them in the t
 | `{{educationTitle this}}` / `{{educationSchool this}}` | Education |
 | `{{{skillKeywords keywords}}}` | Skill list (HTML) |
 | `{{{skillPill this}}}` | Skill pill (`.pill` class) |
-| `{{{highlightHtml this}}}` | Bullet with clickable links |
-| `{{profileShortUrl url}}` | Short URL for profiles |
+| `{{{highlightHtml this}}}` | Bullet with clickable links (short visible label, full URL in `href`) |
+| `{{{httpLink url text}}}` / `{{{namedHttpLink url name}}}` | Link with readable label; URL only in `href` |
+| `{{{profileLinkHtml network username url}}}` | Profile link (username or short hostname) |
+| `{{profileShortUrl url}}` | Short hostname + path for display |
 | `{{eq a b}}` | Equality (e.g. GitHub network) |
 
 ## Print and links
 
-- [`lib/print-utils.js`](lib/print-utils.js) automatically appends `http(s)` URLs when printing so links stay readable on paper.
+- [`lib/print-utils.js`](lib/print-utils.js) disables browser-generated URL suffixes on links at print time (`a[href]::after { content: none }`).
+- Shared link helpers show a **single readable label** in the text; the full URL stays in the `href` attribute (ATS-friendly, no duplicate URL in the body).
 - For a PDF without browser headers (URL, page numbers), uncheck **Headers and footers** in the print dialog.
 - Side-column layouts (**Sidebar**, **Nova**) have dedicated print rules: always test multi-page output.
 
@@ -93,6 +96,15 @@ Registered in [`lib/helpers.js`](lib/helpers.js): do not duplicate them in the t
 - One folder = one template; do not edit `dist/` by hand.
 - Shared logic → `lib/helpers.js`, no client/Node duplication.
 - Never send resume data to a server.
+
+## ATS compatibility
+
+- Use shared link helpers (`httpLink`, `namedHttpLink`, `profileLinkHtml`, `highlightHtml`) — do not append visible URL text next to labels in templates.
+- Section headings must use standard labels via `{{labels.*}}` helpers. Never custom hardcoded titles.
+- Avoid rendering skills or any textual content as images, canvas or SVG. Use plain HTML elements so ATS parsers can extract text.
+- Keep a single-column flow for the main content; multi-column layouts must be tested for correct text extraction order when exported to PDF.
+- Always use full date formats (e.g. `January 2023`, `01/2023`) — set `dateFormat` in the template `manifest.json` (`full` or `numeric`); abbreviated months (e.g. `Jan.`) may not parse correctly.
+- Prefer descriptive text in JSON highlights over raw URLs; when a URL is required, `highlightHtml` shows a short hostname label with the full URL in `href` only.
 
 ---
 

@@ -85,6 +85,7 @@ export function createGenerator(Handlebars, elements, siteConfig) {
   let templateLoadGen = 0;
   let compiledTemplate = null;
   let styles = '';
+  let templateOptions = {};
   let lastHtml = '';
   let debounceTimer = null;
   let editorMode = localStorage.getItem(EDITOR_MODE_KEY) === 'form' ? 'form' : 'json';
@@ -335,7 +336,9 @@ export function createGenerator(Handlebars, elements, siteConfig) {
   }
 
   async function ensureTemplate(templateId) {
+    const def = getTemplate(templates, templateId);
     const assets = await loadTemplateAssets(templateId, templates);
+    templateOptions = { dateFormat: def?.dateFormat || 'full' };
     styles = assets.styles;
     compiledTemplate = Handlebars.compile(assets.source);
   }
@@ -361,7 +364,7 @@ export function createGenerator(Handlebars, elements, siteConfig) {
       if (editorMode === 'form') {
         jsonInput.value = draftJson;
       }
-      const context = buildRenderContext(resume, locale, labels, styles);
+      const context = buildRenderContext(resume, locale, labels, styles, templateOptions);
       lastHtml = injectPrintUtilities(compiledTemplate(context));
       previewFrame.srcdoc = lastHtml;
       localStorage.setItem(DRAFT_KEY, draftJson);

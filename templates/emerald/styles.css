@@ -276,12 +276,25 @@ body {
 }
 
 .lang-list li {
+    display: inline-flex;
+    align-items: baseline;
     font-size: 8.5pt;
 }
 
-.lang-list li span:last-child {
-    color: var(--muted);
-    margin-left: 0.25rem;
+.lang-name {
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.lang-level {
+    color: var(--light);
+    font-weight: 400;
+}
+
+.lang-level::before {
+    content: '·';
+    margin: 0 0.3rem;
+    color: var(--rule);
 }
 
 .simple-list {
@@ -366,9 +379,12 @@ a {
         padding-top: calc(var(--inner-y) - var(--page-text-y));
     }
 
-    .section h2 {
-        break-after: avoid;
-        page-break-after: avoid;
+    .entry,
+    .side-entry {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        orphans: 2;
+        widows: 2;
     }
 
     .entry-row {

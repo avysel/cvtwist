@@ -4,91 +4,106 @@
       "id": "default",
       "name": "Default",
       "thumbnail": "thumbnail-default.webp",
-      "author": "CV Generator"
+      "author": "CV Generator",
+      "dateFormat": "full"
     },
     {
       "id": "aurora",
       "name": "Aurora",
       "thumbnail": "thumbnail-aurora.webp",
-      "author": "avysel"
+      "author": "avysel",
+      "dateFormat": "full"
     },
     {
       "id": "classic",
       "name": "Classic",
       "thumbnail": "thumbnail-classic.webp",
-      "author": "CV Generator"
+      "author": "CV Generator",
+      "dateFormat": "full"
     },
     {
       "id": "emerald",
       "name": "Emerald",
       "thumbnail": "thumbnail-emerald.webp",
-      "author": "CV Generator"
+      "author": "CV Generator",
+      "dateFormat": "numeric"
     },
     {
       "id": "folio",
       "name": "Folio",
       "thumbnail": "thumbnail-folio.webp",
-      "author": "CV Generator"
+      "author": "CV Generator",
+      "dateFormat": "full"
     },
     {
       "id": "formal",
       "name": "Formal",
       "thumbnail": "thumbnail-formal.webp",
-      "author": "CV Generator"
+      "author": "CV Generator",
+      "dateFormat": "numeric"
     },
     {
       "id": "gridline",
       "name": "Gridline",
       "thumbnail": "thumbnail-gridline.webp",
-      "author": "CV Generator"
+      "author": "CV Generator",
+      "dateFormat": "numeric"
     },
     {
       "id": "meridian",
       "name": "Meridian",
       "thumbnail": "thumbnail-meridian.webp",
-      "author": "CV Generator"
+      "author": "CV Generator",
+      "dateFormat": "full"
     },
     {
       "id": "modern",
       "name": "Modern",
       "thumbnail": "thumbnail-modern.webp",
-      "author": "CV Generator"
+      "author": "CV Generator",
+      "dateFormat": "full"
     },
     {
       "id": "mono",
       "name": "Mono",
       "thumbnail": "thumbnail-mono.webp",
-      "author": "CV Generator"
+      "author": "CV Generator",
+      "dateFormat": "numeric"
     },
     {
       "id": "nova",
       "name": "Nova",
       "thumbnail": "thumbnail-nova.webp",
-      "author": "CV Generator"
+      "author": "CV Generator",
+      "dateFormat": "numeric"
     },
     {
       "id": "psyche",
       "name": "Psychedelic",
       "thumbnail": "thumbnail-psyche.webp",
-      "author": "CV Generator"
+      "author": "CV Generator",
+      "dateFormat": "full"
     },
     {
       "id": "sapphire",
       "name": "Sapphire",
       "thumbnail": "thumbnail-sapphire.webp",
-      "author": "CV Generator"
+      "author": "CV Generator",
+      "dateFormat": "numeric"
     },
     {
       "id": "short",
       "name": "Sidebar",
       "thumbnail": "thumbnail-short.webp",
-      "author": "CV Generator"
+      "author": "CV Generator",
+      "dateFormat": "full"
     },
     {
       "id": "swiss",
       "name": "Swiss",
       "thumbnail": "thumbnail-swiss.webp",
-      "author": "CV Generator"
+      "author": "CV Generator",
+      "dateFormat": "numeric"
     }
   ]
 }

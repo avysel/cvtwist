@@ -296,11 +296,19 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
               item.endDate = v;
               emit();
             })),
+            field(L('fieldWorkLocation', 'Location'), input('text', item.location, (v) => {
+              item.location = v;
+              emit();
+            })),
           ]),
-          field(L('fieldWorkSummary', 'Context'), input('text', item.summary, (v) => {
-            item.summary = v;
+          field(L('fieldWorkDescription', 'Company description'), input('text', item.description, (v) => {
+            item.description = v;
             emit();
           })),
+          field(L('fieldWorkSummary', 'Summary'), textArea(item.summary, (v) => {
+            item.summary = v;
+            emit();
+          }, 2)),
           field(L('fieldHighlights', 'Highlights'), textArea(arrayToLines(item.highlights), (v) => {
             item.highlights = linesToArray(v);
             emit();
@@ -354,10 +362,10 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
               emit();
             })),
           ]),
-          field(L('fieldVolunteerSummary', 'Summary'), input('text', item.summary, (v) => {
+          field(L('fieldVolunteerSummary', 'Summary'), textArea(item.summary, (v) => {
             item.summary = v;
             emit();
-          })),
+          }, 2)),
           field(L('fieldHighlights', 'Highlights'), textArea(arrayToLines(item.highlights), (v) => {
             item.highlights = linesToArray(v);
             emit();
@@ -752,6 +760,24 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
             item.description = v;
             emit();
           }, 2)),
+          field(L('fieldProjectEntity', 'Entity'), input('text', item.entity, (v) => {
+            item.entity = v;
+            emit();
+          })),
+          field(L('fieldProjectType', 'Type'), input('text', item.type, (v) => {
+            item.type = v;
+            emit();
+          })),
+          field(L('fieldProjectRoles', 'Roles'), textArea(arrayToLines(item.roles), (v) => {
+            item.roles = linesToArray(v);
+            emit();
+          }, 2)),
+          el('p', 'form-hint', [L('rolesHint', 'One role per line')]),
+          field(L('fieldProjectKeywords', 'Keywords'), input('text', arrayToCsv(item.keywords), (v) => {
+            item.keywords = csvToArray(v);
+            emit();
+          })),
+          el('p', 'form-hint', [L('keywordsHint', 'Comma-separated')]),
           field(L('fieldHighlights', 'Highlights'), textArea(arrayToLines(item.highlights), (v) => {
             item.highlights = linesToArray(v);
             emit();

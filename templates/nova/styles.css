@@ -534,6 +534,8 @@ a {
         border-color: var(--border-soft);
         break-inside: avoid;
         page-break-inside: avoid;
+        orphans: 2;
+        widows: 2;
     }
 
     .entry-head time {

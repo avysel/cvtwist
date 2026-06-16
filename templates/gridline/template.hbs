@@ -53,13 +53,13 @@
                 {{#if basics.url}}
                 <li>
                     <span class="social-grid__label">{{labels.contactWebsite}}</span>
-                    <a href="{{basics.url}}" target="_blank" rel="noopener noreferrer">{{profileShortUrl basics.url}}</a>
+                    {{{httpLink basics.url (profileShortUrl basics.url)}}}
                 </li>
                 {{/if}}
                 {{#each basics.profiles}}
                 <li>
                     <span class="social-grid__label">{{network}}</span>
-                    <a href="{{url}}" target="_blank" rel="noopener noreferrer">{{#if username}}{{username}}{{else}}{{profileShortUrl url}}{{/if}}</a>
+                    {{{profileLinkHtml network username url}}}
                 </li>
                 {{/each}}
             </ul>
@@ -79,9 +79,12 @@
                             <p class="work-role__meta">
                                 <time>{{formatDateRange startDate endDate}}</time>
                                 <span class="work-role__sep">|</span>
-                                <span>{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{name}}</a>{{else}}{{name}}{{/if}}{{#if location}} ({{locationLine location}}){{/if}}</span>
+                                <span>{{{namedHttpLink url name}}}{{#if location}} ({{workLocation location}}){{/if}}</span>
                             </p>
                         </div>
+                        {{#if description}}
+                        <p class="work-field prose">{{description}}</p>
+                        {{/if}}
                         {{#if summary}}
                         {{#if (workMissionLine summary)}}
                         <p class="work-field prose">{{workMissionLine summary}}</p>
@@ -122,7 +125,7 @@
                         <h3>{{educationTitle this}}</h3>
                         <time class="side-entry__date">{{formatDateRange startDate endDate}}</time>
                     </div>
-                    <p class="prose">{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{educationSchool this}}</a>{{else}}{{educationSchool this}}{{/if}}{{#if score}} · {{score}}{{/if}}</p>
+                    <p class="prose">{{{educationSchoolHtml this}}}{{#if score}} · {{score}}{{/if}}</p>
                     {{#if courses}}
                     <ul class="work-bullets">
                         {{#each courses}}<li>{{this}}</li>{{/each}}
@@ -158,12 +161,13 @@
                 <article class="work-block">
                     <div class="work-role">
                         <div class="work-role__head">
-                            <h3 class="work-role__title">{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{name}}</a>{{else}}{{name}}{{/if}}</h3>
+                            <h3 class="work-role__title">{{{namedHttpLink url name}}}</h3>
                             <p class="work-role__meta"><time>{{formatDateRange startDate endDate}}</time></p>
                         </div>
                         {{#if description}}
                         <p class="work-field prose">{{description}}</p>
                         {{/if}}
+                        {{{projectExtraMetaHtml entity type roles keywords class="work-field prose"}}}
                         {{#if highlights}}
                         <ul class="work-bullets">
                             {{#each highlights}}
@@ -191,7 +195,7 @@
                             <p class="work-role__meta">
                                 <time>{{formatDateRange startDate endDate}}</time>
                                 <span class="work-role__sep">|</span>
-                                <span>{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{organization}}</a>{{else}}{{organization}}{{/if}}</span>
+                                <span>{{{namedHttpLink url organization}}}</span>
                             </p>
                         </div>
                         {{#if summary}}
@@ -248,7 +252,7 @@
             <h2 class="split__label">{{labels.certificates}}</h2>
             <ul class="simple-list split__content">
                 {{#each certificates}}
-                <li>{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{name}}</a>{{else}}{{name}}{{/if}}{{#if issuer}} — {{issuer}}{{/if}}{{#if date}} · {{formatDate date}}{{/if}}</li>
+                <li>{{{namedHttpLink url name}}}{{#if issuer}} — {{issuer}}{{/if}}{{#if date}} · {{formatDate date}}{{/if}}</li>
                 {{/each}}
             </ul>
         </section>
@@ -262,7 +266,7 @@
                 {{#each publications}}
                 <article class="side-entry">
                     <div class="side-entry__head">
-                        <h3>{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{name}}</a>{{else}}{{name}}{{/if}}</h3>
+                        <h3>{{{namedHttpLink url name}}}</h3>
                         {{#if releaseDate}}<time class="side-entry__date">{{formatDate releaseDate}}</time>{{/if}}
                     </div>
                     {{#if publisher}}<p class="prose entry-meta">{{publisher}}</p>{{/if}}

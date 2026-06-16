@@ -34,7 +34,9 @@
       "position": "Senior Software Engineer",
       "url": "https://acme.example.com",
       "startDate": "2021-03",
-      "summary": "Product platform team · B2B SaaS",
+      "location": "Paris, France",
+      "description": "B2B SaaS",
+      "summary": "Product platform team",
       "highlights": [
         "Led migration from monolith to microservices, cutting deployment time by 60%.",
         "Designed event-driven integration layer used by 5 product teams.",

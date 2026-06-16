@@ -45,7 +45,7 @@
                 <li>{{locationLine basics.location}}</li>
                 {{/if}}
                 {{#each basics.profiles}}
-                <li><a href="{{url}}" target="_blank" rel="noopener noreferrer">{{network}}</a></li>
+                <li>{{{profileLinkHtml network username url}}}</li>
                 {{/each}}
             </ul>
                 </div>
@@ -68,7 +68,8 @@
                     <div class="bubble-card-head">
                         <div>
                             <h3>{{position}}</h3>
-                            <p class="bubble-sub">{{{companyMetaHtml name summary url}}}</p>
+                            <p class="bubble-sub">{{{companyMetaHtml name description url location}}}</p>
+                        {{{entrySummaryHtml summary class="bubble-sub"}}}
                         </div>
                         <time class="date-bubble">{{formatDateRange startDate endDate}}</time>
                     </div>
@@ -92,7 +93,8 @@
                     <div class="bubble-card-head">
                         <div>
                             <h3>{{position}}</h3>
-                            <p class="bubble-sub">{{{volunteerOrgMetaHtml organization summary url}}}</p>
+                            <p class="bubble-sub">{{{volunteerOrgMetaHtml organization url}}}</p>
+                        {{{entrySummaryHtml summary class="bubble-sub"}}}
                         </div>
                         <time class="date-bubble">{{formatDateRange startDate endDate}}</time>
                     </div>
@@ -115,10 +117,11 @@
                 <article class="bubble-card">
                     <div class="bubble-card-head">
                         <div>
-                            <h3>{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{name}}</a>{{else}}{{name}}{{/if}}</h3>
+                            <h3>{{{namedHttpLink url name}}}</h3>
                             {{#if description}}
                             <p class="bubble-sub">{{description}}</p>
                             {{/if}}
+                        {{{projectExtraMetaHtml entity type roles keywords class="bubble-sub"}}}
                         </div>
                         <time class="date-bubble">{{formatDateRange startDate endDate}}</time>
                     </div>
@@ -157,7 +160,7 @@
                     {{#each education}}
                     <div class="mini-bubble">
                         <h3>{{educationTitle this}}</h3>
-                        <p>{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{educationSchool this}}</a>{{else}}{{educationSchool this}}{{/if}}{{#if score}} · {{score}}{{/if}}</p>
+                        <p>{{{educationSchoolHtml this}}}{{#if score}} · {{score}}{{/if}}</p>
                         {{#if courses}}
                         <ul>
                             {{#each courses}}<li>{{this}}</li>{{/each}}
@@ -203,7 +206,7 @@
                 <h2><span class="title-bubble">{{labels.certificates}}</span></h2>
                 <ul class="lang-list">
                     {{#each certificates}}
-                    <li>{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{name}}</a>{{else}}{{name}}{{/if}}{{#if issuer}} — {{issuer}}{{/if}}{{#if date}} · {{formatDate date}}{{/if}}</li>
+                    <li>{{{namedHttpLink url name}}}{{#if issuer}} — {{issuer}}{{/if}}{{#if date}} · {{formatDate date}}{{/if}}</li>
                     {{/each}}
                 </ul>
             </section>
@@ -216,7 +219,7 @@
                 <article class="bubble-card">
                     <div class="bubble-card-head">
                         <div>
-                            <h3>{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{name}}</a>{{else}}{{name}}{{/if}}</h3>
+                            <h3>{{{namedHttpLink url name}}}</h3>
                             {{#if publisher}}<p class="bubble-sub">{{publisher}}</p>{{/if}}
                         </div>
                         {{#if releaseDate}}<time class="date-bubble">{{formatDate releaseDate}}</time>{{/if}}

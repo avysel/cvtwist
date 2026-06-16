@@ -390,6 +390,13 @@ a {
     .timeline__item {
         break-inside: avoid;
         page-break-inside: avoid;
+        orphans: 2;
+        widows: 2;
+    }
+
+    .timeline__content h3 {
+        break-after: avoid;
+        page-break-after: avoid;
     }
 
     .timeline__marker,

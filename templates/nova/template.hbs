@@ -61,7 +61,7 @@
                     {{#each basics.profiles}}
                     <li>
                         <span class="contact-key">{{network}}</span>
-                        <a href="{{url}}" target="_blank" rel="noopener noreferrer">{{profileShortUrl url}}</a>
+                        {{{profileLinkHtml network username url}}}
                     </li>
                     {{/each}}
                 </ul>
@@ -90,7 +90,7 @@
                 {{#each education}}
                 <div class="rail-item">
                     <h3>{{educationTitle this}}</h3>
-                    <p>{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{educationSchool this}}</a>{{else}}{{educationSchool this}}{{/if}}{{#if score}} · {{score}}{{/if}}</p>
+                    <p>{{{educationSchoolHtml this}}}{{#if score}} · {{score}}{{/if}}</p>
                     {{#if courses}}
                     <ul>
                         {{#each courses}}<li>{{this}}</li>{{/each}}
@@ -122,6 +122,7 @@
                 <div class="rail-item">
                     <h3>{{title}}</h3>
                     {{#if awarder}}<p>{{awarder}}{{#if date}} · {{formatDate date}}{{/if}}</p>{{else}}{{#if date}}<p>{{formatDate date}}</p>{{/if}}{{/if}}
+                    {{#if summary}}<p>{{summary}}</p>{{/if}}
                 </div>
                 {{/each}}
             </section>
@@ -133,7 +134,7 @@
                 <ul class="lang-list">
                     {{#each certificates}}
                     <li>
-                        <span class="lang-name">{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{name}}</a>{{else}}{{name}}{{/if}}</span>
+                        <span class="lang-name">{{{namedHttpLink url name}}}</span>
                         <span class="lang-level">{{#if issuer}}{{issuer}}{{/if}}{{#if date}}{{#if issuer}} · {{/if}}{{formatDate date}}{{/if}}</span>
                     </li>
                     {{/each}}
@@ -172,7 +173,8 @@
                     <div class="entry-head">
                         <div>
                             <h3>{{position}}</h3>
-                            <p class="entry-sub">{{{companyMetaHtml name summary url}}}</p>
+                            <p class="entry-sub">{{{companyMetaHtml name description url location}}}</p>
+                        {{{entrySummaryHtml summary class="entry-sub"}}}
                         </div>
                         <time>{{formatDateRange startDate endDate}}</time>
                     </div>
@@ -196,7 +198,8 @@
                     <div class="entry-head">
                         <div>
                             <h3>{{position}}</h3>
-                            <p class="entry-sub">{{{volunteerOrgMetaHtml organization summary url}}}</p>
+                            <p class="entry-sub">{{{volunteerOrgMetaHtml organization url}}}</p>
+                        {{{entrySummaryHtml summary class="entry-sub"}}}
                         </div>
                         <time>{{formatDateRange startDate endDate}}</time>
                     </div>
@@ -219,10 +222,11 @@
                 <article class="entry">
                     <div class="entry-head">
                         <div>
-                            <h3>{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{name}}</a>{{else}}{{name}}{{/if}}</h3>
+                            <h3>{{{namedHttpLink url name}}}</h3>
                             {{#if description}}
                             <p class="entry-sub">{{description}}</p>
                             {{/if}}
+                        {{{projectExtraMetaHtml entity type roles keywords class="entry-sub"}}}
                         </div>
                         <time>{{formatDateRange startDate endDate}}</time>
                     </div>
@@ -245,7 +249,7 @@
                 <article class="entry">
                     <div class="entry-head">
                         <div>
-                            <h3>{{#if url}}<a href="{{url}}" target="_blank" rel="noopener noreferrer">{{name}}</a>{{else}}{{name}}{{/if}}</h3>
+                            <h3>{{{namedHttpLink url name}}}</h3>
                             {{#if publisher}}<p class="entry-sub">{{publisher}}</p>{{/if}}
                         </div>
                         {{#if releaseDate}}<time>{{formatDate releaseDate}}</time>{{/if}}

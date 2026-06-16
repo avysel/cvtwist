@@ -1,4 +1,5 @@
 {
   "name": "Swiss",
-  "author": "CV Generator"
+  "author": "CV Generator",
+  "dateFormat": "numeric"
 }

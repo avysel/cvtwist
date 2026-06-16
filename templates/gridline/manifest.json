@@ -1,4 +1,5 @@
 {
   "name": "Gridline",
-  "author": "CV Generator"
+  "author": "CV Generator",
+  "dateFormat": "numeric"
 }
