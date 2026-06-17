@@ -1,3 +1,7 @@
+/**
+ * Template thumbnail carousel on the landing page: lazy rendering, navigation,
+ * and template selection in the generator.
+ */
 import { loadTemplateCatalog } from '../lib/templates.js';
 
 const EAGER_THUMB_COUNT = 4;

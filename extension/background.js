@@ -1,3 +1,7 @@
+/**
+ * Chrome extension service worker: temporarily stores a LinkedIn import
+ * and opens the generator with ?import=1.
+ */
 importScripts('config.js');
 
 const STORAGE_KEY = 'cvGeneratorPendingImport';

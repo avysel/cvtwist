@@ -1,3 +1,6 @@
+/**
+ * Site light/dark theme: localStorage persistence and data-theme on documentElement.
+ */
 const THEME_KEY = 'cv-generator-theme';
 const THEMES = new Set(['dark', 'light']);
 

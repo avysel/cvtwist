@@ -1,3 +1,7 @@
+/**
+ * Shared init for static content pages (FAQ, guide, terms, LinkedIn import):
+ * shell, SEO, locale, and localized HTML rendering.
+ */
 import { mountShell } from './shell.js';
 import { loadSiteConfig } from './generator.js';
 import { applySeo, injectFaqJsonLd } from './seo.js';

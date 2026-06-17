@@ -1,3 +1,6 @@
+/**
+ * Accessible tooltips (role="tooltip") for UI buttons and controls.
+ */
 const bound = new WeakSet();
 
 let tooltipEl = null;

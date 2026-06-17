@@ -1,3 +1,7 @@
+/**
+ * Landing and generator chrome: hero i18n, gallery, fullscreen mode
+ * (#app / app-focus), and editor zone initialization.
+ */
 import { localeHref } from './shell.js';
 import { applySeo } from './seo.js';
 

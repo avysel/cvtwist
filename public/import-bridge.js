@@ -1,3 +1,7 @@
+/**
+ * postMessage bridge between the Chrome extension and the generator (?import=1):
+ * receives JSON Resume data and signals readiness to the content script.
+ */
 import {
   IMPORT_MESSAGE_TYPE,
   IMPORT_READY_EVENT,

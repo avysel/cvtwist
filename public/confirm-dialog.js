@@ -1,3 +1,6 @@
+/**
+ * Accessible modal confirm dialog (replaces window.confirm for destructive actions).
+ */
 export function createConfirmDialog(dialogEl) {
   const backdrop = dialogEl.querySelector('.confirm-dialog__backdrop');
   const messageEl = dialogEl.querySelector('.confirm-dialog__message');

@@ -1,3 +1,6 @@
+/**
+ * Entry point for faq.html: loads localized FAQ content.
+ */
 import { initContentPage } from './content-page.js';
 
 initContentPage({ i18nKey: 'faq', elementId: 'faq-content' }).catch((error) => {

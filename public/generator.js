@@ -1,3 +1,7 @@
+/**
+ * Client generator core: JSON/form editing, iframe preview, template selection,
+ * localStorage draft, and HTML download / PDF print export.
+ */
 import {
   registerHandlebarsHelpers,
   buildRenderContext,

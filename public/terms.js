@@ -1,3 +1,6 @@
+/**
+ * Entry point for terms.html: loads localized terms of use content.
+ */
 import { initContentPage } from './content-page.js';
 
 initContentPage({ i18nKey: 'terms', elementId: 'terms-content' }).catch((error) => {

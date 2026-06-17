@@ -1,3 +1,7 @@
+/**
+ * LinkedIn content script: scrolls the open profile, extracts experience,
+ * education, and skills, and returns a JSON Resume draft.
+ */
 const MONTHS = {
   jan: '01', janv: '01', feb: '02', fév: '02', fev: '02',
   mar: '03', mars: '03', apr: '04', avr: '04', may: '05', mai: '05',

@@ -1,3 +1,7 @@
+/**
+ * Content script injected on the generator: retrieves a pending LinkedIn import
+ * from the extension and delivers it via postMessage.
+ */
 (function cvGeneratorBridge() {
   if (window.__cvGeneratorBridge) return;
   window.__cvGeneratorBridge = true;

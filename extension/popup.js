@@ -1,3 +1,7 @@
+/**
+ * Chrome extension popup: checks the active LinkedIn tab, scrapes the profile,
+ * and sends JSON Resume data to the generator.
+ */
 const importBtn = document.getElementById('import-btn');
 const statusEl = document.getElementById('status');
 const errorEl = document.getElementById('error');

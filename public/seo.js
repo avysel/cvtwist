@@ -1,3 +1,7 @@
+/**
+ * Client-side SEO metadata: canonical, hreflang, Open Graph, page title,
+ * and FAQ JSON-LD.
+ */
 const PAGE_PATHS = {
   generator: '',
   faq: 'faq.html',

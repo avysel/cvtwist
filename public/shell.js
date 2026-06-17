@@ -1,3 +1,7 @@
+/**
+ * Site shell: navigation, footer, locale (URL/localStorage/browser),
+ * theme toggle, and shared page mounting (mountShell).
+ */
 import { initTheme, toggleTheme } from './theme.js';
 import { setTooltip } from './tooltip.js';
 import { LOCALES, TEMPLATE_URL_PARAM } from '../lib/templates.js';

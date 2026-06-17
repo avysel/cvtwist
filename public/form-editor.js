@@ -1,3 +1,7 @@
+/**
+ * JSON Resume form editor: sections, fields, repeatable lists,
+ * and sync with the normalized model (resume-form).
+ */
 import {
   normalizeResume,
   pruneResume,

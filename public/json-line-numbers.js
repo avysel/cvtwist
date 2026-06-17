@@ -1,3 +1,6 @@
+/**
+ * Line-number gutter synced with the JSON editor textarea.
+ */
 function createMeasureMirror(textarea) {
   const mirror = document.createElement('textarea');
   mirror.setAttribute('aria-hidden', 'true');
