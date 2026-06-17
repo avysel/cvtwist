@@ -286,7 +286,7 @@ export function createGenerator(Handlebars, elements, siteConfig) {
       displayHtmlBtn.textContent = t.displayHtml || 'Download HTML';
       setTooltip(
         displayHtmlBtn,
-        t.displayHtmlTitle || t.displayHtml || 'Download the résumé as an HTML file',
+        t.displayHtmlTitle || t.displayHtml || 'Download the resume as an HTML file',
       );
     }
     if (printPdfBtn) {
@@ -319,6 +319,14 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     }
     if (editorLoadingEl && !editorLoadingEl.hidden && editorLoadingLabel) {
       editorLoadingLabel.textContent = editorLoadingMessage();
+    }
+    const editorModeToggle = document.querySelector('.editor-mode-toggle');
+    if (editorModeToggle) {
+      editorModeToggle.setAttribute('aria-label', t.editorModeGroupLabel || 'Editor mode');
+    }
+    const fileProtocolEl = document.getElementById('file-protocol-warning');
+    if (fileProtocolEl && t.fileProtocolWarningHtml) {
+      fileProtocolEl.innerHTML = t.fileProtocolWarningHtml;
     }
   }
 
@@ -512,7 +520,7 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     if (!skipConfirm && !(await confirmAction(message))) return false;
     try {
       if (!data?.basics?.name) {
-        throw new Error(labels.tool?.importError || 'Import failed : invalid data.');
+        throw new Error(labels.tool?.importError || 'Import failed: invalid data.');
       }
       const resume = normalizeResume(data);
       await runWithEditorLoading(() => {

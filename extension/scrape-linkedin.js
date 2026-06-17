@@ -472,14 +472,14 @@ function scrapeLegacyProfile(hints) {
 
 async function scrapeProfile() {
   if (!document.querySelector('main') && !document.querySelector('[componentkey*="Topcard"]')) {
-    throw new Error('Profile page not loaded : wait for the page and try again.');
+    throw new Error('Profile page not loaded: wait for the page and try again.');
   }
 
   await preparePage();
 
   const hints = await findProfileHints();
   if (!hints?.name) {
-    throw new Error('Could not read profile name : scroll to the top of the profile and try again.');
+    throw new Error('Could not read profile name: scroll to the top of the profile and try again.');
   }
 
   if (isSduiProfile()) {

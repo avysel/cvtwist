@@ -21,7 +21,7 @@
         deliverImport(response.resume);
         return;
       }
-      // Generator may signal ready before session storage is readable : brief retry
+      // Generator may signal ready before session storage is readable: brief retry
       setTimeout(() => {
         chrome.runtime.sendMessage({ type: 'cv-generator:get-import' }, (retry) => {
           if (chrome.runtime.lastError) return;

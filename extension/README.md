@@ -1,4 +1,4 @@
-# CV Generator : LinkedIn Import (Chrome extension)
+# CV Generator: LinkedIn Import (Chrome extension)
 
 Reads the **open** LinkedIn profile in the browser and opens CV Generator with pre-filled JSON Resume.
 
