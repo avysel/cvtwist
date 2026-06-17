@@ -920,7 +920,7 @@ body.app-focus .app-focus-toggle {
   width: 100%;
   border: none;
   background: #ffffff;
-  min-height: 297mm;
+  overflow: hidden;
 }
 
 .site-footer {

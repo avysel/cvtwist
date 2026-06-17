@@ -349,12 +349,101 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     compiledTemplate = Handlebars.compile(assets.source);
   }
 
-  function resizePreviewFrame() {
+  let previewResizeGen = 0;
+  let previewResizeObserver = null;
+
+  function stopPreviewResizeObserver() {
+    previewResizeObserver?.disconnect();
+    previewResizeObserver = null;
+  }
+
+  function measurePreviewHeight(doc) {
+    return Math.max(
+      doc.documentElement.scrollHeight,
+      doc.body?.scrollHeight || 0,
+    );
+  }
+
+  function applyPreviewFrameHeight(doc) {
+    previewFrame.style.height = `${Math.ceil(measurePreviewHeight(doc))}px`;
+  }
+
+  function waitForStylesheets(doc) {
+    const links = [...doc.querySelectorAll('link[rel="stylesheet"]')];
+    return Promise.all(links.map((link) => {
+      if (link.sheet) return Promise.resolve();
+      return new Promise((resolve) => {
+        link.addEventListener('load', resolve, { once: true });
+        link.addEventListener('error', resolve, { once: true });
+      });
+    }));
+  }
+
+  async function waitForFonts(doc) {
+    if (!doc.fonts) return;
+    await waitForStylesheets(doc);
+    await doc.fonts.ready;
+    await Promise.all([...doc.fonts].map((face) => face.load().catch(() => undefined)));
+    await doc.fonts.ready;
+  }
+
+  async function waitForPreviewAssets(doc) {
+    await waitForFonts(doc);
+    const imageWaits = [];
+    for (const img of doc.images) {
+      if (!img.complete) {
+        imageWaits.push(new Promise((resolve) => {
+          img.addEventListener('load', resolve, { once: true });
+          img.addEventListener('error', resolve, { once: true });
+        }));
+      }
+    }
+    await Promise.all(imageWaits);
+  }
+
+  function schedulePreviewResizeRetries(gen) {
+    for (const delay of [400, 1200]) {
+      setTimeout(() => {
+        if (gen !== previewResizeGen) return;
+        try {
+          const doc = previewFrame.contentDocument;
+          if (!doc?.documentElement) return;
+          applyPreviewFrameHeight(doc);
+        } catch {
+          // ignore cross-origin edge cases
+        }
+      }, delay);
+    }
+  }
+
+  async function resizePreviewFrame() {
+    const gen = previewResizeGen;
     try {
       const doc = previewFrame.contentDocument;
       if (!doc?.documentElement) return;
-      const height = Math.max(doc.documentElement.scrollHeight, doc.body?.scrollHeight || 0);
-      previewFrame.style.height = `${height}px`;
+
+      applyPreviewFrameHeight(doc);
+
+      await waitForPreviewAssets(doc);
+      if (gen !== previewResizeGen) return;
+
+      await new Promise((resolve) => {
+        requestAnimationFrame(() => requestAnimationFrame(resolve));
+      });
+      if (gen !== previewResizeGen) return;
+
+      applyPreviewFrameHeight(doc);
+      schedulePreviewResizeRetries(gen);
+
+      stopPreviewResizeObserver();
+      if (typeof ResizeObserver !== 'undefined') {
+        previewResizeObserver = new ResizeObserver(() => {
+          if (gen !== previewResizeGen) return;
+          applyPreviewFrameHeight(doc);
+        });
+        previewResizeObserver.observe(doc.documentElement);
+        if (doc.body) previewResizeObserver.observe(doc.body);
+      }
     } catch {
       // ignore cross-origin edge cases
     }
@@ -372,11 +461,14 @@ export function createGenerator(Handlebars, elements, siteConfig) {
       }
       const context = buildRenderContext(resume, locale, labels, styles, templateOptions);
       lastHtml = injectPrintUtilities(compiledTemplate(context), siteConfig);
+      stopPreviewResizeObserver();
+      previewResizeGen += 1;
       previewFrame.srcdoc = lastHtml;
       localStorage.setItem(DRAFT_KEY, draftJson);
-      requestAnimationFrame(resizePreviewFrame);
     } catch (error) {
       lastHtml = '';
+      stopPreviewResizeObserver();
+      previewResizeGen += 1;
       previewFrame.srcdoc = '';
       previewFrame.style.height = '';
       showError(translateError(error));
