@@ -279,13 +279,19 @@ export function createGenerator(Handlebars, elements, siteConfig) {
       setTooltip(downloadJsonBtn, t.downloadJsonTitle || t.downloadJson || 'Download JSON');
     }
     if (displayHtmlBtn) {
-      displayHtmlBtn.textContent = t.displayHtml || 'Display HTML';
+      displayHtmlBtn.textContent = t.displayHtml || 'Download HTML';
       setTooltip(
         displayHtmlBtn,
-        t.displayHtmlTitle || t.displayHtml || 'Download and open HTML',
+        t.displayHtmlTitle || t.displayHtml || 'Download the résumé as an HTML file',
       );
     }
-    if (printPdfBtn) printPdfBtn.textContent = t.printPdf || 'Print / PDF';
+    if (printPdfBtn) {
+      printPdfBtn.textContent = t.printPdf || 'Print / PDF';
+      setTooltip(
+        printPdfBtn,
+        t.printPdfTitle || t.printPdf || 'Print or save as PDF',
+      );
+    }
     if (ui.editorLabel) {
       const schemaUrl = siteConfig.links?.jsonResume || 'https://jsonresume.org/schema';
       const linkLabel = t.editorLabelLink || 'JSON Resume';
@@ -600,7 +606,7 @@ export function createGenerator(Handlebars, elements, siteConfig) {
       if (!openHtmlForDisplay(lastHtml)) {
         showError(
           labels.tool?.displayHtmlPopupBlocked
-            || 'Popup blocked. The HTML file was downloaded; allow popups to preview in a tab.',
+            || 'Popup blocked. The HTML file was downloaded; allow popups to open it in a tab as well.',
         );
       }
     } catch (error) {
