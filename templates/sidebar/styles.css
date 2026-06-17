@@ -145,10 +145,6 @@
         .contact-profile {
             min-width: 0;
         }
-
-        .contact-profile a {
-            word-break: break-all;
-        }
         
         .contact-info svg {
             width: 14px;

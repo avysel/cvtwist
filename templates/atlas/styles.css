@@ -155,8 +155,6 @@ body {
     grid-column: 1;
     grid-row: 1;
     white-space: normal;
-    overflow-wrap: anywhere;
-    hyphens: auto;
 }
 
 .section--timeline .entry-main {

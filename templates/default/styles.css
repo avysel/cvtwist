@@ -112,7 +112,6 @@ body {
 .summary {
     color: var(--muted);
     text-align: justify;
-    hyphens: auto;
 }
 
 .entry {

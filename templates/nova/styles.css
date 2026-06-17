@@ -157,7 +157,6 @@ body {
 .contact a {
     color: var(--text-muted);
     text-decoration: none;
-    word-break: break-all;
 }
 
 .contact a:hover {
