@@ -8,10 +8,24 @@
       "dateFormat": "full"
     },
     {
+      "id": "atlas",
+      "name": "Atlas",
+      "thumbnail": "thumbnail-atlas.webp",
+      "author": "CV Generator",
+      "dateFormat": "full"
+    },
+    {
       "id": "aurora",
       "name": "Aurora",
       "thumbnail": "thumbnail-aurora.webp",
       "author": "avysel",
+      "dateFormat": "full"
+    },
+    {
+      "id": "canvas",
+      "name": "Canvas",
+      "thumbnail": "thumbnail-canvas.webp",
+      "author": "CV Generator",
       "dateFormat": "full"
     },
     {
@@ -48,6 +62,13 @@
       "thumbnail": "thumbnail-gridline.webp",
       "author": "CV Generator",
       "dateFormat": "numeric"
+    },
+    {
+      "id": "harbor",
+      "name": "Harbor",
+      "thumbnail": "thumbnail-harbor.webp",
+      "author": "CV Generator",
+      "dateFormat": "full"
     },
     {
       "id": "meridian",
@@ -95,6 +116,20 @@
       "id": "sidebar",
       "name": "Sidebar",
       "thumbnail": "thumbnail-sidebar.webp",
+      "author": "CV Generator",
+      "dateFormat": "full"
+    },
+    {
+      "id": "slate",
+      "name": "Slate",
+      "thumbnail": "thumbnail-slate.webp",
+      "author": "CV Generator",
+      "dateFormat": "full"
+    },
+    {
+      "id": "summit",
+      "name": "Summit",
+      "thumbnail": "thumbnail-summit.webp",
       "author": "CV Generator",
       "dateFormat": "full"
     },
