@@ -44,7 +44,7 @@ In short:
 
 1. Create `templates/{id}/` (short lowercase id, no spaces).
 2. Add `template.hbs` (full Handlebars HTML) and `styles.css`.
-3. Optional: `manifest.json` (`name`, `author`).
+3. Required: `manifest.json` — same three-field schema as every other template (see [CREATE-TEMPLATE.md § manifest](CREATE-TEMPLATE.md#4-add-manifestjson)).
 4. Start from `templates/default/` or a similar layout.
 5. Reuse helpers from [`lib/helpers.js`](lib/helpers.js) (`formatDateRange`, `companyMetaHtml`, `highlightHtml`, …) — do not duplicate logic.
 6. Test preview and **Print / PDF** (multi-page if using a sidebar layout).

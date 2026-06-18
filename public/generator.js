@@ -504,8 +504,9 @@ export function createGenerator(Handlebars, elements, siteConfig) {
   }
 
   async function loadExample() {
-    const res = await fetch(siteConfig.exampleData);
-    if (!res.ok) throw new Error(`Example not found: ${siteConfig.exampleData}`);
+    const examplePath = siteConfig.exampleData || 'data/example.json';
+    const res = await fetch(examplePath);
+    if (!res.ok) throw new Error(`Example not found: ${examplePath}`);
     const resume = await res.json();
     await runWithEditorLoading(() => {
       applyResumeToEditors(resume);

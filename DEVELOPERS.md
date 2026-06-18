@@ -75,7 +75,7 @@ Commit the generated `.webp` files for faster `npm run preview` without re-runni
 | `public/form-editor.js`, `lib/resume-form.js` | Form editor |
 | `public/shell.js`, `public/landing.js` | Nav, hero, fullscreen focus mode |
 | `lib/render.js`, `lib/helpers.js` | Handlebars rendering (Node + browser) |
-| `templates/{id}/` | `template.hbs`, `styles.css`, optional `manifest.json` |
+| `templates/{id}/` | `template.hbs`, `styles.css`, `manifest.json` (required — [schema](CREATE-TEMPLATE.md#4-add-manifestjson)) |
 | `i18n/` | UI labels + CV section labels (`fr`, `en`) |
 | `config/site.json` | Site title, URL, links, default template |
 | `build.mjs` | Build pipeline |
