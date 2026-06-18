@@ -51,7 +51,6 @@
                 <p class="summary">{{basics.summary}}</p>
             </section>
             {{/if}}
-
             {{#if work}}
             <section>
                 <h2>{{labels.experience}}</h2>
@@ -79,30 +78,58 @@
             </section>
             {{/if}}
 
-            {{#if volunteer}}
-            <section>
-                <h2>{{labels.volunteer}}</h2>
-                {{#each volunteer}}
-                <article class="entry">
-                    <div class="entry-head">
-                        <div>
-                            <h3>{{position}}</h3>
-                            <p class="entry-sub">{{{volunteerOrgMetaHtml organization url}}}</p>
-                        {{{entrySummaryHtml summary class="entry-sub"}}}
+                    {{#if education}}
+                    <section>
+                        <h2>{{labels.education}}</h2>
+                        {{#each education}}
+                        <div class="side-item">
+                            <h3>{{educationTitle this}}</h3>
+                            <p>{{{educationSchoolHtml this}}}{{#if score}} · {{score}}{{/if}}</p>
+                            {{#if courses}}
+                            <ul>
+                                {{#each courses}}<li>{{this}}</li>{{/each}}
+                            </ul>
+                            {{/if}}
                         </div>
-                        <time>{{formatDateRange startDate endDate}}</time>
+                        {{/each}}
+                    </section>
+                    {{/if}}
+
+                {{#if skills}}
+                <section>
+                    <h2>{{labels.skills}}</h2>
+                    {{#each skills}}
+                    <div class="skill-group">
+                        <h3>{{name}}{{#if level}} <span class="skill-level">({{level}})</span>{{/if}}</h3>
+                        <div class="skill-pills">
+                            {{#each keywords}}
+                            {{{skillPill this}}}
+                            {{/each}}
+                        </div>
                     </div>
-                    {{#if highlights}}
-                    <div class="entry-body">
-                        <ul>
-                            {{#each highlights}}
-                                <li>{{{highlightHtml this}}}</li>
+                    {{/each}}
+                </section>
+                {{/if}}
+
+                    {{#if languages}}
+                    <section>
+                        <h2>{{labels.languages}}</h2>
+                        <ul class="lang-list">
+                            {{#each languages}}
+                            <li><span class="lang-name">{{language}}</span> <span class="lang-level">{{fluency}}</span></li>
                             {{/each}}
                         </ul>
-                    </div>
+                    </section>
                     {{/if}}
-                </article>
-                {{/each}}
+
+            {{#if certificates}}
+            <section>
+                <h2>{{labels.certificates}}</h2>
+                <ul class="lang-list">
+                    {{#each certificates}}
+                    <li>{{{namedHttpLink url name}}}{{#if issuer}} — {{issuer}}{{/if}}{{#if date}} · {{formatDate date}}{{/if}}</li>
+                    {{/each}}
+                </ul>
             </section>
             {{/if}}
 
@@ -135,53 +162,32 @@
             </section>
             {{/if}}
 
-            <div class="resume-cols">
-                {{#if skills}}
-                <section>
-                    <h2>{{labels.skills}}</h2>
-                    {{#each skills}}
-                    <div class="skill-group">
-                        <h3>{{name}}{{#if level}} <span class="skill-level">({{level}})</span>{{/if}}</h3>
-                        <div class="skill-pills">
-                            {{#each keywords}}
-                            {{{skillPill this}}}
-                            {{/each}}
+            {{#if volunteer}}
+            <section>
+                <h2>{{labels.volunteer}}</h2>
+                {{#each volunteer}}
+                <article class="entry">
+                    <div class="entry-head">
+                        <div>
+                            <h3>{{position}}</h3>
+                            <p class="entry-sub">{{{volunteerOrgMetaHtml organization url}}}</p>
+                        {{{entrySummaryHtml summary class="entry-sub"}}}
                         </div>
+                        <time>{{formatDateRange startDate endDate}}</time>
                     </div>
-                    {{/each}}
-                </section>
-                {{/if}}
-
-                <div class="resume-cols-side">
-                    {{#if education}}
-                    <section>
-                        <h2>{{labels.education}}</h2>
-                        {{#each education}}
-                        <div class="side-item">
-                            <h3>{{educationTitle this}}</h3>
-                            <p>{{{educationSchoolHtml this}}}{{#if score}} · {{score}}{{/if}}</p>
-                            {{#if courses}}
-                            <ul>
-                                {{#each courses}}<li>{{this}}</li>{{/each}}
-                            </ul>
-                            {{/if}}
-                        </div>
-                        {{/each}}
-                    </section>
-                    {{/if}}
-
-                    {{#if languages}}
-                    <section>
-                        <h2>{{labels.languages}}</h2>
-                        <ul class="lang-list">
-                            {{#each languages}}
-                            <li><span class="lang-name">{{language}}</span> <span class="lang-level">{{fluency}}</span></li>
+                    {{#if highlights}}
+                    <div class="entry-body">
+                        <ul>
+                            {{#each highlights}}
+                                <li>{{{highlightHtml this}}}</li>
                             {{/each}}
                         </ul>
-                    </section>
+                    </div>
                     {{/if}}
-                </div>
-            </div>
+                </article>
+                {{/each}}
+            </section>
+            {{/if}}
 
             {{#if awards}}
             <section>
@@ -198,17 +204,6 @@
                     {{#if summary}}<p>{{summary}}</p>{{/if}}
                 </article>
                 {{/each}}
-            </section>
-            {{/if}}
-
-            {{#if certificates}}
-            <section>
-                <h2>{{labels.certificates}}</h2>
-                <ul class="lang-list">
-                    {{#each certificates}}
-                    <li>{{{namedHttpLink url name}}}{{#if issuer}} — {{issuer}}{{/if}}{{#if date}} · {{formatDate date}}{{/if}}</li>
-                    {{/each}}
-                </ul>
             </section>
             {{/if}}
 
@@ -230,17 +225,6 @@
             </section>
             {{/if}}
 
-            {{#if interests}}
-            <section>
-                <h2>{{labels.interests}}</h2>
-                <ul class="lang-list">
-                    {{#each interests}}
-                    <li>{{name}}{{#if keywords}}: {{join keywords ", "}}{{/if}}</li>
-                    {{/each}}
-                </ul>
-            </section>
-            {{/if}}
-
             {{#if references}}
             <section>
                 <h2>{{labels.references}}</h2>
@@ -250,6 +234,17 @@
                     {{#if name}}<cite>{{name}}</cite>{{/if}}
                 </blockquote>
                 {{/each}}
+            </section>
+            {{/if}}
+
+            {{#if interests}}
+            <section>
+                <h2>{{labels.interests}}</h2>
+                <ul class="lang-list">
+                    {{#each interests}}
+                    <li>{{name}}{{#if keywords}}: {{join keywords ", "}}{{/if}}</li>
+                    {{/each}}
+                </ul>
             </section>
             {{/if}}
         </div>

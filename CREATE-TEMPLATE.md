@@ -33,7 +33,27 @@ Full HTML document. In `<head>`, inject styles:
 <style>{{{styles}}}</style>
 ```
 
-Use shared helpers (`{{formatDateRange}}`, `{{labels.experience}}`, etc.): see below. Follow existing templates for `work`, `skills`, and `education` sections.
+Use shared helpers (`{{formatDateRange}}`, `{{labels.experience}}`, etc.): see below. Follow existing templates for section markup.
+
+### Recommended section order
+
+After `basics` (header, and optionally a profile block from `basics.summary`), list JSON Resume sections in this **document order** (HTML source / ATS reading order):
+
+1. `work` — professional experience  
+2. `education` — education  
+3. `skills` — skills  
+4. `languages` — languages  
+5. `certificates` — certifications  
+6. `projects` — projects  
+7. `volunteer` — volunteering  
+8. `awards` — awards  
+9. `publications` — publications  
+10. `references` — references  
+11. `interests` — interests  
+
+All templates in this repository follow this order by default. You **may** use a different order when it is an intentional design choice (e.g. portfolio-first layout), but document the rationale and test PDF text extraction if ATS compatibility matters.
+
+For side-column layouts, keep **main content first in the DOM** and use CSS placement if the sidebar should still appear on the left visually (see **Sidebar** and **Nova**).
 
 ### 3. Add `styles.css`
 
@@ -102,7 +122,7 @@ Registered in [`lib/helpers.js`](lib/helpers.js): do not duplicate them in the t
 - Use shared link helpers (`httpLink`, `namedHttpLink`, `profileLinkHtml`, `highlightHtml`) — do not append visible URL text next to labels in templates.
 - Section headings must use standard labels via `{{labels.*}}` helpers. Never custom hardcoded titles.
 - Avoid rendering skills or any textual content as images, canvas or SVG. Use plain HTML elements so ATS parsers can extract text.
-- Keep a single-column flow for the main content; multi-column layouts must be tested for correct text extraction order when exported to PDF.
+- Keep a logical single-column **document order** for resume sections (see [Recommended section order](#recommended-section-order)); multi-column layouts must preserve that order in the HTML source and be tested for correct text extraction when exported to PDF.
 - Always use full date formats (e.g. `January 2023`, `01/2023`) — set `dateFormat` in the template `manifest.json` (`full` or `numeric`); abbreviated months (e.g. `Jan.`) may not parse correctly.
 - Prefer descriptive text in JSON highlights over raw URLs; when a URL is required, `highlightHtml` shows a short hostname label with the full URL in `href` only.
 

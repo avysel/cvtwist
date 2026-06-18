@@ -64,7 +64,6 @@
             </ul>
         </section>
         {{/hasContactInfo}}
-
         {{#if work}}
         <hr class="rule">
         <section class="split">
@@ -151,6 +150,30 @@
         </section>
         {{/if}}
 
+        {{#if languages}}
+        <hr class="rule">
+        <section class="split split--compact">
+            <h2 class="split__label">{{labels.languages}}</h2>
+            <ul class="lang-list split__content prose">
+                {{#each languages}}
+                <li><span>{{language}}</span><span>{{fluency}}</span></li>
+                {{/each}}
+            </ul>
+        </section>
+        {{/if}}
+
+        {{#if certificates}}
+        <hr class="rule">
+        <section class="split split--compact">
+            <h2 class="split__label">{{labels.certificates}}</h2>
+            <ul class="simple-list split__content">
+                {{#each certificates}}
+                <li>{{{namedHttpLink url name}}}{{#if issuer}} — {{issuer}}{{/if}}{{#if date}} · {{formatDate date}}{{/if}}</li>
+                {{/each}}
+            </ul>
+        </section>
+        {{/if}}
+
         {{#if projects}}
         <hr class="rule">
         <section class="split">
@@ -214,18 +237,6 @@
         </section>
         {{/if}}
 
-        {{#if languages}}
-        <hr class="rule">
-        <section class="split split--compact">
-            <h2 class="split__label">{{labels.languages}}</h2>
-            <ul class="lang-list split__content prose">
-                {{#each languages}}
-                <li><span>{{language}}</span><span>{{fluency}}</span></li>
-                {{/each}}
-            </ul>
-        </section>
-        {{/if}}
-
         {{#if awards}}
         <hr class="rule">
         <section class="split">
@@ -242,18 +253,6 @@
                 </article>
                 {{/each}}
             </div>
-        </section>
-        {{/if}}
-
-        {{#if certificates}}
-        <hr class="rule">
-        <section class="split split--compact">
-            <h2 class="split__label">{{labels.certificates}}</h2>
-            <ul class="simple-list split__content">
-                {{#each certificates}}
-                <li>{{{namedHttpLink url name}}}{{#if issuer}} — {{issuer}}{{/if}}{{#if date}} · {{formatDate date}}{{/if}}</li>
-                {{/each}}
-            </ul>
         </section>
         {{/if}}
 
@@ -276,18 +275,6 @@
         </section>
         {{/if}}
 
-        {{#if interests}}
-        <hr class="rule">
-        <section class="split split--compact">
-            <h2 class="split__label">{{labels.interests}}</h2>
-            <ul class="simple-list split__content">
-                {{#each interests}}
-                <li>{{name}}{{#if keywords}}: {{join keywords ", "}}{{/if}}</li>
-                {{/each}}
-            </ul>
-        </section>
-        {{/if}}
-
         {{#if references}}
         <hr class="rule">
         <section class="split">
@@ -300,6 +287,18 @@
                 </blockquote>
                 {{/each}}
             </div>
+        </section>
+        {{/if}}
+
+        {{#if interests}}
+        <hr class="rule">
+        <section class="split split--compact">
+            <h2 class="split__label">{{labels.interests}}</h2>
+            <ul class="simple-list split__content">
+                {{#each interests}}
+                <li>{{name}}{{#if keywords}}: {{join keywords ", "}}{{/if}}</li>
+                {{/each}}
+            </ul>
         </section>
         {{/if}}
     </div>

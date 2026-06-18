@@ -123,28 +123,15 @@ body {
     text-decoration: none;
 }
 
-/* Body layout */
+/* Body layout — single column (all sections in document order) */
 .resume-body {
-    display: flex;
-    align-items: stretch;
     min-height: calc(297mm - 42mm);
 }
 
 .resume-main {
-    flex: 1;
-    min-width: 0;
+    width: 100%;
     padding: var(--inner-y) var(--inner-x);
     background: var(--paper);
-}
-
-.resume-aside {
-    flex: 0 0 var(--aside-width);
-    width: var(--aside-width);
-    padding: var(--inner-y) 10mm var(--inner-y) 8mm;
-    background: var(--paper-side);
-    border-left: 1px solid var(--border);
-    print-color-adjust: exact;
-    -webkit-print-color-adjust: exact;
 }
 
 /* Sections */
@@ -414,30 +401,13 @@ a {
     }
 
     .resume-body {
-        display: flex !important;
-        flex-direction: row !important;
-        flex-wrap: nowrap !important;
         min-height: auto;
     }
 
     .resume-main {
-        flex: 1 1 auto !important;
-        width: auto !important;
+        width: 100% !important;
         padding: var(--inner-y) var(--inner-x);
         background: var(--paper) !important;
-        print-color-adjust: exact;
-        -webkit-print-color-adjust: exact;
-        -webkit-box-decoration-break: clone;
-        box-decoration-break: clone;
-    }
-
-    .resume-aside {
-        flex: 0 0 var(--aside-width) !important;
-        width: var(--aside-width) !important;
-        max-width: var(--aside-width) !important;
-        min-width: var(--aside-width) !important;
-        padding: var(--inner-y) 10mm var(--inner-y) 8mm;
-        background: var(--paper-side) !important;
         print-color-adjust: exact;
         -webkit-print-color-adjust: exact;
         -webkit-box-decoration-break: clone;
@@ -469,17 +439,6 @@ a {
 }
 
 @media (max-width: 640px) {
-    .resume-body {
-        flex-direction: column;
-    }
-
-    .resume-aside {
-        flex: none;
-        width: 100%;
-        border-left: none;
-        border-top: 1px solid var(--border);
-    }
-
     .entry__head {
         flex-direction: column;
         gap: 0.15rem;

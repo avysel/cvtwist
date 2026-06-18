@@ -53,8 +53,10 @@ body {
     background: #fff;
 }
 
-/* Left rail — dark sidebar */
+/* Left rail — dark sidebar (contact only; main content first in DOM for ATS order) */
 .rail {
+    grid-column: 1;
+    grid-row: 1;
     position: relative;
     padding: var(--inner-y) 5mm var(--inner-y) var(--inner-x);
     background: var(--rail-bg);
@@ -261,8 +263,10 @@ body {
     text-align: right;
 }
 
-/* Main column — light */
+/* Main column — light (first in DOM; placed right via grid) */
 .main {
+    grid-column: 2;
+    grid-row: 1;
     padding: var(--inner-y) var(--inner-x) var(--inner-y) 6mm;
     background: #fff;
 }

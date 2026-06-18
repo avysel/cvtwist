@@ -59,7 +59,6 @@
                 <p class="summary">{{basics.summary}}</p>
             </section>
             {{/if}}
-
             {{#if work}}
             <section class="zone zone-cyan">
                 <h2><span class="title-bubble">{{labels.experience}}</span></h2>
@@ -70,6 +69,88 @@
                             <h3>{{position}}</h3>
                             <p class="bubble-sub">{{{companyMetaHtml name description url location}}}</p>
                         {{{entrySummaryHtml summary class="bubble-sub"}}}
+                        </div>
+                        <time class="date-bubble">{{formatDateRange startDate endDate}}</time>
+                    </div>
+                    {{#if highlights}}
+                    <ul>
+                        {{#each highlights}}
+                            <li>{{{highlightHtml this}}}</li>
+                        {{/each}}
+                    </ul>
+                    {{/if}}
+                </article>
+                {{/each}}
+            </section>
+            {{/if}}
+
+                {{#if education}}
+                <section class="zone zone-orange zone-half">
+                    <h2><span class="title-bubble">{{labels.education}}</span></h2>
+                    {{#each education}}
+                    <div class="mini-bubble">
+                        <h3>{{educationTitle this}}</h3>
+                        <p>{{{educationSchoolHtml this}}}{{#if score}} · {{score}}{{/if}}</p>
+                        {{#if courses}}
+                        <ul>
+                            {{#each courses}}<li>{{this}}</li>{{/each}}
+                        </ul>
+                        {{/if}}
+                    </div>
+                    {{/each}}
+                </section>
+                {{/if}}
+
+            {{#if skills}}
+            <section class="zone zone-lime">
+                <h2><span class="title-bubble">{{labels.skills}}</span></h2>
+                {{#each skills}}
+                <div class="skill-zone">
+                    <h3>{{name}}{{#if level}} <span class="skill-level">({{level}})</span>{{/if}}</h3>
+                    <div class="skill-chips">
+                        {{#each keywords}}
+                        {{{skillPill this}}}
+                        {{/each}}
+                    </div>
+                </div>
+                {{/each}}
+            </section>
+            {{/if}}
+
+                {{#if languages}}
+                <section class="zone zone-magenta zone-half">
+                    <h2><span class="title-bubble">{{labels.languages}}</span></h2>
+                    <ul class="lang-list">
+                        {{#each languages}}
+                        <li><span>{{language}}</span><span>{{fluency}}</span></li>
+                        {{/each}}
+                    </ul>
+                </section>
+                {{/if}}
+
+            {{#if certificates}}
+            <section class="zone zone-lime">
+                <h2><span class="title-bubble">{{labels.certificates}}</span></h2>
+                <ul class="lang-list">
+                    {{#each certificates}}
+                    <li>{{{namedHttpLink url name}}}{{#if issuer}} — {{issuer}}{{/if}}{{#if date}} · {{formatDate date}}{{/if}}</li>
+                    {{/each}}
+                </ul>
+            </section>
+            {{/if}}
+
+            {{#if projects}}
+            <section class="zone zone-yellow">
+                <h2><span class="title-bubble">{{labels.projects}}</span></h2>
+                {{#each projects}}
+                <article class="bubble-card">
+                    <div class="bubble-card-head">
+                        <div>
+                            <h3>{{{namedHttpLink url name}}}</h3>
+                            {{#if description}}
+                            <p class="bubble-sub">{{description}}</p>
+                            {{/if}}
+                        {{{projectExtraMetaHtml entity type roles keywords class="bubble-sub"}}}
                         </div>
                         <time class="date-bubble">{{formatDateRange startDate endDate}}</time>
                     </div>
@@ -110,79 +191,6 @@
             </section>
             {{/if}}
 
-            {{#if projects}}
-            <section class="zone zone-yellow">
-                <h2><span class="title-bubble">{{labels.projects}}</span></h2>
-                {{#each projects}}
-                <article class="bubble-card">
-                    <div class="bubble-card-head">
-                        <div>
-                            <h3>{{{namedHttpLink url name}}}</h3>
-                            {{#if description}}
-                            <p class="bubble-sub">{{description}}</p>
-                            {{/if}}
-                        {{{projectExtraMetaHtml entity type roles keywords class="bubble-sub"}}}
-                        </div>
-                        <time class="date-bubble">{{formatDateRange startDate endDate}}</time>
-                    </div>
-                    {{#if highlights}}
-                    <ul>
-                        {{#each highlights}}
-                            <li>{{{highlightHtml this}}}</li>
-                        {{/each}}
-                    </ul>
-                    {{/if}}
-                </article>
-                {{/each}}
-            </section>
-            {{/if}}
-
-            {{#if skills}}
-            <section class="zone zone-lime">
-                <h2><span class="title-bubble">{{labels.skills}}</span></h2>
-                {{#each skills}}
-                <div class="skill-zone">
-                    <h3>{{name}}{{#if level}} <span class="skill-level">({{level}})</span>{{/if}}</h3>
-                    <div class="skill-chips">
-                        {{#each keywords}}
-                        {{{skillPill this}}}
-                        {{/each}}
-                    </div>
-                </div>
-                {{/each}}
-            </section>
-            {{/if}}
-
-            <div class="footer-duo">
-                {{#if education}}
-                <section class="zone zone-orange zone-half">
-                    <h2><span class="title-bubble">{{labels.education}}</span></h2>
-                    {{#each education}}
-                    <div class="mini-bubble">
-                        <h3>{{educationTitle this}}</h3>
-                        <p>{{{educationSchoolHtml this}}}{{#if score}} · {{score}}{{/if}}</p>
-                        {{#if courses}}
-                        <ul>
-                            {{#each courses}}<li>{{this}}</li>{{/each}}
-                        </ul>
-                        {{/if}}
-                    </div>
-                    {{/each}}
-                </section>
-                {{/if}}
-
-                {{#if languages}}
-                <section class="zone zone-magenta zone-half">
-                    <h2><span class="title-bubble">{{labels.languages}}</span></h2>
-                    <ul class="lang-list">
-                        {{#each languages}}
-                        <li><span>{{language}}</span><span>{{fluency}}</span></li>
-                        {{/each}}
-                    </ul>
-                </section>
-                {{/if}}
-            </div>
-
             {{#if awards}}
             <section class="zone zone-yellow">
                 <h2><span class="title-bubble">{{labels.awards}}</span></h2>
@@ -198,17 +206,6 @@
                     {{#if summary}}<p>{{summary}}</p>{{/if}}
                 </article>
                 {{/each}}
-            </section>
-            {{/if}}
-
-            {{#if certificates}}
-            <section class="zone zone-lime">
-                <h2><span class="title-bubble">{{labels.certificates}}</span></h2>
-                <ul class="lang-list">
-                    {{#each certificates}}
-                    <li>{{{namedHttpLink url name}}}{{#if issuer}} — {{issuer}}{{/if}}{{#if date}} · {{formatDate date}}{{/if}}</li>
-                    {{/each}}
-                </ul>
             </section>
             {{/if}}
 
@@ -230,17 +227,6 @@
             </section>
             {{/if}}
 
-            {{#if interests}}
-            <section class="zone zone-lime">
-                <h2><span class="title-bubble">{{labels.interests}}</span></h2>
-                <ul class="lang-list">
-                    {{#each interests}}
-                    <li>{{name}}{{#if keywords}}: {{join keywords ", "}}{{/if}}</li>
-                    {{/each}}
-                </ul>
-            </section>
-            {{/if}}
-
             {{#if references}}
             <section class="zone zone-violet">
                 <h2><span class="title-bubble">{{labels.references}}</span></h2>
@@ -250,6 +236,17 @@
                     {{#if name}}<cite>{{name}}</cite>{{/if}}
                 </blockquote>
                 {{/each}}
+            </section>
+            {{/if}}
+
+            {{#if interests}}
+            <section class="zone zone-lime">
+                <h2><span class="title-bubble">{{labels.interests}}</span></h2>
+                <ul class="lang-list">
+                    {{#each interests}}
+                    <li>{{name}}{{#if keywords}}: {{join keywords ", "}}{{/if}}</li>
+                    {{/each}}
+                </ul>
             </section>
             {{/if}}
         </main>

@@ -11,6 +11,207 @@
 </head>
 <body>
     <div class="resume-wrapper">
+        <main class="main-content">
+            {{#if basics.label}}
+            <div class="document-title">{{basics.label}}</div>
+            {{/if}}
+
+            {{#if basics.summary}}
+            <section class="profile-section">
+                <h2>{{labels.profile}}</h2>
+                <p class="profile-text">{{basics.summary}}</p>
+            </section>
+            {{/if}}
+
+            {{#if work}}
+            <section>
+                <h2>{{labels.experience}}</h2>
+                {{#each work}}
+                <article>
+                    <div class="experience-header">
+                        <div>
+                            <div class="experience-title">{{position}}</div>
+                            <div class="experience-company">{{{companyMetaHtml name description url location}}}</div>
+                        {{{entrySummaryHtml summary class="experience-company"}}}
+                        </div>
+                        <div class="experience-dates">{{formatDateRange startDate endDate}}</div>
+                    </div>
+                    {{#if highlights}}
+                    <ul>
+                        {{#each highlights}}
+                            <li>{{{highlightHtml this}}}</li>
+                        {{/each}}
+                    </ul>
+                    {{/if}}
+                </article>
+                {{/each}}
+            </section>
+            {{/if}}
+
+            {{#if education}}
+            <section>
+                <h2>{{labels.education}}</h2>
+                {{#each education}}
+                <div class="education-item">
+                    <div class="education-item-title">{{educationTitle this}}</div>
+                    <div class="education-item-school">{{{educationSchoolHtml this}}}{{#if score}} · {{score}}{{/if}}</div>
+                    {{#if courses}}
+                    <ul>
+                        {{#each courses}}<li>{{this}}</li>{{/each}}
+                    </ul>
+                    {{/if}}
+                </div>
+                {{/each}}
+            </section>
+            {{/if}}
+
+            {{#if skills}}
+            <section>
+                <h2>{{labels.skills}}</h2>
+                <ul class="skills-list">
+                    {{#each skills}}
+                    <li>
+                        <strong>{{name}}{{#if level}} ({{level}}){{/if}} :</strong>
+                        <ul>
+                            <li>{{{skillKeywords keywords}}}</li>
+                        </ul>
+                    </li>
+                    {{/each}}
+                </ul>
+            </section>
+            {{/if}}
+
+            {{#if languages}}
+            <section>
+                <h2>{{labels.languages}}</h2>
+                {{#each languages}}
+                <div class="language-item">
+                    <div class="language-name">{{language}}</div>
+                    <div class="language-level">{{fluency}}</div>
+                </div>
+                {{/each}}
+            </section>
+            {{/if}}
+
+            {{#if certificates}}
+            <section>
+                <h2>{{labels.certificates}}</h2>
+                <ul>
+                    {{#each certificates}}
+                    <li>{{{namedHttpLink url name}}}{{#if issuer}} — {{issuer}}{{/if}}{{#if date}} · {{formatDate date}}{{/if}}</li>
+                    {{/each}}
+                </ul>
+            </section>
+            {{/if}}
+
+            {{#if projects}}
+            <section>
+                <h2>{{labels.projects}}</h2>
+                {{#each projects}}
+                <article>
+                    <div class="experience-header">
+                        <div>
+                            <div class="experience-title">{{{namedHttpLink url name}}}</div>
+                            {{#if description}}
+                            <div class="experience-company">{{description}}</div>
+                            {{/if}}
+                        {{{projectExtraMetaHtml entity type roles keywords class="experience-company"}}}
+                        </div>
+                        <div class="experience-dates">{{formatDateRange startDate endDate}}</div>
+                    </div>
+                    {{#if highlights}}
+                    <ul>
+                        {{#each highlights}}
+                            <li>{{{highlightHtml this}}}</li>
+                        {{/each}}
+                    </ul>
+                    {{/if}}
+                </article>
+                {{/each}}
+            </section>
+            {{/if}}
+
+            {{#if volunteer}}
+            <section>
+                <h2>{{labels.volunteer}}</h2>
+                {{#each volunteer}}
+                <article>
+                    <div class="experience-header">
+                        <div>
+                            <div class="experience-title">{{position}}</div>
+                            <div class="experience-company">{{{volunteerOrgMetaHtml organization url}}}</div>
+                            {{{entrySummaryHtml summary class="experience-company"}}}
+                        </div>
+                        <div class="experience-dates">{{formatDateRange startDate endDate}}</div>
+                    </div>
+                    {{#if highlights}}
+                    <ul>
+                        {{#each highlights}}
+                            <li>{{{highlightHtml this}}}</li>
+                        {{/each}}
+                    </ul>
+                    {{/if}}
+                </article>
+                {{/each}}
+            </section>
+            {{/if}}
+
+            {{#if awards}}
+            <section>
+                <h2>{{labels.awards}}</h2>
+                {{#each awards}}
+                <div class="education-item">
+                    <div class="education-item-title">{{title}}</div>
+                    {{#if awarder}}<div class="education-item-school">{{awarder}}</div>{{/if}}
+                    {{#if date}}<div class="education-item-dates">{{formatDate date}}</div>{{/if}}
+                    {{#if summary}}<p>{{summary}}</p>{{/if}}
+                </div>
+                {{/each}}
+            </section>
+            {{/if}}
+
+            {{#if publications}}
+            <section>
+                <h2>{{labels.publications}}</h2>
+                {{#each publications}}
+                <article>
+                    <div class="experience-header">
+                        <div>
+                            <div class="experience-title">{{{namedHttpLink url name}}}</div>
+                            {{#if publisher}}<div class="experience-company">{{publisher}}</div>{{/if}}
+                        </div>
+                        {{#if releaseDate}}<div class="experience-dates">{{formatDate releaseDate}}</div>{{/if}}
+                    </div>
+                    {{#if summary}}<p>{{summary}}</p>{{/if}}
+                </article>
+                {{/each}}
+            </section>
+            {{/if}}
+
+            {{#if references}}
+            <section>
+                <h2>{{labels.references}}</h2>
+                {{#each references}}
+                <blockquote>
+                    {{#if reference}}<p>{{reference}}</p>{{/if}}
+                    {{#if name}}<cite>{{name}}</cite>{{/if}}
+                </blockquote>
+                {{/each}}
+            </section>
+            {{/if}}
+
+            {{#if interests}}
+            <section>
+                <h2>{{labels.interests}}</h2>
+                <ul>
+                    {{#each interests}}
+                    <li>{{name}}{{#if keywords}}: {{join keywords ", "}}{{/if}}</li>
+                    {{/each}}
+                </ul>
+            </section>
+            {{/if}}
+        </main>
+
         <aside class="sidebar">
             <div class="sidebar-body">
             <header>
@@ -76,209 +277,8 @@
                     {{/if}}
                 </div>
             </header>
-
-            {{#if skills}}
-            <section>
-                <h2>{{labels.skills}}</h2>
-                <ul class="skills-list">
-                    {{#each skills}}
-                    <li>
-                        <strong>{{name}}{{#if level}} ({{level}}){{/if}} :</strong>
-                        <ul>
-                            <li>{{{skillKeywords keywords}}}</li>
-                        </ul>
-                    </li>
-                    {{/each}}
-                </ul>
-            </section>
-            {{/if}}
-
-            {{#if education}}
-            <section>
-                <h2>{{labels.education}}</h2>
-                {{#each education}}
-                <div class="education-item">
-                    <div class="education-item-title">{{educationTitle this}}</div>
-                    <div class="education-item-school">{{{educationSchoolHtml this}}}{{#if score}} · {{score}}{{/if}}</div>
-                    {{#if courses}}
-                    <ul>
-                        {{#each courses}}<li>{{this}}</li>{{/each}}
-                    </ul>
-                    {{/if}}
-                </div>
-                {{/each}}
-            </section>
-            {{/if}}
-
-            {{#if languages}}
-            <section>
-                <h2>{{labels.languages}}</h2>
-                {{#each languages}}
-                <div class="language-item">
-                    <div class="language-name">{{language}}</div>
-                    <div class="language-level">{{fluency}}</div>
-                </div>
-                {{/each}}
-            </section>
-            {{/if}}
-
-            {{#if awards}}
-            <section>
-                <h2>{{labels.awards}}</h2>
-                {{#each awards}}
-                <div class="education-item">
-                    <div class="education-item-title">{{title}}</div>
-                    {{#if awarder}}<div class="education-item-school">{{awarder}}</div>{{/if}}
-                    {{#if date}}<div class="education-item-dates">{{formatDate date}}</div>{{/if}}
-                    {{#if summary}}<p>{{summary}}</p>{{/if}}
-                </div>
-                {{/each}}
-            </section>
-            {{/if}}
-
-            {{#if certificates}}
-            <section>
-                <h2>{{labels.certificates}}</h2>
-                <ul>
-                    {{#each certificates}}
-                    <li>{{{namedHttpLink url name}}}{{#if issuer}} — {{issuer}}{{/if}}{{#if date}} · {{formatDate date}}{{/if}}</li>
-                    {{/each}}
-                </ul>
-            </section>
-            {{/if}}
-
-            {{#if interests}}
-            <section>
-                <h2>{{labels.interests}}</h2>
-                <ul>
-                    {{#each interests}}
-                    <li>{{name}}{{#if keywords}}: {{join keywords ", "}}{{/if}}</li>
-                    {{/each}}
-                </ul>
-            </section>
-            {{/if}}
             </div>
         </aside>
-
-        <main class="main-content">
-            {{#if basics.label}}
-            <div class="document-title">{{basics.label}}</div>
-            {{/if}}
-
-            {{#if basics.summary}}
-            <section class="profile-section">
-                <h2>{{labels.profile}}</h2>
-                <p class="profile-text">{{basics.summary}}</p>
-            </section>
-            {{/if}}
-
-            {{#if work}}
-            <section>
-                <h2>{{labels.experience}}</h2>
-                {{#each work}}
-                <article>
-                    <div class="experience-header">
-                        <div>
-                            <div class="experience-title">{{position}}</div>
-                            <div class="experience-company">{{{companyMetaHtml name description url location}}}</div>
-                        {{{entrySummaryHtml summary class="experience-company"}}}
-                        </div>
-                        <div class="experience-dates">{{formatDateRange startDate endDate}}</div>
-                    </div>
-                    {{#if highlights}}
-                    <ul>
-                        {{#each highlights}}
-                            <li>{{{highlightHtml this}}}</li>
-                        {{/each}}
-                    </ul>
-                    {{/if}}
-                </article>
-                {{/each}}
-            </section>
-            {{/if}}
-
-            {{#if volunteer}}
-            <section>
-                <h2>{{labels.volunteer}}</h2>
-                {{#each volunteer}}
-                <article>
-                    <div class="experience-header">
-                        <div>
-                            <div class="experience-title">{{position}}</div>
-                            <div class="experience-company">{{{volunteerOrgMetaHtml organization url}}}</div>
-                            {{{entrySummaryHtml summary class="experience-company"}}}
-                        </div>
-                        <div class="experience-dates">{{formatDateRange startDate endDate}}</div>
-                    </div>
-                    {{#if highlights}}
-                    <ul>
-                        {{#each highlights}}
-                            <li>{{{highlightHtml this}}}</li>
-                        {{/each}}
-                    </ul>
-                    {{/if}}
-                </article>
-                {{/each}}
-            </section>
-            {{/if}}
-
-            {{#if projects}}
-            <section>
-                <h2>{{labels.projects}}</h2>
-                {{#each projects}}
-                <article>
-                    <div class="experience-header">
-                        <div>
-                            <div class="experience-title">{{{namedHttpLink url name}}}</div>
-                            {{#if description}}
-                            <div class="experience-company">{{description}}</div>
-                            {{/if}}
-                        {{{projectExtraMetaHtml entity type roles keywords class="experience-company"}}}
-                        </div>
-                        <div class="experience-dates">{{formatDateRange startDate endDate}}</div>
-                    </div>
-                    {{#if highlights}}
-                    <ul>
-                        {{#each highlights}}
-                            <li>{{{highlightHtml this}}}</li>
-                        {{/each}}
-                    </ul>
-                    {{/if}}
-                </article>
-                {{/each}}
-            </section>
-            {{/if}}
-
-            {{#if publications}}
-            <section>
-                <h2>{{labels.publications}}</h2>
-                {{#each publications}}
-                <article>
-                    <div class="experience-header">
-                        <div>
-                            <div class="experience-title">{{{namedHttpLink url name}}}</div>
-                            {{#if publisher}}<div class="experience-company">{{publisher}}</div>{{/if}}
-                        </div>
-                        {{#if releaseDate}}<div class="experience-dates">{{formatDate releaseDate}}</div>{{/if}}
-                    </div>
-                    {{#if summary}}<p>{{summary}}</p>{{/if}}
-                </article>
-                {{/each}}
-            </section>
-            {{/if}}
-
-            {{#if references}}
-            <section>
-                <h2>{{labels.references}}</h2>
-                {{#each references}}
-                <blockquote>
-                    {{#if reference}}<p>{{reference}}</p>{{/if}}
-                    {{#if name}}<cite>{{name}}</cite>{{/if}}
-                </blockquote>
-                {{/each}}
-            </section>
-            {{/if}}
-        </main>
     </div>
 </body>
 </html>

@@ -51,7 +51,6 @@
                 <p class="summary">{{basics.summary}}</p>
             </section>
             {{/if}}
-
             {{#if work}}
             <section class="section">
                 <h2>{{labels.experience}}</h2>
@@ -98,6 +97,44 @@
                     </article>
                     {{/each}}
                 </div>
+            </section>
+            {{/if}}
+
+            {{#if skills}}
+            <section class="section">
+                <h2>{{labels.skills}}</h2>
+                {{#each skills}}
+                <div class="skill-group">
+                    <h3 class="skill-group__name">{{name}}{{#if level}} <span class="skill-level">({{level}})</span>{{/if}}</h3>
+                    <div class="skill-chips">
+                        {{#each keywords}}
+                        {{{skillPill this}}}
+                        {{/each}}
+                    </div>
+                </div>
+                {{/each}}
+            </section>
+            {{/if}}
+
+            {{#if languages}}
+            <section class="section section--compact">
+                <h2>{{labels.languages}}</h2>
+                <ul class="lang-list">
+                    {{#each languages}}
+                    <li><span>{{language}}</span><span>{{fluency}}</span></li>
+                    {{/each}}
+                </ul>
+            </section>
+            {{/if}}
+
+            {{#if certificates}}
+            <section class="section section--compact">
+                <h2>{{labels.certificates}}</h2>
+                <ul class="simple-list">
+                    {{#each certificates}}
+                    <li>{{{namedHttpLink url name}}}{{#if issuer}} — {{issuer}}{{/if}}{{#if date}} · {{formatDate date}}{{/if}}</li>
+                    {{/each}}
+                </ul>
             </section>
             {{/if}}
 
@@ -155,33 +192,6 @@
             </section>
             {{/if}}
 
-            {{#if skills}}
-            <section class="section">
-                <h2>{{labels.skills}}</h2>
-                {{#each skills}}
-                <div class="skill-group">
-                    <h3 class="skill-group__name">{{name}}{{#if level}} <span class="skill-level">({{level}})</span>{{/if}}</h3>
-                    <div class="skill-chips">
-                        {{#each keywords}}
-                        {{{skillPill this}}}
-                        {{/each}}
-                    </div>
-                </div>
-                {{/each}}
-            </section>
-            {{/if}}
-
-            {{#if languages}}
-            <section class="section section--compact">
-                <h2>{{labels.languages}}</h2>
-                <ul class="lang-list">
-                    {{#each languages}}
-                    <li><span>{{language}}</span><span>{{fluency}}</span></li>
-                    {{/each}}
-                </ul>
-            </section>
-            {{/if}}
-
             {{#if awards}}
             <section class="section">
                 <h2>{{labels.awards}}</h2>
@@ -198,17 +208,6 @@
                     </article>
                     {{/each}}
                 </div>
-            </section>
-            {{/if}}
-
-            {{#if certificates}}
-            <section class="section section--compact">
-                <h2>{{labels.certificates}}</h2>
-                <ul class="simple-list">
-                    {{#each certificates}}
-                    <li>{{{namedHttpLink url name}}}{{#if issuer}} — {{issuer}}{{/if}}{{#if date}} · {{formatDate date}}{{/if}}</li>
-                    {{/each}}
-                </ul>
             </section>
             {{/if}}
 
@@ -231,17 +230,6 @@
             </section>
             {{/if}}
 
-            {{#if interests}}
-            <section class="section section--compact">
-                <h2>{{labels.interests}}</h2>
-                <ul class="simple-list">
-                    {{#each interests}}
-                    <li>{{name}}{{#if keywords}}: {{join keywords ", "}}{{/if}}</li>
-                    {{/each}}
-                </ul>
-            </section>
-            {{/if}}
-
             {{#if references}}
             <section class="section">
                 <h2>{{labels.references}}</h2>
@@ -251,6 +239,17 @@
                     {{#if name}}<cite>{{name}}</cite>{{/if}}
                 </blockquote>
                 {{/each}}
+            </section>
+            {{/if}}
+
+            {{#if interests}}
+            <section class="section section--compact">
+                <h2>{{labels.interests}}</h2>
+                <ul class="simple-list">
+                    {{#each interests}}
+                    <li>{{name}}{{#if keywords}}: {{join keywords ", "}}{{/if}}</li>
+                    {{/each}}
+                </ul>
             </section>
             {{/if}}
         </div>

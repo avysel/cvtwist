@@ -48,7 +48,6 @@
             <p class="summary">{{basics.summary}}</p>
         </section>
         {{/if}}
-
         {{#if work}}
         <section class="block">
             <h2>{{labels.experience}}</h2>
@@ -59,6 +58,84 @@
                         <h3>{{position}}</h3>
                         <p class="entry-org">{{{companyMetaHtml name description url location}}}</p>
                         {{{entrySummaryHtml summary class="entry-org"}}}
+                    </div>
+                    <time class="entry-date">{{formatDateRange startDate endDate}}</time>
+                </div>
+                {{#if highlights}}
+                <ul>
+                    {{#each highlights}}
+                        <li>{{{highlightHtml this}}}</li>
+                    {{/each}}
+                </ul>
+                {{/if}}
+            </article>
+            {{/each}}
+        </section>
+        {{/if}}
+
+                {{#if education}}
+                <section class="block">
+                    <h2>{{labels.education}}</h2>
+                    {{#each education}}
+                    <div class="side-entry">
+                        <h3>{{educationTitle this}}</h3>
+                        <p>{{{educationSchoolHtml this}}}{{#if score}} · {{score}}{{/if}}</p>
+                        {{#if courses}}
+                        <ul>
+                            {{#each courses}}<li>{{this}}</li>{{/each}}
+                        </ul>
+                        {{/if}}
+                    </div>
+                    {{/each}}
+                </section>
+                {{/if}}
+
+            {{#if skills}}
+            <section class="block">
+                <h2>{{labels.skills}}</h2>
+                {{#each skills}}
+                <div class="skill-row">
+                    <span class="skill-name">{{name}}{{#if level}} <span class="skill-level">({{level}})</span>{{/if}}</span>
+                    <span class="skill-values">{{{skillKeywords keywords}}}</span>
+                </div>
+                {{/each}}
+            </section>
+            {{/if}}
+
+                {{#if languages}}
+                <section class="block">
+                    <h2>{{labels.languages}}</h2>
+                    <ul class="lang-list">
+                        {{#each languages}}
+                        <li><span>{{language}}</span><span>{{fluency}}</span></li>
+                        {{/each}}
+                    </ul>
+                </section>
+                {{/if}}
+
+        {{#if certificates}}
+        <section class="block">
+            <h2>{{labels.certificates}}</h2>
+            <ul class="lang-list">
+                {{#each certificates}}
+                <li>{{{namedHttpLink url name}}}{{#if issuer}} — {{issuer}}{{/if}}{{#if date}} · {{formatDate date}}{{/if}}</li>
+                {{/each}}
+            </ul>
+        </section>
+        {{/if}}
+
+        {{#if projects}}
+        <section class="block">
+            <h2>{{labels.projects}}</h2>
+            {{#each projects}}
+            <article class="entry">
+                <div class="entry-row">
+                    <div class="entry-main">
+                        <h3>{{{namedHttpLink url name}}}</h3>
+                        {{#if description}}
+                        <p class="entry-org">{{description}}</p>
+                        {{/if}}
+                    {{{projectExtraMetaHtml entity type roles keywords class="entry-org"}}}
                     </div>
                     <time class="entry-date">{{formatDateRange startDate endDate}}</time>
                 </div>
@@ -99,77 +176,6 @@
         </section>
         {{/if}}
 
-        {{#if projects}}
-        <section class="block">
-            <h2>{{labels.projects}}</h2>
-            {{#each projects}}
-            <article class="entry">
-                <div class="entry-row">
-                    <div class="entry-main">
-                        <h3>{{{namedHttpLink url name}}}</h3>
-                        {{#if description}}
-                        <p class="entry-org">{{description}}</p>
-                        {{/if}}
-                    {{{projectExtraMetaHtml entity type roles keywords class="entry-org"}}}
-                    </div>
-                    <time class="entry-date">{{formatDateRange startDate endDate}}</time>
-                </div>
-                {{#if highlights}}
-                <ul>
-                    {{#each highlights}}
-                        <li>{{{highlightHtml this}}}</li>
-                    {{/each}}
-                </ul>
-                {{/if}}
-            </article>
-            {{/each}}
-        </section>
-        {{/if}}
-
-        <div class="footer-grid">
-            {{#if skills}}
-            <section class="block">
-                <h2>{{labels.skills}}</h2>
-                {{#each skills}}
-                <div class="skill-row">
-                    <span class="skill-name">{{name}}{{#if level}} <span class="skill-level">({{level}})</span>{{/if}}</span>
-                    <span class="skill-values">{{{skillKeywords keywords}}}</span>
-                </div>
-                {{/each}}
-            </section>
-            {{/if}}
-
-            <div class="footer-side">
-                {{#if education}}
-                <section class="block">
-                    <h2>{{labels.education}}</h2>
-                    {{#each education}}
-                    <div class="side-entry">
-                        <h3>{{educationTitle this}}</h3>
-                        <p>{{{educationSchoolHtml this}}}{{#if score}} · {{score}}{{/if}}</p>
-                        {{#if courses}}
-                        <ul>
-                            {{#each courses}}<li>{{this}}</li>{{/each}}
-                        </ul>
-                        {{/if}}
-                    </div>
-                    {{/each}}
-                </section>
-                {{/if}}
-
-                {{#if languages}}
-                <section class="block">
-                    <h2>{{labels.languages}}</h2>
-                    <ul class="lang-list">
-                        {{#each languages}}
-                        <li><span>{{language}}</span><span>{{fluency}}</span></li>
-                        {{/each}}
-                    </ul>
-                </section>
-                {{/if}}
-            </div>
-        </div>
-
         {{#if awards}}
         <section class="block">
             <h2>{{labels.awards}}</h2>
@@ -185,17 +191,6 @@
                 {{#if summary}}<p>{{summary}}</p>{{/if}}
             </article>
             {{/each}}
-        </section>
-        {{/if}}
-
-        {{#if certificates}}
-        <section class="block">
-            <h2>{{labels.certificates}}</h2>
-            <ul class="lang-list">
-                {{#each certificates}}
-                <li>{{{namedHttpLink url name}}}{{#if issuer}} — {{issuer}}{{/if}}{{#if date}} · {{formatDate date}}{{/if}}</li>
-                {{/each}}
-            </ul>
         </section>
         {{/if}}
 
@@ -217,17 +212,6 @@
         </section>
         {{/if}}
 
-        {{#if interests}}
-        <section class="block">
-            <h2>{{labels.interests}}</h2>
-            <ul class="lang-list">
-                {{#each interests}}
-                <li>{{name}}{{#if keywords}}: {{join keywords ", "}}{{/if}}</li>
-                {{/each}}
-            </ul>
-        </section>
-        {{/if}}
-
         {{#if references}}
         <section class="block">
             <h2>{{labels.references}}</h2>
@@ -237,6 +221,17 @@
                 {{#if name}}<cite>{{name}}</cite>{{/if}}
             </blockquote>
             {{/each}}
+        </section>
+        {{/if}}
+
+        {{#if interests}}
+        <section class="block">
+            <h2>{{labels.interests}}</h2>
+            <ul class="lang-list">
+                {{#each interests}}
+                <li>{{name}}{{#if keywords}}: {{join keywords ", "}}{{/if}}</li>
+                {{/each}}
+            </ul>
         </section>
         {{/if}}
     </div>
