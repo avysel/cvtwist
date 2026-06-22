@@ -60,8 +60,10 @@ function measureLogicalLineHeights(textarea, mirror, logicalLines) {
 
 export function attachJsonLineNumbers(textarea, gutter) {
   const mirror = createMeasureMirror(textarea);
+  const REFRESH_DEBOUNCE_MS = 80;
+  let refreshTimer = null;
 
-  function refresh() {
+  function refreshNow() {
     if (textarea.hidden || textarea.offsetParent === null) return;
 
     const logicalLines = textarea.value.split('\n');
@@ -80,21 +82,33 @@ export function attachJsonLineNumbers(textarea, gutter) {
     gutter.style.minWidth = `${String(logicalCount).length + 1}ch`;
   }
 
+  function scheduleRefresh() {
+    clearTimeout(refreshTimer);
+    refreshTimer = setTimeout(refreshNow, REFRESH_DEBOUNCE_MS);
+  }
+
+  /** Immediate refresh (programmatic updates); cancels any pending debounced run. */
+  function refreshImmediate() {
+    clearTimeout(refreshTimer);
+    refreshTimer = null;
+    refreshNow();
+  }
+
   function syncScroll() {
     gutter.scrollTop = textarea.scrollTop;
   }
 
-  textarea.addEventListener('input', refresh);
+  textarea.addEventListener('input', scheduleRefresh);
   textarea.addEventListener('scroll', syncScroll);
 
   if (typeof ResizeObserver !== 'undefined') {
-    const resizeObserver = new ResizeObserver(() => refresh());
+    const resizeObserver = new ResizeObserver(() => scheduleRefresh());
     resizeObserver.observe(textarea);
   } else {
-    window.addEventListener('resize', refresh);
+    window.addEventListener('resize', scheduleRefresh);
   }
 
-  refresh();
+  refreshImmediate();
 
-  return refresh;
+  return refreshImmediate;
 }
