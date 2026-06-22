@@ -74,15 +74,24 @@
                 <div class="pane-header__start">
                     <span id="editor-label">Données, au format <a href="https://jsonresume.org/schema" target="_blank" rel="noopener noreferrer">JSON Resume</a></span>
                 </div>
-                <div class="pane-header__actions">
+                <div class="pane-header__actions pane-header__actions--editor">
                     <div class="editor-mode-toggle" role="group" aria-label="Editor mode">
                         <button type="button" id="editor-mode-form" class="editor-mode-toggle__btn" data-mode="form">Form</button>
                         <button type="button" id="editor-mode-json" class="editor-mode-toggle__btn is-active" data-mode="json">JSON</button>
                     </div>
-                    <input type="file" id="json-file-input" accept=".json,application/json" hidden>
-                    <button type="button" id="load-file" class="pane-btn">Open</button>
-                    <button type="button" id="load-example" class="pane-btn">Example</button>
-                    <button type="button" id="download-json" class="pane-btn">Download</button>
+                    <div class="pane-menu" data-pane-menu="editor">
+                        <button type="button" class="pane-menu__trigger pane-btn" aria-expanded="false" aria-controls="editor-pane-menu" aria-haspopup="menu">
+                            <span class="pane-menu__icon" aria-hidden="true"></span>
+                        </button>
+                        <div id="editor-pane-menu" class="pane-menu__panel" role="menu" hidden>
+                            <input type="file" id="json-file-input" accept=".json,application/json" hidden>
+                            <button type="button" id="load-file" class="pane-btn pane-menu__item" role="menuitem">Open</button>
+                            <button type="button" id="load-example" class="pane-btn pane-menu__item" role="menuitem">Example</button>
+                            <button type="button" id="download-json" class="pane-btn pane-menu__item" role="menuitem">Download</button>
+                            <button type="button" id="copy-json" class="pane-btn pane-menu__item" role="menuitem">Copy</button>
+                            <button type="button" id="format-json" class="pane-btn pane-menu__item" role="menuitem">Format</button>
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="editor-pane__views" id="editor-views">
@@ -91,10 +100,6 @@
                     <span class="editor-loading__label" id="editor-loading-label">Loading…</span>
                 </div>
                 <div id="json-editor" class="json-editor">
-                    <div class="json-editor__toolbar">
-                        <button type="button" id="copy-json" class="json-editor__toolbar-btn pane-btn">Copy</button>
-                        <button type="button" id="format-json" class="json-editor__toolbar-btn pane-btn">Format</button>
-                    </div>
                     <div class="json-editor__body">
                         <div id="json-line-gutter" class="json-editor__gutter" aria-hidden="true"></div>
                         <textarea id="json-input" spellcheck="false"></textarea>
@@ -109,11 +114,18 @@
                     <span id="preview-label">Preview</span>
                     <button type="button" id="app-focus-toggle" class="app-focus-toggle" aria-pressed="false"></button>
                 </div>
-                <div class="pane-header__actions">
+                <div class="pane-header__actions pane-header__actions--preview">
                     <label for="template-select" id="label-template">Template</label>
                     <select id="template-select" class="pane-select"></select>
-                    <button type="button" id="display-html" class="pane-btn pane-btn--primary">Download HTML</button>
-                    <button type="button" id="print-pdf" class="pane-btn pane-btn--primary">Print / PDF</button>
+                    <div class="pane-menu" data-pane-menu="preview">
+                        <button type="button" class="pane-menu__trigger pane-btn" aria-expanded="false" aria-controls="preview-pane-menu" aria-haspopup="menu">
+                            <span class="pane-menu__icon" aria-hidden="true"></span>
+                        </button>
+                        <div id="preview-pane-menu" class="pane-menu__panel" role="menu" hidden>
+                            <button type="button" id="display-html" class="pane-btn pane-btn--primary pane-menu__item" role="menuitem">Download HTML</button>
+                            <button type="button" id="print-pdf" class="pane-btn pane-btn--primary pane-menu__item" role="menuitem">Print / PDF</button>
+                        </div>
+                    </div>
                 </div>
             </div>
             <div class="preview-scroll" id="preview-scroll">

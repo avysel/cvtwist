@@ -37,6 +37,8 @@
     "editorLabelLink": "JSON Resume",
     "editorLabelSuffix": "",
     "previewLabel": "Aperçu",
+    "editorMenuLabel": "Actions de l'éditeur",
+    "previewMenuLabel": "Actions d'export",
     "heroTitle": "Générateur de CV gratuit",
     "heroLeadBefore": "Saisissez, prévisualisez et exportez en PDF. Compatible avec le format ",
     "heroFormatName": "JSON Resume",

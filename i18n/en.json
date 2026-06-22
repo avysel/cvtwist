@@ -37,6 +37,8 @@
     "editorLabelLink": "JSON Resume",
     "editorLabelSuffix": " format",
     "previewLabel": "Preview",
+    "editorMenuLabel": "Editor actions",
+    "previewMenuLabel": "Export actions",
     "heroTitle": "Free resume generator",
     "heroLeadBefore": "Enter, preview, and export to PDF. Compatible with the ",
     "heroLeadAfter": " format",

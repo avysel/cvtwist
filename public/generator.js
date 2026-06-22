@@ -12,6 +12,7 @@ import { normalizeResume } from '../lib/resume-form.js';
 import { downloadHtmlForDisplay, openHtmlForDisplay } from '../lib/display-html.js';
 import { createConfirmDialog } from './confirm-dialog.js';
 import { createFormEditor } from './form-editor.js';
+import { initPaneMenus } from './pane-menu.js';
 import { attachJsonLineNumbers } from './json-line-numbers.js';
 import { setTooltip } from './tooltip.js';
 import { IMPORT_URL_PARAM } from '../lib/import.js';
@@ -323,6 +324,14 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     const editorModeToggle = document.querySelector('.editor-mode-toggle');
     if (editorModeToggle) {
       editorModeToggle.setAttribute('aria-label', t.editorModeGroupLabel || 'Editor mode');
+    }
+    const editorMenuTrigger = document.querySelector('[data-pane-menu="editor"] .pane-menu__trigger');
+    const previewMenuTrigger = document.querySelector('[data-pane-menu="preview"] .pane-menu__trigger');
+    if (editorMenuTrigger) {
+      editorMenuTrigger.setAttribute('aria-label', t.editorMenuLabel || 'Editor actions');
+    }
+    if (previewMenuTrigger) {
+      previewMenuTrigger.setAttribute('aria-label', t.previewMenuLabel || 'Export actions');
     }
     const fileProtocolEl = document.getElementById('file-protocol-warning');
     if (fileProtocolEl && t.fileProtocolWarningHtml) {
@@ -765,6 +774,8 @@ export function createGenerator(Handlebars, elements, siteConfig) {
       if (gen === templateLoadGen) setPreviewLoading(false);
     }
   }
+
+  initPaneMenus();
 
   return {
     init,
