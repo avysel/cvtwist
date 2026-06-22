@@ -16,7 +16,7 @@ Vanilla JS (ES modules), Handlebars (`lib/render.js` Node + CDN navigateur). Pas
 6. **Helpers Handlebars** → `lib/helpers.js` ; pas de duplication client/Node.
 7. **Hero / mode focus** → `public/landing.js` ; plein écran via CTA ou `#app`.
 
-**localStorage** — ne pas renommer sans migration : `cv-generator-draft`, `cv-generator-editor-mode` (`json`|`form`), `cv-generator-locale`, `cv-generator-theme`. Détail : [DEVELOPERS.md](DEVELOPERS.md#project-layout).
+**localStorage** — ne pas renommer sans migration : `cv-generator-draft`, `cv-generator-editor-mode` (`json`|`form`), `cv-generator-locale`, `cv-generator-theme`, `cv-generator-pane-split`. Détail : [DEVELOPERS.md](DEVELOPERS.md#project-layout).
 
 ## Git
 

@@ -39,6 +39,7 @@
     "previewLabel": "Preview",
     "editorMenuLabel": "Editor actions",
     "previewMenuLabel": "Export actions",
+    "paneSplitterLabel": "Resize editor and preview panes",
     "heroTitle": "Free resume generator",
     "heroLeadBefore": "Enter, preview, and export to PDF. Compatible with the ",
     "heroLeadAfter": " format",

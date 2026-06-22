@@ -86,7 +86,7 @@ Pages: `index.html` (generator), `create-template.html` (template guide), `faq.h
 
 **Locale** (`public/shell.js` → `getLocale`): URL `?lang=` → `localStorage` (`cv-generator-locale`) → browser language (`navigator.languages`) → `defaultLocale` in `config/site.json`.
 
-**localStorage** (do not rename without a migration plan): `cv-generator-draft`, `cv-generator-editor-mode`, `cv-generator-locale`, `cv-generator-theme`.
+**localStorage** (do not rename without a migration plan): `cv-generator-draft`, `cv-generator-editor-mode`, `cv-generator-locale`, `cv-generator-theme`, `cv-generator-pane-split`.
 
 ## Deployment
 

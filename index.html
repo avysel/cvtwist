@@ -108,6 +108,7 @@
                 <div id="form-editor" hidden></div>
             </div>
         </div>
+        <div id="pane-splitter" class="pane-splitter" role="separator" aria-orientation="vertical" aria-valuenow="38" aria-valuemin="15" aria-valuemax="85" tabindex="0"></div>
         <div class="preview-pane">
             <div class="pane-header pane-header--preview">
                 <div class="pane-header__preview-start">
@@ -168,12 +169,18 @@
             const { loadSiteConfig, createGenerator } = await import('./public/generator.js');
             const { setupImportBridge, signalImportReady } = await import('./public/import-bridge.js');
             const { applyLandingI18n, initPageChrome } = await import('./public/landing.js');
+            const { initPaneSplitter } = await import('./public/pane-splitter.js');
             const { initTemplateGallery } = await import('./public/template-gallery.js');
             const { loadTemplateCatalog } = await import('./lib/templates.js');
             const siteConfig = await loadSiteConfig();
             const templatesCatalogPromise = loadTemplateCatalog();
 
             const pageChrome = initPageChrome();
+
+            const paneSplitter = initPaneSplitter(
+                document.querySelector('.generator-main'),
+                document.getElementById('pane-splitter'),
+            );
 
             const generator = createGenerator(Handlebars, {
                 confirmDialogEl: document.getElementById('confirm-dialog'),
@@ -216,6 +223,7 @@
                 if (!res.ok) throw new Error(`Locale not found: ${locale}`);
                 landingLabels = await res.json();
                 applyLandingI18n(landingLabels, locale, siteConfig);
+                paneSplitter?.setLabels(landingLabels.tool || {});
                 templateGallery?.updateLocale(locale, landingLabels);
             }
 

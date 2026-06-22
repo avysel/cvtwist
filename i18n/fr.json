@@ -39,6 +39,7 @@
     "previewLabel": "Aperçu",
     "editorMenuLabel": "Actions de l'éditeur",
     "previewMenuLabel": "Actions d'export",
+    "paneSplitterLabel": "Redimensionner les panneaux éditeur et aperçu",
     "heroTitle": "Générateur de CV gratuit",
     "heroLeadBefore": "Saisissez, prévisualisez et exportez en PDF. Compatible avec le format ",
     "heroFormatName": "JSON Resume",
