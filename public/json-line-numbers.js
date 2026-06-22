@@ -60,7 +60,7 @@ function measureLogicalLineHeights(textarea, mirror, logicalLines) {
 
 export function attachJsonLineNumbers(textarea, gutter) {
   const mirror = createMeasureMirror(textarea);
-  const REFRESH_DEBOUNCE_MS = 80;
+  const REFRESH_DEBOUNCE_MS = 160;
   let refreshTimer = null;
 
   function refreshNow() {
