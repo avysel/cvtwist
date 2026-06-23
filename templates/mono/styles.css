@@ -110,7 +110,7 @@ body {
 }
 
 .section {
-    margin-bottom: 0.85rem;
+    margin-bottom: 1.1rem;
     border: 2px solid var(--border);
     background: #fff;
     padding: 0.65rem 0.85rem 0.75rem;

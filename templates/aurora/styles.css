@@ -115,7 +115,7 @@ body {
 
 .section {
     padding: 0 var(--inner-x);
-    margin-bottom: 1.1rem;
+    margin-bottom: 1.35rem;
 }
 
 .section h2 {
@@ -294,7 +294,7 @@ body {
 
     .section {
         padding: 0;
-        margin-bottom: 1.1rem;
+        margin-bottom: 1.35rem;
         break-inside: auto;
         page-break-inside: auto;
     }

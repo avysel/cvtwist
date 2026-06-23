@@ -258,17 +258,13 @@
                         <span>{{locationLine basics.location}}</span>
                     </li>
                     {{/if}}
-                </ul>
-
-                {{#if basics.profiles}}
-                <ul class="contact contact-social">
                     {{#each basics.profiles}}
                     <li>
-                        {{{profileLinkHtml network username url compact=true}}}
+                        <span class="contact-key">{{network}}</span>
+                        <a href="{{url}}" target="_blank" rel="noopener noreferrer">{{profileLinkText network username url}}</a>
                     </li>
                     {{/each}}
                 </ul>
-                {{/if}}
             </div>
         </aside>
     </div>

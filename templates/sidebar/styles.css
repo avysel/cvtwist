@@ -17,7 +17,7 @@
             --line-height: 1.4;
             
             /* Spacing - Tighter for 1 page */
-            --spacing-section: 1em;
+            --spacing-section: 1.25em;
             --spacing-item: 0.5em;
             --inner-y: 13mm;
             --inner-x-sidebar: 12mm;

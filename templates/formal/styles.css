@@ -112,7 +112,7 @@ body {
 
 /* Sections */
 .block {
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.5rem;
     padding-left: var(--inner-x);
     padding-right: var(--inner-x);
 }

@@ -125,7 +125,7 @@ body {
 .zone {
     position: relative;
     z-index: 1;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.75rem;
     padding: 0.85rem var(--inner-x);
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
@@ -514,7 +514,7 @@ a {
     html,
     body {
         min-height: auto;
-        background: #fff !important;
+        background: var(--void) !important;
         print-color-adjust: exact;
         -webkit-print-color-adjust: exact;
     }
@@ -522,9 +522,10 @@ a {
     .resume {
         min-height: auto;
         padding: var(--inner-y) var(--inner-x);
-        background: #fff !important;
-        box-decoration-break: clone;
+        background: var(--void) !important;
         -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
+        overflow: visible;
     }
 
     .bubbles {
@@ -533,8 +534,15 @@ a {
 
     .zone,
     .footer-duo {
+        margin-left: calc(-1 * var(--inner-x));
+        margin-right: calc(-1 * var(--inner-x));
+        margin-bottom: 0;
         break-inside: auto;
         page-break-inside: auto;
+    }
+
+    .zone-hero {
+        margin-top: calc(-1 * var(--inner-y));
     }
 
     .bubble-card {
