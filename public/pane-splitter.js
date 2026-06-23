@@ -11,6 +11,7 @@ const KEY_STEP_PX = 32;
 const KEY_STEP_ROW_PX = 24;
 const DEFAULT_FRACTION_DESKTOP = 0.38;
 const DEFAULT_FRACTION_MOBILE = 0.4;
+const MEASURE_BUFFER_PX = 12;
 
 function loadStoredFraction() {
   try {
@@ -38,8 +39,11 @@ function saveFraction(fraction) {
 export function initPaneSplitter(mainEl, splitterEl) {
   if (!mainEl || !splitterEl) return null;
 
+  const editorPane = mainEl.querySelector('.editor-pane');
+  const previewPane = mainEl.querySelector('.preview-pane');
   let labels = {};
   let dragging = false;
+  let paneMins = { editorMin: MIN_EDITOR_PX, previewMin: MIN_PREVIEW_PX };
   let currentFraction = loadStoredFraction()
     ?? (window.matchMedia(MOBILE_MQ).matches ? DEFAULT_FRACTION_MOBILE : DEFAULT_FRACTION_DESKTOP);
 
@@ -54,18 +58,144 @@ export function initPaneSplitter(mainEl, splitterEl) {
       : Math.max(0, rect.width - SPLITTER_PX);
   }
 
+  function prepareHeaderClone(clone, header, vertical) {
+    const cs = getComputedStyle(header);
+    const isPreviewGrid = !vertical
+      && header.classList.contains('pane-header--preview')
+      && window.matchMedia('(min-width: 901px)').matches;
+
+    clone.style.boxSizing = 'border-box';
+    clone.style.padding = cs.padding;
+
+    if (isPreviewGrid) {
+      clone.style.display = 'grid';
+      clone.style.gridTemplateColumns = 'max-content minmax(0, 1fr) max-content';
+      clone.style.columnGap = cs.columnGap || '0.75rem';
+      clone.style.alignItems = 'center';
+      clone.style.width = 'max-content';
+      clone.style.height = `${header.offsetHeight}px`;
+
+      const previewStart = clone.querySelector('.pane-header__preview-start');
+      if (previewStart) previewStart.style.display = 'contents';
+
+      clone.querySelectorAll('.app-focus-toggle').forEach((el) => {
+        el.style.position = 'static';
+        el.style.transform = 'none';
+      });
+
+      clone.querySelectorAll('.pane-menu__panel').forEach((el) => {
+        el.removeAttribute('hidden');
+        el.style.display = 'flex';
+        el.style.position = 'static';
+      });
+      return;
+    }
+
+    clone.style.display = 'flex';
+    clone.style.flexWrap = 'nowrap';
+    clone.style.alignItems = 'center';
+    clone.style.gap = cs.gap;
+
+    if (vertical) {
+      clone.style.width = `${header.offsetWidth}px`;
+      clone.style.height = 'max-content';
+      clone.style.flexDirection = 'column';
+      clone.style.alignItems = 'stretch';
+    } else {
+      clone.style.width = 'max-content';
+      clone.style.height = `${header.offsetHeight}px`;
+    }
+
+    clone.querySelectorAll('.pane-header__preview-start, .pane-header__start').forEach((el) => {
+      el.style.flex = '0 0 auto';
+      el.style.minWidth = '0';
+      el.style.overflow = 'visible';
+      el.style.position = 'static';
+    });
+
+    clone.querySelectorAll('.app-focus-toggle').forEach((el) => {
+      el.style.position = 'static';
+      el.style.transform = 'none';
+      el.style.left = '';
+      el.style.top = '';
+    });
+
+    clone.querySelectorAll('.pane-header__actions').forEach((el) => {
+      el.style.flex = '0 0 auto';
+      el.style.flexWrap = 'nowrap';
+    });
+
+    clone.querySelectorAll('.pane-menu__panel').forEach((el) => {
+      el.removeAttribute('hidden');
+      el.style.display = 'flex';
+      el.style.position = 'static';
+    });
+  }
+
+  function measureHeaderIntrinsicSize(header, vertical) {
+    if (!header) return 0;
+    const clone = header.cloneNode(true);
+    Object.assign(clone.style, {
+      position: 'absolute',
+      visibility: 'hidden',
+      pointerEvents: 'none',
+      top: '0',
+      left: '-9999px',
+    });
+    prepareHeaderClone(clone, header, vertical);
+    document.body.appendChild(clone);
+
+    let size;
+    if (vertical) {
+      size = clone.offsetHeight;
+    } else {
+      size = clone.offsetWidth;
+    }
+
+    clone.remove();
+    return size;
+  }
+
+  function measureLiveHeaderMin(header, vertical) {
+    if (!header) return 0;
+    const intrinsic = measureHeaderIntrinsicSize(header, vertical);
+    const overflow = vertical
+      ? (header.scrollHeight > header.clientHeight ? header.scrollHeight : 0)
+      : (header.scrollWidth > header.clientWidth ? header.scrollWidth : 0);
+    return Math.max(intrinsic, overflow) + MEASURE_BUFFER_PX;
+  }
+
+  /** Minimum pane size so the splitter never cuts through header controls. */
+  function remeasurePaneMins() {
+    const editorHeader = editorPane?.querySelector('.pane-header');
+    const previewHeader = previewPane?.querySelector('.pane-header');
+    const vertical = isStacked();
+
+    paneMins = {
+      editorMin: Math.max(
+        vertical ? MIN_EDITOR_ROW_PX : MIN_EDITOR_PX,
+        measureLiveHeaderMin(editorHeader, vertical),
+      ),
+      previewMin: Math.max(
+        vertical ? MIN_PREVIEW_ROW_PX : MIN_PREVIEW_PX,
+        measureLiveHeaderMin(previewHeader, vertical),
+      ),
+    };
+  }
+
   function clampFraction(fraction) {
     const available = availableSize();
     if (available <= 0) return fraction;
 
-    if (isStacked()) {
-      const minF = MIN_EDITOR_ROW_PX / available;
-      const maxF = 1 - MIN_PREVIEW_ROW_PX / available;
-      return Math.min(Math.max(minF, fraction), maxF);
+    const { editorMin, previewMin } = paneMins;
+    const minF = editorMin / available;
+    const maxF = 1 - previewMin / available;
+
+    if (editorMin + previewMin > available) {
+      return editorMin / (editorMin + previewMin);
     }
 
-    const minF = MIN_EDITOR_PX / available;
-    const maxF = 1 - MIN_PREVIEW_PX / available;
+    if (minF >= maxF) return minF;
     return Math.min(Math.max(minF, fraction), maxF);
   }
 
@@ -92,18 +222,42 @@ export function initPaneSplitter(mainEl, splitterEl) {
     );
   }
 
-  function applyFraction(fraction, { persist = false } = {}) {
+  function syncPaneChrome() {
+    if (isStacked()) return;
+
+    if (previewPane) {
+      const previewHeader = previewPane.querySelector('.pane-header');
+      const previewWidth = previewPane.getBoundingClientRect().width;
+      const previewCramped = previewWidth < paneMins.previewMin
+        || (previewHeader && previewHeader.scrollWidth > previewHeader.clientWidth + 1);
+      previewPane.classList.toggle('preview-pane--compact', previewCramped);
+    }
+
+    if (editorPane) {
+      const editorHeader = editorPane.querySelector('.pane-header');
+      const editorWidth = editorPane.getBoundingClientRect().width;
+      const editorCramped = editorWidth < paneMins.editorMin
+        || (editorHeader && editorHeader.scrollWidth > editorHeader.clientWidth + 1);
+      editorPane.classList.toggle('editor-pane--compact', editorCramped);
+    }
+  }
+
+  function applyFraction(fraction, { persist = false, remeasure = true } = {}) {
+    if (remeasure) remeasurePaneMins();
     currentFraction = clampFraction(fraction);
 
     if (isStacked()) {
       mainEl.style.setProperty('--editor-pane-height', `${currentFraction * 100}%`);
       mainEl.style.removeProperty('--editor-pane-width');
     } else {
-      mainEl.style.setProperty('--editor-pane-width', `${currentFraction * 100}%`);
+      const available = availableSize();
+      const editorPx = Math.round(currentFraction * available);
+      mainEl.style.setProperty('--editor-pane-width', `${editorPx}px`);
       mainEl.style.removeProperty('--editor-pane-height');
     }
 
     syncSplitterA11y(currentFraction);
+    syncPaneChrome();
     if (persist) saveFraction(currentFraction);
   }
 
@@ -118,12 +272,12 @@ export function initPaneSplitter(mainEl, splitterEl) {
     event.preventDefault();
     splitterEl.setPointerCapture(event.pointerId);
     setResizing(true);
-    applyFraction(fractionFromPointer(event.clientX, event.clientY));
+    applyFraction(fractionFromPointer(event.clientX, event.clientY), { remeasure: true });
   }
 
   function onPointerMove(event) {
     if (!dragging) return;
-    applyFraction(fractionFromPointer(event.clientX, event.clientY));
+    applyFraction(fractionFromPointer(event.clientX, event.clientY), { remeasure: false });
   }
 
   function onPointerUp(event) {
@@ -132,7 +286,7 @@ export function initPaneSplitter(mainEl, splitterEl) {
       splitterEl.releasePointerCapture(event.pointerId);
     }
     setResizing(false);
-    applyFraction(currentFraction, { persist: true });
+    applyFraction(currentFraction, { persist: true, remeasure: false });
   }
 
   function onKeyDown(event) {
@@ -156,6 +310,7 @@ export function initPaneSplitter(mainEl, splitterEl) {
   splitterEl.addEventListener('keydown', onKeyDown);
 
   window.matchMedia(MOBILE_MQ).addEventListener('change', () => {
+    remeasurePaneMins();
     applyFraction(currentFraction);
   });
 
@@ -163,12 +318,31 @@ export function initPaneSplitter(mainEl, splitterEl) {
     applyFraction(currentFraction);
   });
 
+  if (typeof ResizeObserver !== 'undefined') {
+    const headerObserver = new ResizeObserver(() => {
+      applyFraction(currentFraction);
+    });
+    for (const pane of [editorPane, previewPane]) {
+      const header = pane?.querySelector('.pane-header');
+      const actions = pane?.querySelector('.pane-header__actions');
+      if (header) headerObserver.observe(header);
+      if (actions) headerObserver.observe(actions);
+    }
+  }
+
+  remeasurePaneMins();
   applyFraction(currentFraction);
 
   return {
     setLabels(toolLabels = {}) {
       labels = toolLabels;
       syncSplitterA11y(currentFraction);
+      applyFraction(currentFraction);
+    },
+    refreshLayout() {
+      const stored = loadStoredFraction();
+      if (stored != null) currentFraction = stored;
+      applyFraction(currentFraction, { remeasure: true });
     },
   };
 }

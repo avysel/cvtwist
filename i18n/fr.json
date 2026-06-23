@@ -33,7 +33,7 @@
     "displayHtmlPopupBlocked": "Popup bloquée. Le fichier HTML a été téléchargé ; autorisez les popups pour l'ouvrir aussi dans un onglet.",
     "printPdf": "Imprimer / PDF",
     "printPdfTitle": "Imprimer ou enregistrer en PDF",
-    "editorLabelPrefix": "Données, au format ",
+    "editorLabelPrefix": "Données, ",
     "editorLabelLink": "JSON Resume",
     "editorLabelSuffix": "",
     "previewLabel": "Aperçu",

@@ -72,7 +72,7 @@
         <div class="editor-pane">
             <div class="pane-header pane-header--editor">
                 <div class="pane-header__start">
-                    <span id="editor-label">Données, au format <a href="https://jsonresume.org/schema" target="_blank" rel="noopener noreferrer">JSON Resume</a></span>
+                    <span id="editor-label">Données, <a href="https://jsonresume.org/schema" target="_blank" rel="noopener noreferrer">JSON Resume</a></span>
                 </div>
                 <div class="pane-header__actions pane-header__actions--editor">
                     <div class="editor-mode-toggle" role="group" aria-label="Editor mode">
@@ -250,7 +250,10 @@
             });
 
             generator.init(shell.locale)
-                .then(() => signalImportReady())
+                .then(() => {
+                    paneSplitter?.refreshLayout();
+                    signalImportReady();
+                })
                 .catch((error) => {
                     document.getElementById('error').textContent = error.message;
                     document.getElementById('error').classList.add('visible');
