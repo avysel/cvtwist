@@ -8,8 +8,7 @@
     --font-serif: 'Lora', Georgia, 'Times New Roman', serif;
     --font-sans: 'Source Sans 3', 'Segoe UI', sans-serif;
     --inner-x: 16mm;
-    --inner-y: 14mm;
-    --page-text-y: 3mm;
+    --inner-y: 13mm;
     --timeline-bar: 2px;
 }
 
@@ -298,11 +297,7 @@ a {
 
 @media print {
     @page {
-        margin: var(--page-text-y) 0;
-    }
-
-    @page:first {
-        margin-top: 0;
+        margin: 0;
     }
 
     html,
@@ -315,20 +310,15 @@ a {
 
     .resume {
         min-height: auto;
+        padding: var(--inner-y) var(--inner-x);
         background: #fff !important;
-    }
-
-    .resume-header {
-        padding-top: var(--inner-y);
+        box-decoration-break: clone;
+        -webkit-box-decoration-break: clone;
     }
 
     .resume-section {
         break-inside: auto;
         page-break-inside: auto;
-    }
-
-    .resume-grid {
-        padding-bottom: var(--inner-y);
     }
 
     .timeline-item {

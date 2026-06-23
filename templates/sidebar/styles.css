@@ -19,10 +19,9 @@
             /* Spacing - Tighter for 1 page */
             --spacing-section: 1em;
             --spacing-item: 0.5em;
-            --inner-y: 14mm;
+            --inner-y: 13mm;
             --inner-x-sidebar: 12mm;
             --inner-x-main: 14mm;
-            --page-text-y: 3mm;
         }
         
         * {
@@ -455,11 +454,7 @@
 @media print {
             @page {
                 size: A4;
-                margin: var(--page-text-y) 0;
-            }
-
-            @page:first {
-                margin-top: 0;
+                margin: 0;
             }
             
             html, body {
@@ -503,13 +498,12 @@
             }
 
             .sidebar-body {
-                padding: var(--page-text-y) var(--inner-x-sidebar);
+                padding: var(--inner-y) var(--inner-x-sidebar);
                 -webkit-box-decoration-break: clone;
                 box-decoration-break: clone;
             }
 
             .sidebar-body > header {
-                padding-top: calc(var(--inner-y) - var(--page-text-y));
                 page-break-after: avoid;
                 margin-bottom: 0.4em;
             }
@@ -521,15 +515,11 @@
                 min-width: 66.666% !important;
                 float: none !important;
                 background: var(--color-bg) !important;
-                padding: var(--page-text-y) var(--inner-x-main);
+                padding: var(--inner-y) var(--inner-x-main);
                 -webkit-box-decoration-break: clone;
                 box-decoration-break: clone;
             }
 
-            .main-content > :first-child {
-                padding-top: calc(var(--inner-y) - var(--page-text-y));
-            }
-            
             .no-print {
                 display: none !important;
             }

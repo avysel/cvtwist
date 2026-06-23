@@ -379,10 +379,18 @@ a {
 
     .resume {
         min-height: auto;
-        padding: 0 var(--inner-x) var(--inner-y);
+        padding: var(--inner-y) var(--inner-x);
         background: var(--paper);
         box-decoration-break: clone;
         -webkit-box-decoration-break: clone;
+    }
+
+    .header {
+        margin-top: calc(-1 * var(--inner-y));
+    }
+
+    .header__row {
+        padding-top: var(--inner-y);
     }
 
     .header__contact-bar {

@@ -10,8 +10,7 @@
     --paper: #ffffff;
     --font: 'Libre Franklin', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
     --inner-x: 18mm;
-    --inner-y: 0;
-    --body-y: 12mm;
+    --inner-y: 13mm;
 }
 
 * {
@@ -44,7 +43,7 @@ body {
     max-width: none;
     margin: 0;
     min-height: 297mm;
-    padding: 0 var(--inner-x) var(--body-y);
+    padding: 0 var(--inner-x) var(--inner-y);
     background: var(--paper);
 }
 
@@ -301,13 +300,19 @@ a {
 
     .resume {
         min-height: auto;
-        padding: 0 var(--inner-x) var(--body-y);
+        padding: var(--inner-y) var(--inner-x);
         background: var(--paper);
         box-decoration-break: clone;
         -webkit-box-decoration-break: clone;
     }
 
+    .header {
+        margin-top: calc(-1 * var(--inner-y));
+    }
+
     .header-band {
+        margin-left: calc(-1 * var(--inner-x));
+        margin-right: calc(-1 * var(--inner-x));
         box-decoration-break: clone;
         -webkit-box-decoration-break: clone;
         print-color-adjust: exact;

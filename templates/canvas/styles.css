@@ -9,8 +9,7 @@
     --font: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
     --display: 'Newsreader', Georgia, 'Times New Roman', serif;
     --inner-x: 18mm;
-    --inner-y: 15mm;
-    --page-text-y: 4mm;
+    --inner-y: 13mm;
 }
 
 * {

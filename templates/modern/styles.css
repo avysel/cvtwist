@@ -10,8 +10,7 @@
     --border: #e2e8f0;
     --font: 'Outfit', system-ui, sans-serif;
     --inner-x: 14mm;
-    --inner-y: 14mm;
-    --page-text-y: 3mm;
+    --inner-y: 13mm;
     --entry-bar: 3px;
 }
 
@@ -345,11 +344,7 @@ a {
 
 @media print {
     @page {
-        margin: var(--page-text-y) 0;
-    }
-
-    @page:first {
-        margin-top: 0;
+        margin: 0;
     }
 
     html,
@@ -368,13 +363,10 @@ a {
 
     .resume-body {
         min-height: auto;
-        padding-top: 0;
-        padding-bottom: 0;
+        padding: var(--inner-y) var(--inner-x);
         background: #fff !important;
-    }
-
-    .resume-body > section:first-child {
-        padding-top: var(--inner-y);
+        box-decoration-break: clone;
+        -webkit-box-decoration-break: clone;
     }
 
     .hero {

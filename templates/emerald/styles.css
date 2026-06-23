@@ -9,8 +9,7 @@
     --rule: #e5e7eb;
     --font: 'Open Sans', system-ui, sans-serif;
     --inner-x: 16mm;
-    --inner-y: 12mm;
-    --page-text-y: 3mm;
+    --inner-y: 13mm;
 }
 
 * {
@@ -347,11 +346,7 @@ a {
 
 @media print {
     @page {
-        margin: var(--page-text-y) 0;
-    }
-
-    @page:first {
-        margin-top: 0;
+        margin: 0;
     }
 
     html,
@@ -371,12 +366,14 @@ a {
     }
 
     .resume__body {
-        padding-top: 0;
-        padding-bottom: 0;
+        padding: var(--inner-y) var(--inner-x);
+        box-decoration-break: clone;
+        -webkit-box-decoration-break: clone;
     }
 
-    .resume__body > :first-child {
-        padding-top: calc(var(--inner-y) - var(--page-text-y));
+    section {
+        break-inside: auto;
+        page-break-inside: auto;
     }
 
     .entry,

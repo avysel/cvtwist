@@ -33,9 +33,8 @@ Do **not** edit `templates/manifest.json` at the repo root — it is regenerated
 - [ ] Template id is lowercase, short, no spaces
 - [ ] `template.hbs` is a full HTML document with `<style>{{{styles}}}</style>` in `<head>`
 - [ ] Shared helpers from [`lib/helpers.js`](../../lib/helpers.js) are reused (no duplicated date/skill/company logic)
-- [ ] `@media print` rules are included (margins, pagination, `print-color-adjust` where needed)
-- [ ] Preview and **Print / PDF** tested with `npm run preview` (not `file://`)
-- [ ] Multi-page layout checked if using a sidebar or long content
+- [ ] `@media print` rules follow [Readability and print rules](../../CREATE-TEMPLATE.md#readability-and-print-rules) (margins, pagination, `print-color-adjust` on colored areas)
+- [ ] [Readability checklist](../../CREATE-TEMPLATE.md#readability-checklist) completed (preview + Print / PDF, 2+ pages for sidebars / long CV)
 - [ ] `npm run build` passes
 - [ ] No personal JSON, no manual edits to `dist/`
 - [ ] Layout is original or properly licensed *(no copied proprietary designs without permission)*

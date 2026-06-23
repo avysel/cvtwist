@@ -6,8 +6,7 @@
     --paper: #ffffff;
     --font: system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
     --inner-x: 18mm;
-    --inner-y: 14mm;
-    --page-text-y: 3mm;
+    --inner-y: 13mm;
 }
 
 * {
@@ -240,23 +239,23 @@ a {
 
 @media print {
     @page {
-        margin: var(--page-text-y) 0;
-    }
-
-    @page:first {
-        margin-top: 0;
+        margin: 0;
     }
 
     html,
     body {
         min-height: auto;
         background: #fff !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
     }
 
     .resume {
         min-height: auto;
-        padding-top: var(--inner-y);
-        padding-bottom: var(--inner-y);
+        padding: var(--inner-y) var(--inner-x);
+        background: #fff !important;
+        box-decoration-break: clone;
+        -webkit-box-decoration-break: clone;
     }
 
     .section {

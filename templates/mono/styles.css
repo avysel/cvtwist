@@ -8,8 +8,7 @@
     --accent-dim: #dcfce7;
     --font: 'IBM Plex Mono', ui-monospace, monospace;
     --inner-x: 14mm;
-    --inner-y: 12mm;
-    --page-text-y: 3mm;
+    --inner-y: 13mm;
 }
 
 * {

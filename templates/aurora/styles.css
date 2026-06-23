@@ -9,8 +9,7 @@
     --font: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
     --font-display: 'Lora', Georgia, 'Times New Roman', serif;
     --inner-x: 18mm;
-    --inner-y: 14mm;
-    --page-text-y: 6mm;
+    --inner-y: 13mm;
 }
 
 * {
@@ -277,19 +276,31 @@ body {
 
     .resume {
         min-height: auto;
+        padding: var(--inner-y) var(--inner-x);
         background: var(--paper) !important;
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
+    }
+
+    .resume::before {
+        margin-top: calc(-1 * var(--inner-y));
+        margin-left: calc(-1 * var(--inner-x));
+        margin-right: calc(-1 * var(--inner-x));
+    }
+
+    .header {
+        padding: 0 0 0.85rem;
     }
 
     .section {
-        padding: var(--page-text-y) var(--inner-x);
-        -webkit-box-decoration-break: clone;
-        box-decoration-break: clone;
+        padding: 0;
+        margin-bottom: 1.1rem;
         break-inside: auto;
         page-break-inside: auto;
     }
 
     .resume > .section:last-child {
-        padding-bottom: var(--inner-y);
+        margin-bottom: 0;
     }
 
     .entry,

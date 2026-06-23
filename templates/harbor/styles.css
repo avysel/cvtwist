@@ -8,8 +8,7 @@
     --paper: #ffffff;
     --font: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
     --inner-x: 18mm;
-    --inner-y: 14mm;
-    --page-text-y: 4mm;
+    --inner-y: 13mm;
 }
 
 * {

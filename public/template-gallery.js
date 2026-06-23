@@ -54,7 +54,11 @@ export function initTemplateGallery({
   function applyI18n() {
     const tool = t();
     if (titleEl) titleEl.textContent = tool.heroGalleryTitle || 'Template gallery';
-    if (subtitleEl) subtitleEl.textContent = tool.heroGallerySubtitle || 'Click to try one';
+    if (subtitleEl) {
+      const subtitle = tool.heroGallerySubtitle || '';
+      subtitleEl.textContent = subtitle;
+      subtitleEl.hidden = !subtitle;
+    }
     if (prevBtn) prevBtn.setAttribute('aria-label', tool.heroGalleryPrev || 'Previous templates');
     if (nextBtn) nextBtn.setAttribute('aria-label', tool.heroGalleryNext || 'Next templates');
     trackEl?.querySelectorAll('.template-gallery__card').forEach((card) => {

@@ -11,7 +11,7 @@ Vanilla JS (ES modules), Handlebars (`lib/render.js` Node + CDN navigateur). Pas
 1. **Scope minimal** — patterns existants (modules ES, imports relatifs).
 2. **UI visible** → clé dans `i18n/fr.json` **et** `i18n/en.json` (`tool.*`).
 3. **Confirmations destructives** → `public/confirm-dialog.js`, pas `window.confirm()`.
-4. **Nouveau template** → `templates/{id}/` uniquement ; ne pas éditer `templates/manifest.json` (régénéré au build).
+4. **Nouveau template** → `templates/{id}/` uniquement ; ne pas éditer `templates/manifest.json` (régénéré au build). Lisibilité écran + print multi-pages : [CREATE-TEMPLATE.md § Readability and print rules](CREATE-TEMPLATE.md#readability-and-print-rules).
 5. **Nouvelle page** → `data-page` sur `<body>`, entrée dans `PAGE_IDS` (`public/shell.js`).
 6. **Helpers Handlebars** → `lib/helpers.js` ; pas de duplication client/Node.
 7. **Hero / mode focus** → `public/landing.js` ; plein écran via CTA ou `#app`.

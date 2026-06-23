@@ -13,8 +13,7 @@
     --font: 'Space Grotesk', system-ui, sans-serif;
     --mono: 'JetBrains Mono', ui-monospace, monospace;
     --inner-x: 12mm;
-    --inner-y: 14mm;
-    --page-text-y: 3mm;
+    --inner-y: 13mm;
     --rail-width: 68mm;
 }
 
@@ -406,10 +405,19 @@ a {
         background: #fff !important;
     }
 
+    .main {
+        flex: 1;
+        padding: var(--inner-y) var(--inner-x);
+        background: #fff !important;
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
+    }
+
     .rail {
         flex: 0 0 var(--rail-width);
         width: var(--rail-width);
         align-self: stretch;
+        padding: var(--inner-y) 5mm var(--inner-y) var(--inner-x);
         background-color: var(--rail-bg) !important;
         -webkit-box-decoration-break: clone;
         box-decoration-break: clone;
@@ -424,13 +432,6 @@ a {
         height: 100%;
         background-color: var(--rail-bg) !important;
         z-index: -1;
-    }
-
-    .main {
-        flex: 1;
-        background: #fff !important;
-        -webkit-box-decoration-break: clone;
-        box-decoration-break: clone;
     }
 
     .rail-top {

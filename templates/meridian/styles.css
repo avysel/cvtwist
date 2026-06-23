@@ -10,8 +10,7 @@
     --font: 'Source Sans 3', system-ui, sans-serif;
     --font-display: 'Source Serif 4', Georgia, 'Times New Roman', serif;
     --inner-x: 16mm;
-    --inner-y: 14mm;
-    --page-text-y: 3mm;
+    --inner-y: 13mm;
     --timeline-pad: 17mm;
     --timeline-line: 3.5mm;
 }
@@ -383,6 +382,11 @@ a {
         -webkit-print-color-adjust: exact;
         -webkit-box-decoration-break: clone;
         box-decoration-break: clone;
+    }
+
+    .section {
+        break-inside: auto;
+        page-break-inside: auto;
     }
 
     .timeline__item {
