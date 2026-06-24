@@ -1,5 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <rect width="32" height="32" rx="7" fill="#2563eb"/>
-  <rect x="7" y="7" width="8" height="8" rx="1.5" fill="#fff"/>
-  <path fill="#fff" d="M9 18h14v2H9v-2zm0 5h9v2H9v-2z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <rect width="32" height="32" rx="7" fill="#F97316"/>
+  <!-- Page (coin supérieur droit coupé → orange visible) -->
+  <path fill="#FFF" d="M9 25.5V8a1 1 0 0 1 1-1h7.2L21.5 11.8V25.5H9Z"/>
+  <!-- Pli replié -->
+  <path fill="#FFF" d="M17.2 7 21.5 11.8 17.2 11.1Z"/>
+  <path stroke="#EA580C" stroke-opacity="0.35" stroke-width="0.65" stroke-linecap="round" d="M17.2 7 21.5 11.8"/>
+  <!-- Contenu CV -->
+  <rect x="10.5" y="13.2" width="6.8" height="6.2" rx="1.1" fill="#F97316" fill-opacity="0.14"/>
+  <rect x="10.5" y="21.2" width="8" height="1.15" rx="0.35" fill="#F97316" fill-opacity="0.42"/>
+  <rect x="10.5" y="23.6" width="10" height="1.15" rx="0.35" fill="#F97316" fill-opacity="0.28"/>
 </svg>

@@ -3,6 +3,6 @@
   <rect x="80" y="80" width="1040" height="470" rx="24" fill="#161922" stroke="#2a303c" stroke-width="2"/>
   <text x="120" y="220" fill="#f0f2f5" font-family="system-ui,sans-serif" font-size="64" font-weight="700">CV Twist</text>
   <text x="120" y="300" fill="#949bab" font-family="system-ui,sans-serif" font-size="36">Ton CV, avec un twist</text>
-  <text x="120" y="400" fill="#2563eb" font-family="system-ui,sans-serif" font-size="42" font-weight="600">JSON Resume ? Template ? PDF</text>
+  <text x="120" y="400" fill="#f97316" font-family="system-ui,sans-serif" font-size="42" font-weight="600">JSON Resume ? Template ? PDF</text>
   <text x="120" y="470" fill="#667085" font-family="system-ui,sans-serif" font-size="28">100 % navigateur · Gratuit · Sans compte</text>
 </svg>
