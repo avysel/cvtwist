@@ -90,7 +90,7 @@
     "popupBlocked": "Popup blocked. Allow popups to print.",
     "invalidJson": "Invalid JSON",
     "missingBasics": "JSON Resume must include a \"basics\" object.",
-    "fileProtocolWarningHtml": "<strong>Unavailable via file://</strong> Start a local server: <code>cd cv-generator && npm run preview</code>, then open <a href=\"http://localhost:3456/\">http://localhost:3456/</a>.",
+    "fileProtocolWarningHtml": "<strong>Unavailable via file://</strong> Start a local server: <code>cd cvtwist && npm run preview</code>, then open <a href=\"http://localhost:3456/\">http://localhost:3456/</a>.",
     "editorModeGroupLabel": "Editor mode",
     "formModeForm": "Form",
     "formModeJson": "JSON",

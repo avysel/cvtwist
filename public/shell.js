@@ -134,7 +134,7 @@ function renderHeader() {
       </nav>
       <div class="site-nav__controls">
         <a
-          href="https://github.com/avysel/cv-generator"
+          href="https://github.com/avysel/cvtwist"
           id="nav-github"
           class="site-nav__github"
           target="_blank"
@@ -199,7 +199,7 @@ function applyShellI18n(tool, siteConfig, locale) {
   const navGithub = document.getElementById('nav-github');
   const themeToggleBtn = document.getElementById('theme-toggle');
 
-  const githubUrl = siteConfig.links?.source || 'https://github.com/avysel/cv-generator';
+  const githubUrl = siteConfig.links?.source || 'https://github.com/avysel/cvtwist';
   if (navGithub) {
     navGithub.href = githubUrl;
     navGithub.setAttribute(

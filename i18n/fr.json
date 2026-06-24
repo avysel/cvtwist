@@ -89,7 +89,7 @@
     "popupBlocked": "Popup bloquée. Autorisez les popups pour imprimer.",
     "invalidJson": "JSON invalide",
     "missingBasics": "Le JSON Resume doit contenir un objet \"basics\".",
-    "fileProtocolWarningHtml": "<strong>Indisponible via file://</strong> Lancez un serveur local&nbsp;: <code>cd cv-generator && npm run preview</code>, puis ouvrez <a href=\"http://localhost:3456/\">http://localhost:3456/</a>.",
+    "fileProtocolWarningHtml": "<strong>Indisponible via file://</strong> Lancez un serveur local&nbsp;: <code>cd cvtwist && npm run preview</code>, puis ouvrez <a href=\"http://localhost:3456/\">http://localhost:3456/</a>.",
     "editorModeGroupLabel": "Mode d'édition",
     "formModeForm": "Formulaire",
     "formModeJson": "JSON",

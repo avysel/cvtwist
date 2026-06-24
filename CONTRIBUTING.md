@@ -6,7 +6,7 @@ By contributing, you agree that your contributions will be licensed under the sa
 
 ## Before you start
 
-- Check [issues](https://github.com/avysel/cv-generator/issues) or open one to discuss larger changes.
+- Check [issues](https://github.com/avysel/cvtwist/issues) or open one to discuss larger changes.
 - Stay in scope: **client-side generator only** — no backend, no sending CV data to a server.
 - Never commit personal JSON (`data/resume-*.json`) or anything under `dist/` (generated folder).
 

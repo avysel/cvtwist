@@ -10,8 +10,8 @@
 ## Installation
 
 ```bash
-git clone https://github.com/avysel/cv-generator.git
-cd cv-generator
+git clone git@github.com:avysel/cvtwist.git
+cd cvtwist
 npm install
 ```
 
