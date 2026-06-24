@@ -6,11 +6,11 @@ const THEMES = new Set(['dark', 'light']);
 
 export function getStoredTheme() {
   const stored = localStorage.getItem(THEME_KEY);
-  return THEMES.has(stored) ? stored : 'dark';
+  return THEMES.has(stored) ? stored : 'light';
 }
 
 export function applyTheme(theme) {
-  const next = THEMES.has(theme) ? theme : 'dark';
+  const next = THEMES.has(theme) ? theme : 'light';
   document.documentElement.dataset.theme = next;
   localStorage.setItem(THEME_KEY, next);
   return next;
