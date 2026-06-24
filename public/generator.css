@@ -2,8 +2,8 @@
 
 :root {
   --surface: #ffffff;
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
+  --accent: #f97316;
+  --accent-hover: #ea580c;
   --error: #dc2626;
   --border-light: #e4e7ec;
   --text-dark: #101828;
@@ -24,7 +24,7 @@
   --muted: #949bab;
   --editor-bg: #0a0c10;
   --editor-text: #e4e7ec;
-  --link: #60a5fa;
+  --link: #fb923c;
   --error: #f87171;
   --error-bg: #450a0a;
   --preview-canvas: #111318;
@@ -33,7 +33,7 @@
   --panel-shadow: 0 24px 48px rgb(0 0 0 / 40%);
   --landing-gallery-bg: #0a0c10;
   --nav-bg: rgb(22 25 34 / 88%);
-  --hero-glow: color-mix(in srgb, var(--accent) 14%, transparent);
+  --hero-glow: transparent;
 }
 
 [data-theme="light"] {
@@ -45,7 +45,7 @@
   --muted: #667085;
   --editor-bg: #ffffff;
   --editor-text: #344054;
-  --link: #2563eb;
+  --link: #ea580c;
   --error: #dc2626;
   --error-bg: #fef3f2;
   --preview-canvas: #eaecf0;
@@ -54,7 +54,7 @@
   --panel-shadow: 0 20px 40px rgb(16 24 40 / 10%);
   --landing-gallery-bg: #eef0f3;
   --nav-bg: rgb(255 255 255 / 88%);
-  --hero-glow: color-mix(in srgb, var(--accent) 10%, transparent);
+  --hero-glow: transparent;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -630,7 +630,7 @@ body.app-focus .generator-app {
 body:not(.app-focus) .app-focus-toggle {
   border-color: var(--accent);
   color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  background: transparent;
 }
 
 body.app-focus .app-focus-toggle {
@@ -993,7 +993,6 @@ body.is-resizing-panes iframe {
 .pane-btn:hover {
   border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
   color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 6%, var(--bg));
 }
 
 .pane-btn--primary {
