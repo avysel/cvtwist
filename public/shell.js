@@ -159,7 +159,10 @@ function renderHeader() {
 function renderFooter() {
   return `
     <footer class="site-footer">
-      <p id="footer-tagline"></p>
+      <div class="site-footer__meta">
+        <p id="footer-tagline"></p>
+        <p id="footer-tip" class="site-footer__tip"></p>
+      </div>
       <nav class="site-footer__links" aria-label="Footer">
         <a href="index.html#app" id="footer-generator"></a>
         <a href="faq.html" id="footer-faq"></a>
@@ -187,6 +190,7 @@ function applyShellI18n(tool, siteConfig, locale) {
   const brandLink = document.querySelector('.site-nav__brand-link');
   const labelLocale = document.getElementById('label-locale');
   const footerTagline = document.getElementById('footer-tagline');
+  const footerTip = document.getElementById('footer-tip');
   const navGenerator = document.getElementById('nav-generator');
   const navFaq = document.getElementById('nav-faq');
   const footerGenerator = document.getElementById('footer-generator');
@@ -209,6 +213,7 @@ function applyShellI18n(tool, siteConfig, locale) {
   if (navTagline) navTagline.textContent = tool.navTagline || siteConfig.tagline;
   if (labelLocale) labelLocale.textContent = tool.locale || 'Language';
   if (footerTagline) footerTagline.textContent = tool.footerTagline || '';
+  if (footerTip) footerTip.innerHTML = tool.footerTipHtml || '';
   if (navGenerator) {
     navGenerator.textContent = tool.navGenerator || tool.footerGenerator || 'Generator';
     navGenerator.href = localeHref('index.html#app', locale);

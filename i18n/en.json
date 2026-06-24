@@ -69,6 +69,7 @@
     "heroGalleryError": "Preview unavailable",
     "jsonPlaceholder": "Paste your JSON Resume here…",
     "footerTagline": "Your data stays in your browser. Nothing is sent to a server.",
+    "footerTipHtml": "Did this help you land a job? <a href=\"https://buymeacoffee.com/avysel\" target=\"_blank\" rel=\"noopener noreferrer\">https://buymeacoffee.com/avysel</a>",
     "navGenerator": "Generator",
     "navLinkedIn": "LinkedIn",
     "navCreateTemplate": "Create a template",
