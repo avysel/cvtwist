@@ -1,11 +1,13 @@
 /**
  * Client generator core: JSON/form editing, iframe preview, template selection,
- * localStorage draft, and HTML download / PDF print export.
+ * localStorage draft, and HTML / LaTeX download / PDF print export.
  */
 import {
   registerHandlebarsHelpers,
   buildRenderContext,
 } from '../lib/helpers.js';
+import { registerTexHandlebarsHelpers } from '../lib/tex-helpers.js';
+import { downloadTexFile } from '../lib/download-tex.js';
 import { injectPrintUtilities } from '../lib/print-utils.js';
 import { parseResumeJson } from '../lib/validate.js';
 import { normalizeResume } from '../lib/resume-form.js';
@@ -28,6 +30,7 @@ import {
 
 const DRAFT_KEY = 'cv-generator-draft';
 const EDITOR_MODE_KEY = 'cv-generator-editor-mode';
+const TEX_EXPORT_HBS = 'lib/export.tex.hbs';
 
 export async function loadSiteConfig() {
   const res = await fetch('config/site.json');
@@ -38,9 +41,10 @@ export async function loadSiteConfig() {
 async function loadTemplateAssets(templateId, templates) {
   const def = getTemplate(templates, templateId);
   if (!def) throw new Error(`Unknown template: ${templateId}`);
+  const base = `templates/${templateId}`;
   const [hbsRes, cssRes] = await Promise.all([
-    fetch(`templates/${templateId}/${TEMPLATE_HBS}`),
-    fetch(`templates/${templateId}/${TEMPLATE_CSS}`),
+    fetch(`${base}/${TEMPLATE_HBS}`),
+    fetch(`${base}/${TEMPLATE_CSS}`),
   ]);
   if (!hbsRes.ok || !cssRes.ok) throw new Error('Could not load template');
   return {
@@ -49,8 +53,15 @@ async function loadTemplateAssets(templateId, templates) {
   };
 }
 
+async function loadTexExportTemplate(Handlebars) {
+  const res = await fetch(TEX_EXPORT_HBS);
+  if (!res.ok) throw new Error('Could not load LaTeX export template');
+  return Handlebars.compile(await res.text());
+}
+
 export function createGenerator(Handlebars, elements, siteConfig) {
   registerHandlebarsHelpers(Handlebars);
+  registerTexHandlebarsHelpers(Handlebars);
 
   const confirmDialog = elements.confirmDialogEl
     ? createConfirmDialog(elements.confirmDialogEl)
@@ -78,7 +89,9 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     copyJsonBtn,
     formatJsonBtn,
     downloadJsonBtn,
+    downloadMenuTrigger,
     displayHtmlBtn,
+    downloadTexBtn,
     printPdfBtn,
     pageTitle,
     ui,
@@ -89,6 +102,7 @@ export function createGenerator(Handlebars, elements, siteConfig) {
   let templates = [];
   let templateLoadGen = 0;
   let compiledTemplate = null;
+  let compiledTexExport = null;
   let styles = '';
   let templateOptions = {};
   let lastHtml = '';
@@ -279,15 +293,28 @@ export function createGenerator(Handlebars, elements, siteConfig) {
       formatJsonBtn.textContent = t.formatJson || 'Format';
       setTooltip(formatJsonBtn, t.formatJsonTitle || t.formatJson || 'Format JSON');
     }
+    if (downloadMenuTrigger) {
+      downloadMenuTrigger.textContent = t.downloadJson || 'Download';
+    }
     if (downloadJsonBtn) {
-      downloadJsonBtn.textContent = t.downloadJson || 'Download';
-      setTooltip(downloadJsonBtn, t.downloadJsonTitle || t.downloadJson || 'Download JSON');
+      downloadJsonBtn.textContent = t.downloadJsonItem || 'JSON';
+      setTooltip(
+        downloadJsonBtn,
+        t.downloadJsonItemTitle || t.downloadJsonItem || 'Download JSON file',
+      );
     }
     if (displayHtmlBtn) {
       displayHtmlBtn.textContent = t.displayHtml || 'Download HTML';
       setTooltip(
         displayHtmlBtn,
         t.displayHtmlTitle || t.displayHtml || 'Download the resume as an HTML file',
+      );
+    }
+    if (downloadTexBtn) {
+      downloadTexBtn.textContent = t.downloadTexItem || 'Convert to .tex';
+      setTooltip(
+        downloadTexBtn,
+        t.downloadTexTitle || t.downloadTexItem || 'Download LaTeX source',
       );
     }
     if (printPdfBtn) {
@@ -571,6 +598,7 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     templateSelect.value = initialTemplateId;
     syncTemplateUrl(initialTemplateId);
     await loadLabels(initialLocale);
+    compiledTexExport = await loadTexExportTemplate(Handlebars);
     await ensureTemplate(templateSelect.value);
     applyEditorModeView();
 
@@ -723,6 +751,19 @@ export function createGenerator(Handlebars, elements, siteConfig) {
             || 'Popup blocked. The HTML file was downloaded; allow popups to open it in a tab as well.',
         );
       }
+    } catch (error) {
+      showError(translateError(error));
+    }
+  });
+
+  downloadTexBtn?.addEventListener('click', () => {
+    if (!compiledTexExport) return;
+    clearError();
+    try {
+      const resume = getResumeData();
+      const slug = resumeSlug(resume.basics?.name);
+      const context = buildRenderContext(resume, locale, labels, '', { dateFormat: 'full' });
+      downloadTexFile(compiledTexExport(context), `${slug}-cv.tex`);
     } catch (error) {
       showError(translateError(error));
     }

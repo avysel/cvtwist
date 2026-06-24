@@ -87,7 +87,13 @@
                             <input type="file" id="json-file-input" accept=".json,application/json" hidden>
                             <button type="button" id="load-file" class="pane-btn pane-menu__item" role="menuitem">Open</button>
                             <button type="button" id="load-example" class="pane-btn pane-menu__item" role="menuitem">Example</button>
-                            <button type="button" id="download-json" class="pane-btn pane-menu__item" role="menuitem">Download</button>
+                            <div class="pane-menu__submenu">
+                                <button type="button" id="download-menu-trigger" class="pane-btn pane-menu__item pane-menu__submenu-trigger" aria-expanded="false" aria-haspopup="menu" aria-controls="download-submenu">Download</button>
+                                <div id="download-submenu" class="pane-menu__submenu-panel" role="menu" hidden>
+                                    <button type="button" id="download-json" class="pane-btn pane-menu__item" role="menuitem">JSON</button>
+                                    <button type="button" id="download-tex" class="pane-btn pane-menu__item" role="menuitem">Convert to .tex</button>
+                                </div>
+                            </div>
                             <button type="button" id="copy-json" class="pane-btn pane-menu__item" role="menuitem">Copy</button>
                             <button type="button" id="format-json" class="pane-btn pane-menu__item" role="menuitem">Format</button>
                         </div>
@@ -204,8 +210,10 @@
                 loadExampleBtn: document.getElementById('load-example'),
                 copyJsonBtn: document.getElementById('copy-json'),
                 formatJsonBtn: document.getElementById('format-json'),
+                downloadMenuTrigger: document.getElementById('download-menu-trigger'),
                 downloadJsonBtn: document.getElementById('download-json'),
                 displayHtmlBtn: document.getElementById('display-html'),
+                downloadTexBtn: document.getElementById('download-tex'),
                 printPdfBtn: document.getElementById('print-pdf'),
                 pageTitle: document.querySelector('title'),
                 ui: {
