@@ -23,7 +23,7 @@
 
 .editor-mode-toggle__btn.is-active {
   background: var(--accent);
-  color: var(--accent-on);
+  color: white;
 }
 
 .editor-mode-toggle__btn:disabled {

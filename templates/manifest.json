@@ -153,6 +153,13 @@
       "thumbnail": "thumbnail-tex.webp",
       "author": "CV Twist",
       "dateFormat": "full"
+    },
+    {
+      "id": "twist",
+      "name": "Twist",
+      "thumbnail": "thumbnail-twist.webp",
+      "author": "CV Twist",
+      "dateFormat": "full"
     }
   ]
 }
