@@ -15,6 +15,7 @@
     --font-body: 'Fredoka', system-ui, sans-serif;
     --inner-x: 16mm;
     --inner-y: 13mm;
+    --section-title-gap: calc(var(--inner-y) / 4);
 }
 
 * {
@@ -48,6 +49,7 @@ body {
     max-width: none;
     margin: 0;
     min-height: 297mm;
+    padding: 0 var(--inner-x);
     overflow: hidden;
     background: var(--void);
     print-color-adjust: exact;
@@ -125,8 +127,10 @@ body {
 .zone {
     position: relative;
     z-index: 1;
-    margin-bottom: 0.75rem;
-    padding: 0.85rem var(--inner-x);
+    margin-left: calc(-1 * var(--inner-x));
+    margin-right: calc(-1 * var(--inner-x));
+    margin-bottom: 0;
+    padding: var(--section-title-gap) var(--inner-x) var(--inner-y);
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
 }
@@ -177,7 +181,7 @@ body {
     font-family: var(--font-display);
     font-size: 10pt;
     font-weight: 400;
-    margin-bottom: 0.6rem;
+    margin-bottom: var(--section-title-gap);
     text-align: center;
 }
 
@@ -514,18 +518,15 @@ a {
     html,
     body {
         min-height: auto;
-        background: var(--void) !important;
+        background: #fff !important;
         print-color-adjust: exact;
         -webkit-print-color-adjust: exact;
     }
 
     .resume {
         min-height: auto;
-        padding: var(--inner-y) var(--inner-x);
-        background: var(--void) !important;
-        -webkit-box-decoration-break: clone;
-        box-decoration-break: clone;
         overflow: visible;
+        background: #fff !important;
     }
 
     .bubbles {
@@ -534,15 +535,10 @@ a {
 
     .zone,
     .footer-duo {
-        margin-left: calc(-1 * var(--inner-x));
-        margin-right: calc(-1 * var(--inner-x));
-        margin-bottom: 0;
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
         break-inside: auto;
         page-break-inside: auto;
-    }
-
-    .zone-hero {
-        margin-top: calc(-1 * var(--inner-y));
     }
 
     .bubble-card {

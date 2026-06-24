@@ -22,6 +22,13 @@ Vanilla JS (ES modules), Handlebars (`lib/render.js` Node + CDN navigateur). Pas
 
 Commit/push **uniquement sur ordre explicite**. Quand demandé : `git commit -S -m "type(scope): description"` (Conventional Commits). Pas de `--force`, `--no-verify`, amend si déjà poussé, ni modification de `git config`.
 
+**Avant tout `git commit` :**
+
+1. Afficher dans le chat le **message complet** (Conventional Commits, tel qu’il sera passé à `-m`).
+2. **Attendre une validation explicite** de l’utilisateur sur ce message (ex. « ok », « commit », « vas-y »).
+3. Lancer `git commit` **dans un tour suivant**, jamais dans le même message que la proposition.
+4. Ne pas enchaîner `git add && git commit` : `git add` d’abord, proposition du message, validation, puis `git commit` seul.
+
 ## Avant de terminer
 
 - [ ] i18n fr + en si textes UI
