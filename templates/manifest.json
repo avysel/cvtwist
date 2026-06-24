@@ -146,6 +146,13 @@
       "thumbnail": "thumbnail-swiss.webp",
       "author": "CV Generator",
       "dateFormat": "numeric"
+    },
+    {
+      "id": "tex",
+      "name": "TeX",
+      "thumbnail": "thumbnail-tex.webp",
+      "author": "CV Generator",
+      "dateFormat": "full"
     }
   ]
 }
