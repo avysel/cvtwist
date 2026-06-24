@@ -2,8 +2,12 @@
 
 :root {
   --surface: #ffffff;
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
+  --accent: #f97316;
+  --accent-hover: #ea580c;
+  --accent-on: #ffffff;
+  --accent-secondary: #84cc16;
+  --accent-secondary-hover: #65a30d;
+  --accent-warm: #fbbf24;
   --error: #dc2626;
   --border-light: #e4e7ec;
   --text-dark: #101828;
@@ -16,45 +20,47 @@
 
 :root,
 [data-theme="dark"] {
-  --bg: #0c0e12;
-  --panel: #161922;
-  --panel-elevated: #1c2029;
-  --border: #2a303c;
-  --text: #f0f2f5;
-  --muted: #949bab;
-  --editor-bg: #0a0c10;
-  --editor-text: #e4e7ec;
-  --link: #60a5fa;
+  --bg: #14100c;
+  --panel: #1e1812;
+  --panel-elevated: #262016;
+  --border: #3d3020;
+  --text: #fff8f0;
+  --muted: #a8947a;
+  --editor-bg: #0e1014;
+  --editor-text: #e4e7eb;
+  --link: #bef264;
   --error: #f87171;
   --error-bg: #450a0a;
-  --preview-canvas: #111318;
+  --preview-canvas: #14161b;
   --paper-shadow: 0 4px 24px rgb(0 0 0 / 35%), 0 0 0 1px rgb(255 255 255 / 4%);
   --backdrop: rgb(0 0 0 / 65%);
   --panel-shadow: 0 24px 48px rgb(0 0 0 / 40%);
-  --landing-gallery-bg: #0a0c10;
-  --nav-bg: rgb(22 25 34 / 88%);
-  --hero-glow: color-mix(in srgb, var(--accent) 14%, transparent);
+  --landing-gallery-bg: #18120e;
+  --nav-bg: rgb(30 24 18 / 88%);
+  --hero-glow: color-mix(in srgb, var(--accent) 22%, transparent);
+  --hero-glow-secondary: color-mix(in srgb, var(--accent-secondary) 18%, transparent);
 }
 
 [data-theme="light"] {
-  --bg: #f4f5f7;
+  --bg: #fffbf5;
   --panel: #ffffff;
   --panel-elevated: #ffffff;
-  --border: #e4e7ec;
-  --text: #101828;
-  --muted: #667085;
+  --border: #f0e0cc;
+  --text: #1a1208;
+  --muted: #7a6550;
   --editor-bg: #ffffff;
-  --editor-text: #344054;
-  --link: #2563eb;
+  --editor-text: #1a1d21;
+  --link: #65a30d;
   --error: #dc2626;
   --error-bg: #fef3f2;
-  --preview-canvas: #eaecf0;
-  --paper-shadow: 0 4px 20px rgb(16 24 40 / 8%), 0 0 0 1px rgb(16 24 40 / 6%);
-  --backdrop: rgb(16 24 40 / 45%);
-  --panel-shadow: 0 20px 40px rgb(16 24 40 / 10%);
-  --landing-gallery-bg: #eef0f3;
+  --preview-canvas: #f1f3f5;
+  --paper-shadow: 0 4px 20px rgb(26 18 8 / 8%), 0 0 0 1px rgb(26 18 8 / 6%);
+  --backdrop: rgb(26 18 8 / 45%);
+  --panel-shadow: 0 20px 40px rgb(26 18 8 / 10%);
+  --landing-gallery-bg: #fff7ed;
   --nav-bg: rgb(255 255 255 / 88%);
-  --hero-glow: color-mix(in srgb, var(--accent) 10%, transparent);
+  --hero-glow: color-mix(in srgb, var(--accent) 20%, transparent);
+  --hero-glow-secondary: color-mix(in srgb, var(--accent-secondary) 16%, transparent);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -108,9 +114,11 @@ body {
 
 .site-nav__logo {
   flex-shrink: 0;
-  width: 2rem;
-  height: 2rem;
+  width: 2.25rem;
+  height: 2.25rem;
   display: block;
+  border-radius: 0.45rem;
+  object-fit: contain;
 }
 
 .site-nav__brand-text {
@@ -210,7 +218,7 @@ body {
 .site-nav button:not(.secondary) {
   background: var(--accent);
   border-color: var(--accent);
-  color: white;
+  color: var(--accent-on);
 }
 
 .site-nav button.secondary {
@@ -337,7 +345,7 @@ body {
   height: 5px;
   margin-right: 0.45rem;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--accent-secondary);
   vertical-align: 0.1em;
 }
 
@@ -360,7 +368,8 @@ body {
 
 .landing-zone--hero {
   background:
-    radial-gradient(ellipse 90% 70% at 50% -30%, var(--hero-glow), transparent 65%),
+    radial-gradient(ellipse 75% 65% at 15% -25%, var(--hero-glow-secondary), transparent 68%),
+    radial-gradient(ellipse 85% 70% at 85% -20%, var(--hero-glow), transparent 68%),
     var(--panel);
   padding-top: 4rem;
   padding-bottom: 4rem;
@@ -555,15 +564,15 @@ button.landing-cta-btn {
 
 .landing-cta-btn--primary {
   background: var(--accent);
-  border-color: var(--accent);
-  color: white;
-  box-shadow: 0 1px 2px rgb(16 24 40 / 8%), 0 4px 14px color-mix(in srgb, var(--accent) 28%, transparent);
+  border-color: transparent;
+  color: var(--accent-on);
+  box-shadow: 0 1px 2px rgb(12 20 15 / 10%), 0 4px 18px color-mix(in srgb, var(--accent) 32%, transparent);
 }
 
 .landing-cta-btn--primary:hover {
   background: var(--accent-hover);
-  border-color: var(--accent-hover);
-  box-shadow: 0 2px 4px rgb(16 24 40 / 10%), 0 8px 20px color-mix(in srgb, var(--accent) 32%, transparent);
+  border-color: transparent;
+  box-shadow: 0 2px 4px rgb(12 20 15 / 12%), 0 8px 22px color-mix(in srgb, var(--accent) 35%, transparent);
 }
 
 .landing-cta-btn--secondary {
@@ -999,13 +1008,13 @@ body.is-resizing-panes iframe {
 .pane-btn--primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: white;
+  color: var(--accent-on);
 }
 
 .pane-btn--primary:hover {
   background: var(--accent-hover);
   border-color: var(--accent-hover);
-  color: white;
+  color: var(--accent-on);
 }
 
 .editor-loading {
@@ -1464,7 +1473,7 @@ body.confirm-dialog-open {
 .confirm-dialog__ok {
   background: var(--accent);
   border-color: var(--accent);
-  color: white;
+  color: var(--accent-on);
 }
 
 .confirm-dialog__ok:hover {

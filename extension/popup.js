@@ -40,7 +40,7 @@ async function init() {
 
   if (onProfile) {
     importBtn.disabled = false;
-    statusEl.textContent = 'Import the open LinkedIn profile into CV Generator.';
+    statusEl.textContent = 'Import the open LinkedIn profile into CV Twist.';
   } else if (!tab?.url) {
     statusEl.textContent = 'Cannot read the active tab. Reload the LinkedIn profile and try again.';
   } else {

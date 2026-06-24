@@ -274,7 +274,7 @@ export function createGenerator(Handlebars, elements, siteConfig) {
   function applyToolI18n() {
     const t = labels.tool || {};
     if (pageTitle) {
-      pageTitle.textContent = t.homePageTitle || t.pageTitle || 'CV Generator';
+      pageTitle.textContent = t.homePageTitle || t.pageTitle || 'CV Twist';
     }
     if (ui.labelTemplate) ui.labelTemplate.textContent = t.template || 'Template';
     if (loadFileBtn) {

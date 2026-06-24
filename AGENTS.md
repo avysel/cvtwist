@@ -1,4 +1,4 @@
-# CV Generator — guide agent
+# CV Twist — guide agent
 
 Générateur JSON Resume → HTML → PDF, **100 % client**. Setup, scripts, layout, build et déploiement : **[DEVELOPERS.md](DEVELOPERS.md)**. Ajouter un template : **[CREATE-TEMPLATE.md](CREATE-TEMPLATE.md)** / **[CONTRIBUTING.md](CONTRIBUTING.md)**.
 

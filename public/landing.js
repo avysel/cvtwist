@@ -83,7 +83,7 @@ export function applyLandingI18n(labels, locale, siteConfig = {}) {
     siteConfig,
     page: 'generator',
     locale,
-    title: t.homePageTitle || t.pageTitle || t.navTitle || 'CV Generator',
+    title: t.homePageTitle || t.pageTitle || t.navTitle || 'CV Twist',
     description: t.seoDescription || t.heroLeadBefore,
   });
 }

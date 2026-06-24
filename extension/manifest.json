@@ -1,14 +1,14 @@
 {
   "manifest_version": 3,
-  "name": "CV Generator: LinkedIn Import",
+  "name": "CV Twist: LinkedIn Import",
   "version": "0.1.4",
-  "description": "Import the open LinkedIn profile into CV Generator as JSON Resume. Data stays in your browser.",
+  "description": "Import the open LinkedIn profile into CV Twist as JSON Resume. Data stays in your browser.",
   "permissions": ["activeTab", "storage", "tabs", "scripting"],
   "host_permissions": [
     "https://*.linkedin.com/*",
     "http://localhost:3456/*",
     "https://avysel.github.io/*",
-    "https://avysel.github.io/cv-generator/*"
+    "https://cvtwist.com/*"
   ],
   "action": {
     "default_popup": "popup.html",
@@ -26,7 +26,7 @@
     {
       "matches": [
         "http://localhost:3456/*",
-        "https://avysel.github.io/cv-generator/*"
+        "https://cvtwist.com/*"
       ],
       "js": ["bridge.js"],
       "run_at": "document_idle"

@@ -4,154 +4,154 @@
       "id": "default",
       "name": "Default",
       "thumbnail": "thumbnail-default.webp",
-      "author": "CV Generator",
+      "author": "CV Twist",
       "dateFormat": "full"
     },
     {
       "id": "atlas",
       "name": "Atlas",
       "thumbnail": "thumbnail-atlas.webp",
-      "author": "CV Generator",
+      "author": "CV Twist",
       "dateFormat": "full"
     },
     {
       "id": "aurora",
       "name": "Aurora",
       "thumbnail": "thumbnail-aurora.webp",
-      "author": "CV Generator",
+      "author": "CV Twist",
       "dateFormat": "full"
     },
     {
       "id": "canvas",
       "name": "Canvas",
       "thumbnail": "thumbnail-canvas.webp",
-      "author": "CV Generator",
+      "author": "CV Twist",
       "dateFormat": "full"
     },
     {
       "id": "classic",
       "name": "Classic",
       "thumbnail": "thumbnail-classic.webp",
-      "author": "CV Generator",
+      "author": "CV Twist",
       "dateFormat": "full"
     },
     {
       "id": "emerald",
       "name": "Emerald",
       "thumbnail": "thumbnail-emerald.webp",
-      "author": "CV Generator",
+      "author": "CV Twist",
       "dateFormat": "numeric"
     },
     {
       "id": "folio",
       "name": "Folio",
       "thumbnail": "thumbnail-folio.webp",
-      "author": "CV Generator",
+      "author": "CV Twist",
       "dateFormat": "full"
     },
     {
       "id": "formal",
       "name": "Formal",
       "thumbnail": "thumbnail-formal.webp",
-      "author": "CV Generator",
+      "author": "CV Twist",
       "dateFormat": "numeric"
     },
     {
       "id": "gridline",
       "name": "Gridline",
       "thumbnail": "thumbnail-gridline.webp",
-      "author": "CV Generator",
+      "author": "CV Twist",
       "dateFormat": "numeric"
     },
     {
       "id": "harbor",
       "name": "Harbor",
       "thumbnail": "thumbnail-harbor.webp",
-      "author": "CV Generator",
+      "author": "CV Twist",
       "dateFormat": "full"
     },
     {
       "id": "junior",
       "name": "Junior",
       "thumbnail": "thumbnail-junior.webp",
-      "author": "CV Generator",
+      "author": "CV Twist",
       "dateFormat": "full"
     },
     {
       "id": "meridian",
       "name": "Meridian",
       "thumbnail": "thumbnail-meridian.webp",
-      "author": "CV Generator",
+      "author": "CV Twist",
       "dateFormat": "full"
     },
     {
       "id": "modern",
       "name": "Modern",
       "thumbnail": "thumbnail-modern.webp",
-      "author": "CV Generator",
+      "author": "CV Twist",
       "dateFormat": "full"
     },
     {
       "id": "mono",
       "name": "Mono",
       "thumbnail": "thumbnail-mono.webp",
-      "author": "CV Generator",
+      "author": "CV Twist",
       "dateFormat": "numeric"
     },
     {
       "id": "nova",
       "name": "Nova",
       "thumbnail": "thumbnail-nova.webp",
-      "author": "CV Generator",
+      "author": "CV Twist",
       "dateFormat": "numeric"
     },
     {
       "id": "psyche",
       "name": "Psychedelic",
       "thumbnail": "thumbnail-psyche.webp",
-      "author": "CV Generator",
+      "author": "CV Twist",
       "dateFormat": "full"
     },
     {
       "id": "sapphire",
       "name": "Sapphire",
       "thumbnail": "thumbnail-sapphire.webp",
-      "author": "CV Generator",
+      "author": "CV Twist",
       "dateFormat": "numeric"
     },
     {
       "id": "sidebar",
       "name": "Sidebar",
       "thumbnail": "thumbnail-sidebar.webp",
-      "author": "CV Generator",
+      "author": "CV Twist",
       "dateFormat": "full"
     },
     {
       "id": "slate",
       "name": "Slate",
       "thumbnail": "thumbnail-slate.webp",
-      "author": "CV Generator",
+      "author": "CV Twist",
       "dateFormat": "full"
     },
     {
       "id": "summit",
       "name": "Summit",
       "thumbnail": "thumbnail-summit.webp",
-      "author": "CV Generator",
+      "author": "CV Twist",
       "dateFormat": "full"
     },
     {
       "id": "swiss",
       "name": "Swiss",
       "thumbnail": "thumbnail-swiss.webp",
-      "author": "CV Generator",
+      "author": "CV Twist",
       "dateFormat": "numeric"
     },
     {
       "id": "tex",
       "name": "TeX",
       "thumbnail": "thumbnail-tex.webp",
-      "author": "CV Generator",
+      "author": "CV Twist",
       "dateFormat": "full"
     }
   ]

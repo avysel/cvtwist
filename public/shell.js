@@ -121,7 +121,7 @@ function renderHeader() {
     <nav class="site-nav" aria-label="Main">
       <div class="site-nav__brand">
         <a href="index.html" class="site-nav__brand-link">
-          <img src="public/favicon.svg" alt="" class="site-nav__logo" width="32" height="32" decoding="async">
+          <img src="public/logo.svg" alt="" class="site-nav__logo" width="36" height="36" decoding="async">
           <span class="site-nav__brand-text">
             <span class="site-nav__title" id="nav-title"></span>
             <span class="site-nav__tagline" id="nav-tagline"></span>

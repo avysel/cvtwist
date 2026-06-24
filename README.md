@@ -1,8 +1,8 @@
-# CV Generator
+# CV Twist
 
 Free, browser-based resume generator: enter your [JSON Resume](https://jsonresume.org/) data, pick a layout, export HTML or print to PDF. **No account, no server** — your data stays in the browser.
 
-**Live site:** [avysel.github.io/cv-generator](https://avysel.github.io/cv-generator/)
+**Live site:** [cvtwist.com](https://cvtwist.com/)
 
 ## What it does
 

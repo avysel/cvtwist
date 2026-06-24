@@ -72,7 +72,7 @@ export function applySeo({ siteConfig, page, locale, title, description }) {
   upsertLink('alternate', frUrl, 'x-default');
 
   upsertMeta('property', 'og:type', 'website');
-  upsertMeta('property', 'og:site_name', siteConfig?.title || 'CV Generator');
+  upsertMeta('property', 'og:site_name', siteConfig?.title || 'CV Twist');
   if (title) upsertMeta('property', 'og:title', title);
   if (description) upsertMeta('property', 'og:description', description);
   upsertMeta('property', 'og:url', canonical);

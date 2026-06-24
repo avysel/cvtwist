@@ -3,4 +3,4 @@
  * Must match host_permissions and content_scripts in manifest.json.
  */
 // Dev: http://localhost:3456
-const GENERATOR_URL = 'https://avysel.github.io/cv-generator';
+const GENERATOR_URL = 'https://cvtwist.com';

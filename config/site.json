@@ -1,7 +1,7 @@
 {
-  "title": "CV Generator",
-  "tagline": "JSON Resume → HTML → PDF",
-  "siteUrl": "https://avysel.github.io/cv-generator",
+  "title": "CV Twist",
+  "tagline": "Ton CV, avec un twist",
+  "siteUrl": "https://cvtwist.com",
   "defaultLocale": "fr",
   "defaultTemplate": "default",
   "exampleData": "data/example.json",
@@ -25,7 +25,7 @@
   "provenance": {
     "id": "cv-generator",
     "version": "1",
-    "generatorName": "CV Generator",
-    "watermarkLabel": "CV Generator"
+    "generatorName": "CV Twist",
+    "watermarkLabel": "CV Twist"
   }
 }
