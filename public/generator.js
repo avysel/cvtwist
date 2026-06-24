@@ -553,7 +553,7 @@ export function createGenerator(Handlebars, elements, siteConfig) {
 
   async function importResume(data, { skipConfirm = false } = {}) {
     const message = labels.tool?.importConfirm
-      || 'Import this LinkedIn profile? Your current JSON will be replaced.';
+      || 'Import this data? Your current JSON will be replaced.';
     if (!skipConfirm && !(await confirmAction(message))) return false;
     try {
       if (!data?.basics?.name) {

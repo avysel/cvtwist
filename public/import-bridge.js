@@ -1,5 +1,5 @@
 /**
- * postMessage bridge between the Chrome extension and the generator (?import=1):
+ * postMessage bridge for résumé import (?import=1):
  * receives JSON Resume data and signals readiness to the content script.
  */
 import {

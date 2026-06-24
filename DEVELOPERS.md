@@ -80,9 +80,9 @@ Commit the generated `.webp` files for faster `npm run preview` without re-runni
 | `config/site.json` | Site title, URL, links, default template |
 | `build.mjs` | Build pipeline |
 | `dist/` | **Deployable output** (generated — do not edit by hand) |
-| `extension/` | Chrome extension (LinkedIn import → `/?import=1`) |
+| `extension/` | Chrome extension (`/?import=1`) |
 
-Pages: `index.html` (generator), `create-template.html` (template guide), `faq.html`, `linkedin-import.html`. Nav via `public/shell.js`.
+Pages: `index.html` (generator), `create-template.html` (template guide), `faq.html`. Nav via `public/shell.js`.
 
 **Locale** (`public/shell.js` → `getLocale`): URL `?lang=` → `localStorage` (`cv-generator-locale`) → browser language (`navigator.languages`) → `defaultLocale` in `config/site.json`.
 

@@ -1,5 +1,5 @@
 /**
- * Shared init for static content pages (FAQ, guide, terms, LinkedIn import):
+ * Shared init for static content pages (FAQ, guide, terms):
  * shell, SEO, locale, and localized HTML rendering.
  */
 import { mountShell } from './shell.js';
@@ -10,7 +10,6 @@ import { interpolateLegal } from '../lib/legal.js';
 const PAGE_BY_BODY = {
   faq: 'faq',
   guide: 'guide',
-  linkedin: 'linkedin',
   terms: 'terms',
 };
 

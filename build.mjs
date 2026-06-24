@@ -17,7 +17,6 @@ const COPY_FILES = [
   'create-template.html',
   'faq.html',
   'terms.html',
-  'linkedin-import.html',
 ];
 
 const PUBLIC_DATA_FILES = ['example.json'];

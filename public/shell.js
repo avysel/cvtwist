@@ -34,7 +34,6 @@ export function getLocale(defaultLocale = 'fr') {
 const PAGE_IDS = {
   'index.html': 'generator',
   'app.html': 'generator',
-  'linkedin-import.html': 'linkedin',
   'create-template.html': 'guide',
   'faq.html': 'faq',
   'terms.html': 'terms',
@@ -50,7 +49,6 @@ export function getCurrentPage() {
   const lower = segment.toLowerCase();
   if (lower === 'index.html' || lower === 'index') return 'generator';
   if (lower === 'app.html' || lower === 'app') return 'generator';
-  if (lower.includes('linkedin-import')) return 'linkedin';
   if (lower.includes('create-template')) return 'guide';
   if (lower.includes('faq')) return 'faq';
   if (lower.includes('terms')) return 'terms';

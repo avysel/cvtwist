@@ -6,7 +6,6 @@ const PAGE_PATHS = {
   generator: '',
   faq: 'faq.html',
   guide: 'create-template.html',
-  linkedin: 'linkedin-import.html',
   terms: 'terms.html',
 };
 
