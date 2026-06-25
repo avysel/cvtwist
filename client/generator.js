@@ -625,14 +625,19 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     try {
       templates = await loadTemplateCatalog();
       if (!templates.length) throw new Error('No templates found');
+      const urlTemplateId = getTemplateIdFromUrl();
       const initialTemplateId = resolveTemplateId(
         templates,
-        getTemplateIdFromUrl(),
+        urlTemplateId,
         siteConfig.defaultTemplate,
       );
       populateTemplateSelect(initialTemplateId);
       templateSelect.value = initialTemplateId;
-      syncTemplateUrl(initialTemplateId);
+      if (urlTemplateId && getTemplate(templates, urlTemplateId)) {
+        syncTemplateUrl(initialTemplateId);
+      } else if (urlTemplateId) {
+        syncTemplateUrl(null);
+      }
       await loadLabels(initialLocale, prefetchedLabels);
       await ensureTemplate(templateSelect.value);
       applyEditorModeView();
