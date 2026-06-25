@@ -34,6 +34,17 @@ npm run build
 npm run preview
 ```
 
+→ [http://localhost:3456/](http://localhost:3456/)
+
+For a stricter prod-like check (static files only, no Vite middleware):
+
+```bash
+npm run build
+npx serve dist -p 3456
+```
+
+→ [http://localhost:3456/](http://localhost:3456/) — same port; closer to what GitHub Pages serves.
+
 ### Typical workflow
 
 1. Edit `client/`, `templates/`, `i18n/`, `index.html`, etc.
