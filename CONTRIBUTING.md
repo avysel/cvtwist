@@ -15,7 +15,7 @@ Local setup, scripts, and deployment: [DEVELOPERS.md](DEVELOPERS.md).
 ## Submitting changes
 
 1. Fork the repo and create a branch from `main`.
-2. Develop and test with `npm run preview` (never `file://`).
+2. Develop and test with `npm run dev` (never `file://`).
 3. Ensure `npm run build` passes.
 4. Open a **pull request** to `main` with a clear description (what / why / how to test).
 
@@ -56,7 +56,7 @@ In short:
 
 - **Vanilla JS** (ES modules), Handlebars — no React/Vue/bundler without prior agreement.
 - Shared client/Node logic → `lib/helpers.js`.
-- Destructive confirmations → `public/confirm-dialog.js`.
+- Destructive confirmations → `client/confirm-dialog.js`.
 - Minimal scope: follow existing patterns in the files you touch.
 
 ## What we usually decline

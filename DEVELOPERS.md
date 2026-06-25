@@ -18,18 +18,25 @@ npm install
 ## Local development
 
 ```bash
-npm run preview
+npm run dev
 ```
 
 → [http://localhost:3456/](http://localhost:3456/)
 
-**Do not open via `file://`** — ES modules and `fetch` are blocked. Always use the preview server.
+**Do not open via `file://`** — ES modules and `fetch` are blocked. Always use the dev server.
 
-The script regenerates `data/manifest.json`, then serves the repo root (not `dist/`).
+[Vite](https://vite.dev/) serves the repo with hot reload. Shared `<head>` fragments (analytics, theme bootstrap, SEO) are injected at dev and build time via `lib/vite-page-head-plugin.mjs` (same output as production).
+
+To test the production build locally:
+
+```bash
+npm run build
+npm run preview
+```
 
 ### Typical workflow
 
-1. Edit `public/`, `templates/`, `i18n/`, `index.html`, etc.
+1. Edit `client/`, `templates/`, `i18n/`, `index.html`, etc.
 2. Test on the generator (`/`) and other pages (`/faq.html`, `/create-template.html`, …).
 3. New or changed UI copy → key in **both** `i18n/fr.json` and `i18n/en.json` (`tool.*`).
 4. Before merging: run `npm run build` to verify the build passes.
@@ -38,8 +45,9 @@ The script regenerates `data/manifest.json`, then serves the repo root (not `dis
 
 | Command | Purpose |
 |---------|---------|
-| `npm run preview` | Local dev (port **3456**) |
+| `npm run dev` | Local dev server (port **3456**, HMR) |
 | `npm run build` | Full build → `dist/` |
+| `npm run preview` | Serve `dist/` after build (port **3456**) |
 | `npm run thumbnails` | Regenerate `templates/*/thumbnail-{id}.webp` only |
 
 ### `npm run build`
@@ -49,9 +57,9 @@ Run by `build.mjs`:
 1. Regenerates `data/manifest.json`
 2. Generates gallery thumbnails (Puppeteer + Sharp) in each `templates/{id}/` folder
 3. Regenerates `templates/manifest.json`
-4. Copies static assets to `dist/` (`i18n/`, `templates/`, `public/`, HTML pages, `config/`, …)
-5. Publishes only **`example.json`** under `dist/data/` (no personal JSON)
-6. Generates SEO files (`sitemap.xml`, etc.)
+4. Runs **Vite build** → `dist/` (HTML, bundled JS/CSS, static copies)
+5. Writes `dist/data/manifest.json` (lists **`example.json`** only — no personal JSON)
+6. Generates SEO files (`robots.txt`, `sitemap.xml`) via `lib/seo.mjs`
 
 **Deploy `dist/` only** — never the repo root.
 
@@ -65,26 +73,40 @@ Locally, `npm install` downloads Chromium via Puppeteer. If needed:
 npm run thumbnails
 ```
 
-Commit the generated `.webp` files for faster `npm run preview` without re-running Puppeteer every time.
+Commit the generated `.webp` files for faster `npm run dev` without re-running Puppeteer every time.
 
 ## Project layout
 
 | Path | Role |
 |------|------|
-| `public/generator.js` | Generator logic (client) |
-| `public/form-editor.js`, `lib/resume-form.js` | Form editor |
-| `public/shell.js`, `public/landing.js` | Nav, hero, fullscreen focus mode |
+| `client/` | Site UI: JS, CSS, SVG (bundled by Vite at build; served as-is in dev) |
+| `client/generator.js` | Generator logic (client) |
+| `client/form-editor.js`, `lib/resume-form.js` | Form editor |
+| `client/shell.js`, `client/landing.js` | Nav, footer, locale, theme toggle (runtime `<body>` chrome) |
+| `lib/` | Shared logic imported by client code and Node build scripts |
+| `lib/page-head.mjs` | `<head>` transform (gtag, theme, SEO tags) |
+| `lib/vite-page-head-plugin.mjs` | Vite plugin wrapping `processHtmlHead` |
 | `lib/render.js`, `lib/helpers.js` | Handlebars rendering (Node + browser) |
 | `templates/{id}/` | `template.hbs`, `styles.css`, `manifest.json` (required — [schema](CREATE-TEMPLATE.md#4-add-manifestjson)) |
 | `i18n/` | UI labels + CV section labels (`fr`, `en`) |
 | `config/site.json` | Site title, URL, links, default template |
-| `build.mjs` | Build pipeline |
+| `vite.config.mjs` | Vite MPA config (dev + build) |
+| `build.mjs` | Prebuild (manifests, thumbnails) + Vite + postbuild (SEO) |
 | `dist/` | **Deployable output** (generated — do not edit by hand) |
 | `extension/` | Chrome extension (`/?import=1`) |
 
-Pages: `index.html` (generator), `create-template.html` (template guide), `faq.html`. Nav via `public/shell.js`.
+Pages: `index.html` (generator), `create-template.html` (template guide), `faq.html`. Nav via `client/shell.js`.
 
-**Locale** (`public/shell.js` → `getLocale`): URL `?lang=` → `localStorage` (`cv-generator-locale`) → browser language (`navigator.languages`) → `defaultLocale` in `config/site.json`.
+### HTML pages: `<head>` vs shell
+
+Source HTML files keep page-specific metadata (title, description, stylesheets) and two markers:
+
+- `<!-- cv-common-head -->` — replaced at dev/build with gtag (from `config/site.json` → `googleAnalyticsId`) and the theme inline script
+- `<!-- cv-seo-head -->` — replaced with canonical, hreflang, and `og:url` (requires `siteUrl` in config)
+
+Do **not** duplicate gtag or SEO tags in source HTML. Runtime navigation, footer, and locale switching stay in `client/shell.js`; external links (e.g. GitHub repo) use `config/site.json` → `links.source` with no hardcoded fallback.
+
+**Locale** (`client/shell.js` → `getLocale`): URL `?lang=` → `localStorage` (`cv-generator-locale`) → browser language (`navigator.languages`) → `defaultLocale` in `config/site.json`.
 
 **localStorage** (do not rename without a migration plan): `cv-generator-draft`, `cv-generator-editor-mode`, `cv-generator-locale`, `cv-generator-theme`, `cv-generator-pane-split`.
 

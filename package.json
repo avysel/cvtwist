@@ -5,15 +5,18 @@
   "license": "BUSL-1.1",
   "type": "module",
   "scripts": {
+    "dev": "vite",
     "build": "node build.mjs",
-    "thumbnails": "node scripts/generate-thumbnails.mjs",
-    "preview": "node scripts/generate-manifest.mjs && npx --yes serve . -p 3456 -c serve.json"
+    "preview": "vite preview",
+    "thumbnails": "node scripts/generate-thumbnails.mjs"
   },
   "dependencies": {
     "handlebars": "^4.7.8"
   },
   "devDependencies": {
-    "puppeteer": "^24.10.0",
-    "sharp": "^0.34.2"
+    "puppeteer": "^25.2.1",
+    "sharp": "^0.35.2",
+    "vite": "^8.1.0",
+    "vite-plugin-static-copy": "^4.1.1"
   }
 }

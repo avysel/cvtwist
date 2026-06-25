@@ -1,7 +1,7 @@
 {
   "tool": {
     "pageTitle": "Éditeur · CV Twist",
-    "homePageTitle": "CV Twist · JSON Resume → PDF",
+    "homePageTitle": "CV Twist, CV PDF gratuit, compatible JSON Resume",
     "seoDescription": "CV Twist — générateur de CV gratuit au format JSON Resume. Templates, aperçu en direct, export PDF — sans compte, données 100 % locales.",
     "navTitle": "CV Twist",
     "navTagline": "Ton CV, avec un twist",
@@ -87,7 +87,7 @@
     "popupBlocked": "Popup bloquée. Autorisez les popups pour imprimer.",
     "invalidJson": "JSON invalide",
     "missingBasics": "Le JSON Resume doit contenir un objet \"basics\".",
-    "fileProtocolWarningHtml": "<strong>Indisponible via file://</strong> Lancez un serveur local&nbsp;: <code>cd cvtwist && npm run preview</code>, puis ouvrez <a href=\"http://localhost:3456/\">http://localhost:3456/</a>.",
+    "fileProtocolWarningHtml": "<strong>Indisponible via file://</strong> Lancez un serveur local&nbsp;: <code>cd cvtwist && npm run dev</code>, puis ouvrez <a href=\"http://localhost:3456/\">http://localhost:3456/</a>.",
     "editorModeGroupLabel": "Mode d'édition",
     "formModeForm": "Formulaire",
     "formModeJson": "JSON",

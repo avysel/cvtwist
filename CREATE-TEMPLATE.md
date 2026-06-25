@@ -2,7 +2,7 @@
 
 A template is an HTML + CSS layout that turns [JSON Resume](https://jsonresume.org/schema) into a printable CV. This guide explains how to add one to the generator.
 
-> On the deployed site: [create-template.html](create-template.html), or `npm run preview` then `/create-template.html`.
+> On the deployed site: [create-template.html](create-template.html), or `npm run dev` then `/create-template.html`.
 
 ## In brief
 
@@ -63,11 +63,11 @@ The gallery thumbnail file is always `thumbnail-{id}.webp` (derived from the fol
 
 ### 5. Gallery thumbnail
 
-`npm run build` (or `npm run thumbnails`) generates `thumbnail-{id}.webp` for each template using the shared sample CV (`data/example.json`). WebP, A4 ratio, 280 px wide. Commit thumbnails for fast `npm run preview`; regenerate after changing the template layout or sample data.
+`npm run build` (or `npm run thumbnails`) generates `thumbnail-{id}.webp` for each template using the shared sample CV (`data/example.json`). WebP, A4 ratio, 280 px wide. Commit thumbnails for fast `npm run dev`; regenerate after changing the template layout or sample data.
 
 ### 6. Test
 
-Run `npm run preview` (never `file://`), open the generator, pick your template, check the preview and **Print / PDF**. Complete the [readability checklist](#readability-checklist) with a **long CV** (several pages), not only the short sample.
+Run `npm run dev` (never `file://`), open the generator, pick your template, check the preview and **Print / PDF**. Complete the [readability checklist](#readability-checklist) with a **long CV** (several pages), not only the short sample.
 
 ### 7. Publish
 

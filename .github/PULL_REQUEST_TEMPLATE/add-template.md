@@ -41,7 +41,7 @@ Do **not** edit `templates/manifest.json` at the repo root — it is regenerated
 
 ## Test plan
 
-1. `npm run preview`
+1. `npm run dev`
 2. Open the generator and select **{Template name}**
 3. Verify preview with sample data (`data/example.json`)
 4. Export HTML and use **Print / PDF** — check page breaks and typography

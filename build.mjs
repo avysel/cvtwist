@@ -1,58 +1,32 @@
-import { writeFile, mkdir, cp, rm, readFile } from 'node:fs/promises';
+import { writeFile, mkdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { build as viteBuild } from 'vite';
 import { generateDataManifest } from './lib/manifest.mjs';
 import { generateTemplateThumbnails } from './lib/generate-thumbnails.mjs';
 import { generateTemplateManifest } from './lib/template-manifest.mjs';
 import { generateSeoFiles } from './lib/seo.mjs';
-import { injectAnalyticsIntoHtml } from './lib/analytics.mjs';
 
-const __dirname = dirname(fileURLToPath(import.meta.url));
+const rootDir = dirname(fileURLToPath(import.meta.url));
 
-const COPY_DIRS = ['i18n', 'templates', 'lib', 'public', 'config'];
-const COPY_FILES = [
-  'index.html',
-  'app.html',
-  'preview.html',
-  'create-template.html',
-  'faq.html',
-  'terms.html',
-];
-
-const PUBLIC_DATA_FILES = ['example.json'];
-
-async function copyStaticSite(distDir) {
-  for (const dir of COPY_DIRS) {
-    await cp(join(__dirname, dir), join(distDir, dir), { recursive: true });
-  }
-  const publicDataDir = join(distDir, 'data');
-  await mkdir(publicDataDir, { recursive: true });
-  for (const name of PUBLIC_DATA_FILES) {
-    await cp(join(__dirname, 'data', name), join(publicDataDir, name));
-  }
+async function writePublicDataManifest(distDir) {
+  const dataDir = join(distDir, 'data');
+  await mkdir(dataDir, { recursive: true });
   await writeFile(
-    join(publicDataDir, 'manifest.json'),
-    `${JSON.stringify({ files: PUBLIC_DATA_FILES.map((n) => `data/${n}`) }, null, 2)}\n`,
+    join(dataDir, 'manifest.json'),
+    `${JSON.stringify({ files: ['data/example.json'] }, null, 2)}\n`,
     'utf8',
   );
-  for (const file of COPY_FILES) {
-    await cp(join(__dirname, file), join(distDir, file));
-  }
 }
 
 async function main() {
-  await generateDataManifest(__dirname);
-  await generateTemplateThumbnails(__dirname);
-  await generateTemplateManifest(__dirname);
-  const distDir = join(__dirname, 'dist');
-  await rm(distDir, { recursive: true, force: true });
-  await mkdir(distDir, { recursive: true });
-  await copyStaticSite(distDir);
-  const siteConfig = JSON.parse(
-    await readFile(join(__dirname, 'config/site.json'), 'utf8'),
-  );
-  await injectAnalyticsIntoHtml(distDir, siteConfig);
-  await generateSeoFiles(__dirname, distDir);
+  await generateDataManifest(rootDir);
+  await generateTemplateThumbnails(rootDir);
+  await generateTemplateManifest(rootDir);
+  await viteBuild({ configFile: join(rootDir, 'vite.config.mjs') });
+  const distDir = join(rootDir, 'dist');
+  await writePublicDataManifest(distDir);
+  await generateSeoFiles(rootDir, distDir);
   console.log('✓ static site → dist/');
 }
 
