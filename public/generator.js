@@ -17,6 +17,7 @@ import { createFormEditor } from './form-editor.js';
 import { initPaneMenus } from './pane-menu.js';
 import { attachJsonLineNumbers } from './json-line-numbers.js';
 import { setTooltip } from './tooltip.js';
+import { loadLocaleLabels } from './i18n.js';
 import { IMPORT_URL_PARAM } from '../lib/import.js';
 import {
   TEMPLATE_CSS,
@@ -82,6 +83,9 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     previewScrollEl,
     previewLoadingEl,
     previewLoadingLabel,
+    appLoadingEl,
+    appLoadingLabel,
+    generatorMainEl,
     errorEl,
     loadFileBtn,
     jsonFileInput,
@@ -101,6 +105,7 @@ export function createGenerator(Handlebars, elements, siteConfig) {
   let locale = siteConfig.defaultLocale;
   let templates = [];
   let templateLoadGen = 0;
+  let loadedTemplateId = null;
   let compiledTemplate = null;
   let compiledTexExport = null;
   let styles = '';
@@ -174,6 +179,20 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     return labels.tool?.templateLoading || labels.tool?.editorLoading || 'Loading…';
   }
 
+  function setAppLoading(active) {
+    if (!appLoadingEl) return;
+    appLoadingEl.hidden = !active;
+    appLoadingEl.setAttribute('aria-hidden', active ? 'false' : 'true');
+    if (appLoadingLabel) {
+      appLoadingLabel.textContent = labels.tool?.appLoading
+        || labels.tool?.editorLoading
+        || 'Loading…';
+    }
+    if (generatorMainEl) {
+      generatorMainEl.setAttribute('aria-busy', active ? 'true' : 'false');
+    }
+  }
+
   function setEditorLoading(active) {
     if (!editorLoadingEl) return;
     editorLoadingEl.hidden = !active;
@@ -235,11 +254,11 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     }
   }
 
-  async function setEditorMode(mode, { force } = {}) {
+  async function setEditorMode(mode, { force, quiet } = {}) {
     if (!force && mode === editorMode) return true;
     const t = labels.tool || {};
 
-    return runWithEditorLoading(() => {
+    const work = () => {
       if (mode === 'form') {
         try {
           formEditor.setResume(normalizeResume(parseResumeJson(jsonInput.value)));
@@ -260,7 +279,9 @@ export function createGenerator(Handlebars, elements, siteConfig) {
       clearError();
       render();
       return true;
-    });
+    };
+
+    return quiet ? work() : runWithEditorLoading(work);
   }
 
   function applyResumeToEditors(data) {
@@ -348,6 +369,11 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     if (editorLoadingEl && !editorLoadingEl.hidden && editorLoadingLabel) {
       editorLoadingLabel.textContent = editorLoadingMessage();
     }
+    if (appLoadingEl && !appLoadingEl.hidden && appLoadingLabel) {
+      appLoadingLabel.textContent = labels.tool?.appLoading
+        || labels.tool?.editorLoading
+        || 'Loading…';
+    }
     const editorModeToggle = document.querySelector('.editor-mode-toggle');
     if (editorModeToggle) {
       editorModeToggle.setAttribute('aria-label', t.editorModeGroupLabel || 'Editor mode');
@@ -375,26 +401,32 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     });
   }
 
-  async function loadLabels(newLocale) {
+  async function loadLabels(newLocale, prefetched) {
     locale = newLocale;
-    const res = await fetch(`i18n/${locale}.json`);
-    if (!res.ok) throw new Error(`Locale not found: ${locale}`);
-    labels = await res.json();
+    labels = prefetched ?? await loadLocaleLabels(locale);
     applyToolI18n();
     return labels;
   }
 
-  async function setLocale(newLocale) {
-    await loadLabels(newLocale);
+  async function setLocale(newLocale, prefetched) {
+    await loadLabels(newLocale, prefetched);
     render();
   }
 
   async function ensureTemplate(templateId) {
+    if (loadedTemplateId === templateId && compiledTemplate) return;
     const def = getTemplate(templates, templateId);
     const assets = await loadTemplateAssets(templateId, templates);
     templateOptions = { dateFormat: def?.dateFormat || 'full' };
     styles = assets.styles;
     compiledTemplate = Handlebars.compile(assets.source);
+    loadedTemplateId = templateId;
+  }
+
+  async function ensureTexExport() {
+    if (compiledTexExport) return compiledTexExport;
+    compiledTexExport = await loadTexExportTemplate(Handlebars);
+    return compiledTexExport;
   }
 
   let previewResizeGen = 0;
@@ -539,15 +571,17 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     }
   }
 
-  async function loadExample() {
+  async function loadExample({ withEditorSpinner = true } = {}) {
     const examplePath = siteConfig.exampleData || 'data/example.json';
     const res = await fetch(examplePath);
     if (!res.ok) throw new Error(`Example not found: ${examplePath}`);
     const resume = await res.json();
-    await runWithEditorLoading(() => {
-      applyResumeToEditors(resume);
-    });
-    await ensureTemplate(templateSelect.value);
+    const apply = () => applyResumeToEditors(resume);
+    if (withEditorSpinner) {
+      await runWithEditorLoading(apply);
+    } else {
+      apply();
+    }
     render();
   }
 
@@ -586,44 +620,46 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     setEditorMode('json').catch((e) => showError(e.message));
   });
 
-  async function init(initialLocale) {
-    templates = await loadTemplateCatalog();
-    if (!templates.length) throw new Error('No templates found');
-    const initialTemplateId = resolveTemplateId(
-      templates,
-      getTemplateIdFromUrl(),
-      siteConfig.defaultTemplate,
-    );
-    populateTemplateSelect(initialTemplateId);
-    templateSelect.value = initialTemplateId;
-    syncTemplateUrl(initialTemplateId);
-    await loadLabels(initialLocale);
-    compiledTexExport = await loadTexExportTemplate(Handlebars);
-    await ensureTemplate(templateSelect.value);
-    applyEditorModeView();
+  async function init(initialLocale, { labels: prefetchedLabels } = {}) {
+    setAppLoading(true);
+    try {
+      templates = await loadTemplateCatalog();
+      if (!templates.length) throw new Error('No templates found');
+      const initialTemplateId = resolveTemplateId(
+        templates,
+        getTemplateIdFromUrl(),
+        siteConfig.defaultTemplate,
+      );
+      populateTemplateSelect(initialTemplateId);
+      templateSelect.value = initialTemplateId;
+      syncTemplateUrl(initialTemplateId);
+      await loadLabels(initialLocale, prefetchedLabels);
+      await ensureTemplate(templateSelect.value);
+      applyEditorModeView();
 
-    const pendingImport = new URLSearchParams(location.search).get(IMPORT_URL_PARAM) === '1';
-    if (pendingImport) {
-      return;
-    }
+      const pendingImport = new URLSearchParams(location.search).get(IMPORT_URL_PARAM) === '1';
+      if (pendingImport) {
+        return;
+      }
 
-    const draft = localStorage.getItem(DRAFT_KEY);
-    if (draft) {
-      await runWithEditorLoading(() => {
+      const draft = localStorage.getItem(DRAFT_KEY);
+      if (draft) {
         setJsonInput(draft);
-      });
-      if (editorMode === 'form') {
-        if (!(await setEditorMode('form', { force: true }))) {
-          await setEditorMode('json', { force: true });
+        if (editorMode === 'form') {
+          if (!(await setEditorMode('form', { force: true, quiet: true }))) {
+            await setEditorMode('json', { force: true, quiet: true });
+          }
+        } else {
+          render();
         }
       } else {
-        render();
+        await loadExample({ withEditorSpinner: false });
+        if (editorMode === 'form') {
+          await setEditorMode('form', { force: true, quiet: true });
+        }
       }
-    } else {
-      await loadExample();
-      if (editorMode === 'form') {
-        await setEditorMode('form', { force: true });
-      }
+    } finally {
+      setAppLoading(false);
     }
   }
 
@@ -756,14 +792,14 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     }
   });
 
-  downloadTexBtn?.addEventListener('click', () => {
-    if (!compiledTexExport) return;
+  downloadTexBtn?.addEventListener('click', async () => {
     clearError();
     try {
+      const compileTex = await ensureTexExport();
       const resume = getResumeData();
       const slug = resumeSlug(resume.basics?.name);
       const context = buildRenderContext(resume, locale, labels, '', { dateFormat: 'full' });
-      downloadTexFile(compiledTexExport(context), `${slug}-cv.tex`);
+      downloadTexFile(compileTex(context), `${slug}-cv.tex`);
     } catch (error) {
       showError(translateError(error));
     }

@@ -93,6 +93,7 @@
     "formModeForm": "Form",
     "formModeJson": "JSON",
     "editorLoading": "Loading…",
+    "appLoading": "Loading editor…",
     "templateLoading": "Switching template…",
     "formSwitchError": "Invalid JSON: fix the JSON before switching to form view.",
     "form": {

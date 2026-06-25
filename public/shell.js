@@ -4,6 +4,7 @@
  */
 import { initTheme, toggleTheme } from './theme.js';
 import { setTooltip } from './tooltip.js';
+import { loadLocaleLabels } from './i18n.js';
 import { LOCALES, TEMPLATE_URL_PARAM } from '../lib/templates.js';
 
 const LOCALE_KEY = 'cv-generator-locale';
@@ -235,7 +236,7 @@ function applyShellI18n(tool, siteConfig, locale) {
   updateThemeToggle(themeToggleBtn, tool);
 }
 
-export async function mountShell({ siteConfig, onLocaleChange }) {
+export async function mountShell({ siteConfig, onLocaleChange, initialLabels } = {}) {
   initTheme();
 
   const page = getCurrentPage();
@@ -255,10 +256,8 @@ export async function mountShell({ siteConfig, onLocaleChange }) {
 
   let toolLabels = {};
 
-  async function loadShellI18n(newLocale) {
-    const res = await fetch(`i18n/${newLocale}.json`);
-    if (!res.ok) throw new Error(`Locale not found: ${newLocale}`);
-    const labels = await res.json();
+  async function loadShellI18n(newLocale, prefetched) {
+    const labels = prefetched ?? await loadLocaleLabels(newLocale);
     toolLabels = labels.tool || {};
     document.documentElement.lang = newLocale;
     localStorage.setItem(LOCALE_KEY, newLocale);
@@ -286,7 +285,7 @@ export async function mountShell({ siteConfig, onLocaleChange }) {
     updateThemeToggle(themeToggleBtn, toolLabels);
   });
 
-  await loadShellI18n(locale);
+  await loadShellI18n(locale, initialLabels);
 
   return {
     page,

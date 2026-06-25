@@ -92,6 +92,7 @@
     "formModeForm": "Formulaire",
     "formModeJson": "JSON",
     "editorLoading": "Chargement…",
+    "appLoading": "Chargement de l'éditeur…",
     "templateLoading": "Changement de template…",
     "formSwitchError": "JSON invalide : corrigez le JSON avant de passer en formulaire.",
     "form": {

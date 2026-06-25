@@ -70,6 +70,10 @@
 
     <div class="generator-app" id="app">
         <main class="generator-main">
+        <div id="app-loading" class="app-loading" hidden aria-hidden="true" aria-live="polite">
+            <span class="editor-loading__spinner" aria-hidden="true"></span>
+            <span class="editor-loading__label" id="app-loading-label">Loading…</span>
+        </div>
         <div class="editor-pane">
             <div class="pane-header pane-header--editor">
                 <div class="pane-header__start">
@@ -172,20 +176,38 @@
         if (location.protocol === 'file:') {
             // blocked on file://
         } else {
-            const { mountShell } = await import('./public/shell.js');
-            const { loadSiteConfig, createGenerator } = await import('./public/generator.js');
-            const { setupImportBridge, signalImportReady } = await import('./public/import-bridge.js');
-            const { applyLandingI18n, initPageChrome } = await import('./public/landing.js');
-            const { initPaneSplitter } = await import('./public/pane-splitter.js');
-            const { initTemplateGallery } = await import('./public/template-gallery.js');
-            const { loadTemplateCatalog } = await import('./lib/templates.js');
+            const [
+                { mountShell, getLocale },
+                { loadSiteConfig, createGenerator },
+                { setupImportBridge, signalImportReady },
+                { applyLandingI18n, initPageChrome },
+                { initPaneSplitter },
+                { initTemplateGallery },
+                { loadTemplateCatalog },
+                { loadLocaleLabels },
+            ] = await Promise.all([
+                import('./public/shell.js'),
+                import('./public/generator.js'),
+                import('./public/import-bridge.js'),
+                import('./public/landing.js'),
+                import('./public/pane-splitter.js'),
+                import('./public/template-gallery.js'),
+                import('./lib/templates.js'),
+                import('./public/i18n.js'),
+            ]);
+
             const siteConfig = await loadSiteConfig();
-            const templatesCatalogPromise = loadTemplateCatalog();
+            const locale = getLocale(siteConfig.defaultLocale);
+            const [labels, templatesCatalog] = await Promise.all([
+                loadLocaleLabels(locale),
+                loadTemplateCatalog(),
+            ]);
 
             const pageChrome = initPageChrome();
 
+            const generatorMain = document.querySelector('.generator-main');
             const paneSplitter = initPaneSplitter(
-                document.querySelector('.generator-main'),
+                generatorMain,
                 document.getElementById('pane-splitter'),
             );
 
@@ -205,6 +227,9 @@
                 previewScrollEl: document.getElementById('preview-scroll'),
                 previewLoadingEl: document.getElementById('preview-loading'),
                 previewLoadingLabel: document.getElementById('preview-loading-label'),
+                appLoadingEl: document.getElementById('app-loading'),
+                appLoadingLabel: document.getElementById('app-loading-label'),
+                generatorMainEl: generatorMain,
                 errorEl: document.getElementById('error'),
                 loadFileBtn: document.getElementById('load-file'),
                 jsonFileInput: document.getElementById('json-file-input'),
@@ -225,48 +250,45 @@
             }, siteConfig);
 
             let templateGallery;
-            let landingLabels = null;
 
-            async function applyLanding(locale) {
-                const res = await fetch(`i18n/${locale}.json`);
-                if (!res.ok) throw new Error(`Locale not found: ${locale}`);
-                landingLabels = await res.json();
-                applyLandingI18n(landingLabels, locale, siteConfig);
-                paneSplitter?.setLabels(landingLabels.tool || {});
-                templateGallery?.updateLocale(locale, landingLabels);
+            function applyLanding(localeId, localeLabels) {
+                applyLandingI18n(localeLabels, localeId, siteConfig);
+                paneSplitter?.setLabels(localeLabels.tool || {});
+                templateGallery?.updateLocale(localeId, localeLabels);
             }
 
             const shell = await mountShell({
                 siteConfig,
-                onLocaleChange: async (locale) => {
-                    await generator.setLocale(locale);
-                    await applyLanding(locale);
+                initialLabels: labels,
+                onLocaleChange: async (nextLocale) => {
+                    const nextLabels = await loadLocaleLabels(nextLocale);
+                    await generator.setLocale(nextLocale, nextLabels);
+                    applyLanding(nextLocale, nextLabels);
                 },
             });
 
             setupImportBridge(generator);
 
-            await applyLanding(shell.locale);
+            applyLanding(shell.locale, labels);
 
             templateGallery = initTemplateGallery({
                 rootEl: document.getElementById('hero-template-gallery'),
-                labels: landingLabels,
-                templatesPromise: templatesCatalogPromise,
+                labels,
+                templatesPromise: Promise.resolve(templatesCatalog),
                 onSelectTemplate: async (templateId) => {
                     const ok = await generator.selectTemplate(templateId);
                     if (ok) pageChrome.enterAppFocus();
                 },
             });
 
-            generator.init(shell.locale)
-                .then(() => {
-                    paneSplitter?.refreshLayout();
-                    signalImportReady();
-                })
-                .catch((error) => {
-                    document.getElementById('error').textContent = error.message;
-                    document.getElementById('error').classList.add('visible');
-                });
+            try {
+                await generator.init(shell.locale, { labels });
+                paneSplitter?.refreshLayout();
+                signalImportReady();
+            } catch (error) {
+                document.getElementById('error').textContent = error.message;
+                document.getElementById('error').classList.add('visible');
+            }
         }
     </script>
 </body>

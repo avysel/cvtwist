@@ -642,11 +642,29 @@ body.app-focus .app-focus-toggle {
 }
 
 .generator-main {
+  position: relative;
   flex: 1;
   display: grid;
   grid-template-columns: var(--editor-pane-width, 38%) 6px minmax(0, 1fr);
   grid-template-rows: minmax(0, 1fr);
   min-height: 0;
+}
+
+.app-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  pointer-events: none;
+}
+
+.app-loading[hidden] {
+  display: none;
 }
 
 .pane-splitter {
