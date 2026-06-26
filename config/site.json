@@ -12,16 +12,6 @@
     "source": "https://github.com/avysel/cvtwist"
   },
   "googleAnalyticsId": "G-JYDM9BJ8ZP",
-  "legal": {
-    "publisher": "avysel",
-    "contactUrl": "https://github.com/avysel/cvtwist/issues",
-    "lastUpdated": "2026-06-16",
-    "hosting": {
-      "name": "GitHub Pages",
-      "company": "GitHub, Inc.",
-      "address": "88 Colin P. Kelly Jr. St, San Francisco, CA 94107, États-Unis"
-    }
-  },
   "provenance": {
     "id": "cv-generator",
     "version": "1",

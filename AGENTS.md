@@ -1,4 +1,4 @@
-# CV Twist — guide agent
+# CV Twist: guide agent
 
 Générateur JSON Resume → HTML → PDF, **100 % client**. Setup, scripts, layout, build et déploiement : **[DEVELOPERS.md](DEVELOPERS.md)**. Ajouter un template : **[CREATE-TEMPLATE.md](CREATE-TEMPLATE.md)** / **[CONTRIBUTING.md](CONTRIBUTING.md)**.
 
@@ -8,7 +8,7 @@ Vanilla JS (ES modules), Handlebars (`lib/render.js` Node + CDN navigateur). **V
 
 ## Conventions code
 
-1. **Scope minimal** — patterns existants (modules ES, imports relatifs).
+1. **Scope minimal** : patterns existants (modules ES, imports relatifs).
 2. **UI visible** → clé dans `i18n/fr.json` **et** `i18n/en.json` (`tool.*`).
 3. **Confirmations destructives** → `client/confirm-dialog.js`, pas `window.confirm()`.
 4. **Nouveau template** → `templates/{id}/` uniquement ; ne pas éditer `templates/manifest.json` (régénéré au build). Lisibilité écran + print multi-pages : [CREATE-TEMPLATE.md § Readability and print rules](CREATE-TEMPLATE.md#readability-and-print-rules).
@@ -17,7 +17,7 @@ Vanilla JS (ES modules), Handlebars (`lib/render.js` Node + CDN navigateur). **V
 7. **Hero / mode focus** → `client/landing.js` ; plein écran via CTA ou `#app`.
 8. **`<head>` commun** → analytics, theme inline, canonical/hreflang via `lib/vite-page-head-plugin.mjs` ; pas de gtag en dur dans les HTML sources. Shell (`client/shell.js`) = chrome `<body>` uniquement.
 
-**localStorage** — ne pas renommer sans migration : `cv-generator-draft`, `cv-generator-editor-mode` (`json`|`form`), `cv-generator-locale`, `cv-generator-theme`, `cv-generator-pane-split`. Détail : [DEVELOPERS.md](DEVELOPERS.md#project-layout).
+**localStorage** : ne pas renommer sans migration (`cv-generator-draft`, `cv-generator-editor-mode` (`json`|`form`), `cv-generator-locale`, `cv-generator-theme`, `cv-generator-pane-split`). Détail : [DEVELOPERS.md](DEVELOPERS.md#project-layout).
 
 ## Git
 
@@ -33,7 +33,7 @@ Commit/push **uniquement sur ordre explicite**. Quand demandé : `git commit -S 
 ## Avant de terminer
 
 - [ ] i18n fr + en si textes UI
-- [ ] `npm run dev` (jamais `file://`) ; `npm run build` si statique touché — voir [DEVELOPERS.md](DEVELOPERS.md#local-development)
+- [ ] `npm run dev` (jamais `file://`) ; `npm run build` si statique touché ; voir [DEVELOPERS.md](DEVELOPERS.md#local-development)
 - [ ] Aucun JSON perso dans `dist/data/`
 
 ## Anti-patterns

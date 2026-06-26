@@ -7,7 +7,7 @@ By contributing, you agree that your contributions will be licensed under the sa
 ## Before you start
 
 - Check [issues](https://github.com/avysel/cvtwist/issues) or open one to discuss larger changes.
-- Stay in scope: **client-side generator only** — no backend, no sending CV data to a server.
+- Stay in scope: **client-side generator only**. No backend, no sending CV data to a server.
 - Never commit personal JSON (`data/resume-*.json`) or anything under `dist/` (generated folder).
 
 Local setup, scripts, and deployment: [DEVELOPERS.md](DEVELOPERS.md).
@@ -44,17 +44,17 @@ In short:
 
 1. Create `templates/{id}/` (short lowercase id, no spaces).
 2. Add `template.hbs` (full Handlebars HTML) and `styles.css`.
-3. Required: `manifest.json` — same three-field schema as every other template (see [CREATE-TEMPLATE.md § manifest](CREATE-TEMPLATE.md#4-add-manifestjson)).
+3. Required: `manifest.json` (same three-field schema as every other template; see [CREATE-TEMPLATE.md § manifest](CREATE-TEMPLATE.md#4-add-manifestjson)).
 4. Start from `templates/default/` or a similar layout.
-5. Reuse helpers from [`lib/helpers.js`](lib/helpers.js) (`formatDateRange`, `companyMetaHtml`, `highlightHtml`, …) — do not duplicate logic.
+5. Reuse helpers from [`lib/helpers.js`](lib/helpers.js) (`formatDateRange`, `companyMetaHtml`, `highlightHtml`, …); do not duplicate logic.
 6. Test preview and **Print / PDF** (multi-page if using a sidebar layout).
 7. Run `npm run build` (or `npm run thumbnails`) and **commit** `thumbnail-{id}.webp`.
 
-`templates/manifest.json` is regenerated at build time — do not edit it by hand.
+`templates/manifest.json` is regenerated at build time; do not edit it by hand.
 
 ## Conventions
 
-- **Vanilla JS** (ES modules), Handlebars — no React/Vue/bundler without prior agreement.
+- **Vanilla JS** (ES modules), Handlebars; no React/Vue/bundler without prior agreement.
 - Shared client/Node logic → `lib/helpers.js`.
 - Destructive confirmations → `client/confirm-dialog.js`.
 - Minimal scope: follow existing patterns in the files you touch.

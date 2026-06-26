@@ -10,8 +10,8 @@
 ## Installation
 
 ```bash
-git clone git@github.com:avysel/cvtwist.git
-cd cvtwist
+git clone <repo-url>
+cd cv-generator
 npm install
 ```
 
@@ -23,7 +23,7 @@ npm run dev
 
 → [http://localhost:3456/](http://localhost:3456/)
 
-**Do not open via `file://`** — ES modules and `fetch` are blocked. Always use the dev server.
+**Do not open via `file://`**. ES modules and `fetch` are blocked. Always use the dev server.
 
 [Vite](https://vite.dev/) serves the repo with hot reload. Shared `<head>` fragments (analytics, theme bootstrap, SEO) are injected at dev and build time via `lib/vite-page-head-plugin.mjs` (same output as production).
 
@@ -43,7 +43,7 @@ npm run build
 npx serve dist -p 3456
 ```
 
-→ [http://localhost:3456/](http://localhost:3456/) — same port; closer to what GitHub Pages serves.
+→ [http://localhost:3456/](http://localhost:3456/). Same port; closer to what GitHub Pages serves.
 
 ### Typical workflow
 
@@ -69,10 +69,10 @@ Run by `build.mjs`:
 2. Generates gallery thumbnails (Puppeteer + Sharp) in each `templates/{id}/` folder
 3. Regenerates `templates/manifest.json`
 4. Runs **Vite build** → `dist/` (HTML, bundled JS/CSS, static copies)
-5. Writes `dist/data/manifest.json` (lists **`example.json`** only — no personal JSON)
+5. Writes `dist/data/manifest.json` (lists **`example.json`** only; no personal JSON)
 6. Generates SEO files (`robots.txt`, `sitemap.xml`) via `lib/seo.mjs`
 
-**Deploy `dist/` only** — never the repo root.
+**Deploy `dist/` only**. Never the repo root.
 
 ### Thumbnails (Puppeteer)
 
@@ -98,12 +98,13 @@ Commit the generated `.webp` files for faster `npm run dev` without re-running P
 | `lib/page-head.mjs` | `<head>` transform (gtag, theme, SEO tags) |
 | `lib/vite-page-head-plugin.mjs` | Vite plugin wrapping `processHtmlHead` |
 | `lib/render.js`, `lib/helpers.js` | Handlebars rendering (Node + browser) |
-| `templates/{id}/` | `template.hbs`, `styles.css`, `manifest.json` (required — [schema](CREATE-TEMPLATE.md#4-add-manifestjson)) |
+| `templates/{id}/` | `template.hbs`, `styles.css`, `manifest.json` (required; [schema](CREATE-TEMPLATE.md#4-add-manifestjson)) |
 | `i18n/` | UI labels + CV section labels (`fr`, `en`) |
 | `config/site.json` | Site title, URL, links, default template |
 | `vite.config.mjs` | Vite MPA config (dev + build) |
 | `build.mjs` | Prebuild (manifests, thumbnails) + Vite + postbuild (SEO) |
-| `dist/` | **Deployable output** (generated — do not edit by hand) |
+| `Dockerfile`, `deploy/nginx.conf` | Self-hosted Docker image; see [Deployment](#deployment) |
+| `dist/` | **Deployable output** (generated; do not edit by hand) |
 | `extension/` | Chrome extension (`/?import=1`) |
 
 Pages: `index.html` (generator), `create-template.html` (template guide), `faq.html`. Nav via `client/shell.js`.
@@ -112,8 +113,8 @@ Pages: `index.html` (generator), `create-template.html` (template guide), `faq.h
 
 Source HTML files keep page-specific metadata (title, description, stylesheets) and two markers:
 
-- `<!-- cv-common-head -->` — replaced at dev/build with gtag (from `config/site.json` → `googleAnalyticsId`) and the theme inline script
-- `<!-- cv-seo-head -->` — replaced with canonical, hreflang, and `og:url` (requires `siteUrl` in config)
+- `<!-- cv-common-head -->`: replaced at dev/build with gtag (from `config/site.json` → `googleAnalyticsId`) and the theme inline script
+- `<!-- cv-seo-head -->`: replaced with canonical, hreflang, and `og:url` (requires `siteUrl` in config)
 
 Do **not** duplicate gtag or SEO tags in source HTML. Runtime navigation, footer, and locale switching stay in `client/shell.js`; external links (e.g. GitHub repo) use `config/site.json` → `links.source` with no hardcoded fallback.
 
@@ -123,7 +124,11 @@ Do **not** duplicate gtag or SEO tags in source HTML. Runtime navigation, footer
 
 ## Deployment
 
-### GitHub Pages (CI)
+The site is static: **`npm run build` → `dist/`**. Use **either** Option A **or** Option B per production domain, not both. Before deploy, set **`siteUrl`** in [`config/site.json`](config/site.json).
+
+### Option A: GitHub Pages (CI)
+
+Managed static hosting on GitHub; no server to operate. Build: GitHub Actions (Node 24 + Chrome). Serve: GitHub Pages CDN.
 
 Workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml):
 
@@ -132,22 +137,33 @@ Workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml):
 
 One-time repo setup: **Settings → Pages → Source: GitHub Actions**.
 
-Production URL in `config/site.json` → `siteUrl`.
+The [`Dockerfile`](Dockerfile) is not used by this workflow.
 
-### Manual deployment
+### Option B: Docker (self-hosted)
+
+Self-hosted VPS, PaaS with Docker, or dedicated client instance. Build: [`Dockerfile`](Dockerfile) (Node 24 + Chromium → `dist/`). Serve: nginx in the container (port **80**) behind your reverse proxy or platform ingress.
+
+**Local smoke test:**
 
 ```bash
-npm run build
-# Publish dist/ (GitHub Pages, Netlify, S3, …)
+docker build -t cv-generator .
+docker run --rm -p 3456:80 cv-generator
 ```
 
-## Out of scope for this repo
+→ [http://localhost:3456/](http://localhost:3456/)
 
-- Do not add personal data or edit `dist/` manually
+**On a Docker host:**
+
+1. Build from the repo root (`docker build` or platform build pack).
+2. Run the published image.
+3. Route HTTPS to the container via your proxy or ingress.
+
+No Node runtime in production: only static files from the image. The GitHub Pages workflow is not used unless you wire it up yourself.
+
 
 ## See also
 
-- [README.md](README.md) — project overview
-- [CONTRIBUTING.md](CONTRIBUTING.md) — contributing, adding a template
-- [CREATE-TEMPLATE.md](CREATE-TEMPLATE.md) — create a template
-- [AGENTS.md](AGENTS.md) — conventions for agents / contributors
+- [README.md](README.md): project overview
+- [CONTRIBUTING.md](CONTRIBUTING.md): contributing, adding a template
+- [CREATE-TEMPLATE.md](CREATE-TEMPLATE.md): create a template
+- [AGENTS.md](AGENTS.md): conventions for agents / contributors

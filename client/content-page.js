@@ -5,7 +5,6 @@
 import { mountShell } from './shell.js';
 import { loadSiteConfig } from './generator.js';
 import { applySeo, injectFaqJsonLd } from './seo.js';
-import { interpolateLegal } from '../lib/legal.js';
 
 const PAGE_BY_BODY = {
   faq: 'faq',
@@ -24,10 +23,7 @@ export async function initContentPage({ i18nKey, elementId }) {
     const data = await loadContent(locale);
     const el = document.getElementById(elementId);
     if (el) {
-      const html = i18nKey === 'terms'
-        ? interpolateLegal(data.html, siteConfig)
-        : data.html;
-      el.innerHTML = html;
+      el.innerHTML = data.html;
     }
 
     const page = PAGE_BY_BODY[document.body.dataset.page] || i18nKey;

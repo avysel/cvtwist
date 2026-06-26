@@ -23,10 +23,10 @@ assignees: ''
 
 - [ ] `templates/{id}/template.hbs`
 - [ ] `templates/{id}/styles.css`
-- [ ] `templates/{id}/manifest.json` (required — three fields: `name`, `author`, `dateFormat`; see [CREATE-TEMPLATE.md](../../CREATE-TEMPLATE.md#4-add-manifestjson))
+- [ ] `templates/{id}/manifest.json` (required; three fields: `name`, `author`, `dateFormat`; see [CREATE-TEMPLATE.md](../../CREATE-TEMPLATE.md#4-add-manifestjson))
 - [ ] `templates/{id}/thumbnail-{id}.webp` *(run `npm run build` or `npm run thumbnails`)*
 
-Do **not** edit `templates/manifest.json` at the repo root — it is regenerated at build time.
+Do **not** edit `templates/manifest.json` at the repo root; it is regenerated at build time.
 
 ## Checklist
 
@@ -44,7 +44,7 @@ Do **not** edit `templates/manifest.json` at the repo root — it is regenerated
 1. `npm run dev`
 2. Open the generator and select **{Template name}**
 3. Verify preview with sample data (`data/example.json`)
-4. Export HTML and use **Print / PDF** — check page breaks and typography
+4. Export HTML and use **Print / PDF**; check page breaks and typography
 
 ## Screenshots *(optional)*
 
