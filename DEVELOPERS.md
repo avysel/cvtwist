@@ -144,22 +144,23 @@ Do **not** duplicate gtag, canonical, hreflang, or OG tags in source HTML.
 
 ## Deployment
 
-The site is static: **`npm run build` → `dist/`**. Use **either** Option A **or** Option B per production domain, not both. Before deploy, set **`siteUrl`** in [`config/site.json`](config/site.json).
+The site is static: **`npm run build` → `dist/`**. Pick **one** production host per domain. Before deploy, set **`siteUrl`** in [`config/site.json`](config/site.json).
 
-### Option A: GitHub Pages (CI)
+### Option A: Netlify (production)
+
+[`netlify.toml`](netlify.toml): Node 24, Puppeteer Chrome install, `npm run build`, publish `dist/`. Connect the repo in the Netlify dashboard (or CLI); pushes to the linked branch deploy automatically.
+
+### Option B: GitHub Pages (manual)
 
 Managed static hosting on GitHub; no server to operate. Build: GitHub Actions (Node 24 + Chrome). Serve: GitHub Pages CDN.
 
-Workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml):
-
-- **Pull request / push to `main`** → `npm ci` + `npm run build` (build check)
-- **Push to `main`** → upload `dist/` + deploy to GitHub Pages
+Workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml) runs **only on manual dispatch** (Actions → *Deploy to GitHub Pages* → *Run workflow*). It does not run on push or pull request.
 
 One-time repo setup: **Settings → Pages → Source: GitHub Actions**.
 
 The [`Dockerfile`](Dockerfile) is not used by this workflow.
 
-### Option B: Docker (self-hosted)
+### Option C: Docker (self-hosted)
 
 Self-hosted VPS, PaaS with Docker, or dedicated client instance. Build: [`Dockerfile`](Dockerfile) (Node 24 + Chromium → `dist/`). Serve: nginx in the container (port **80**) behind your reverse proxy or platform ingress.
 
