@@ -8,7 +8,7 @@ export function createConfirmDialog(dialogEl) {
   const cancelBtn = dialogEl.querySelector('.confirm-dialog__cancel');
 
   let resolvePromise = null;
-  let defaultLabels = { confirm: 'Continue', cancel: 'Cancel' };
+  let defaultLabels = { confirm: '', cancel: '' };
 
   function close(result) {
     dialogEl.hidden = true;

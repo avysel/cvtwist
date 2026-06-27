@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <!-- cv-common-head -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="CV Twist — générateur de CV gratuit au format JSON Resume. Templates, aperçu en direct, export PDF — sans compte, données 100 % locales.">
-    <title>CV Twist, CV PDF gratuit, compatible JSON Resume</title>
+    <meta name="description" content="">
+    <title></title>
     <link rel="icon" href="/client/favicon.svg" type="image/svg+xml">
     <link rel="alternate" hreflang="fr" href="https://cvtwist.com/">
     <link rel="alternate" hreflang="en" href="https://cvtwist.com/?lang=en">
@@ -31,19 +31,12 @@
     <section class="landing-intro" id="intro" aria-labelledby="hero-title">
         <div class="landing-zone landing-zone--hero">
             <div class="landing-zone__inner generator-hero__inner">
-                <h1 class="generator-hero__title" id="hero-title">Ton CV, avec un twist</h1>
-                <p class="generator-hero__lead" id="hero-lead">Saisissez, prévisualisez et exportez en PDF. Compatible avec le format <a class="hero-format-name" id="hero-format-link" href="https://jsonresume.org/" target="_blank" rel="noopener noreferrer"><strong id="hero-format-name">JSON Resume</strong></a></p>
-                <ul class="hero-benefits" id="hero-benefits" aria-label="Pourquoi ce générateur">
-                    <li class="hero-benefits__pill">Formulaire ou JSON</li>
-                    <li class="hero-benefits__pill">100% en ligne</li>
-                    <li class="hero-benefits__pill">Sans compte</li>
-                    <li class="hero-benefits__pill">PDF en un clic</li>
-                    <li class="hero-benefits__pill">Gratuit, sans limite</li>
-                    <li class="hero-benefits__pill">Optimisé pour les ATS</li>
-                </ul>
+                <h1 class="generator-hero__title" id="hero-title"></h1>
+                <p class="generator-hero__lead" id="hero-lead"></p>
+                <ul class="hero-benefits" id="hero-benefits"></ul>
                 <div class="landing-hero__actions">
-                    <button type="button" id="hero-cta" class="landing-cta-btn landing-cta-btn--primary">Twister mon CV</button>
-                    <a href="faq.html" id="hero-cta-secondary" class="landing-cta-btn landing-cta-btn--secondary">En savoir plus</a>
+                    <button type="button" id="hero-cta" class="landing-cta-btn landing-cta-btn--primary"></button>
+                    <a href="faq.html" id="hero-cta-secondary" class="landing-cta-btn landing-cta-btn--secondary"></a>
                 </div>
             </div>
         </div>
@@ -58,17 +51,17 @@
         <main class="generator-main">
         <div id="app-loading" class="app-loading" hidden aria-hidden="true" aria-live="polite">
             <span class="editor-loading__spinner" aria-hidden="true"></span>
-            <span class="editor-loading__label" id="app-loading-label">Loading…</span>
+            <span class="editor-loading__label" id="app-loading-label"></span>
         </div>
         <div class="editor-pane">
             <div class="pane-header pane-header--editor">
                 <div class="pane-header__start">
-                    <span id="editor-label">Données, <a href="https://jsonresume.org/schema" target="_blank" rel="noopener noreferrer">JSON Resume</a></span>
+                    <span id="editor-label"></span>
                 </div>
                 <div class="pane-header__actions pane-header__actions--editor">
-                    <div class="editor-mode-toggle" role="group" aria-label="Editor mode">
-                        <button type="button" id="editor-mode-form" class="editor-mode-toggle__btn" data-mode="form">Form</button>
-                        <button type="button" id="editor-mode-json" class="editor-mode-toggle__btn is-active" data-mode="json">JSON</button>
+                    <div class="editor-mode-toggle" role="group">
+                        <button type="button" id="editor-mode-form" class="editor-mode-toggle__btn" data-mode="form"></button>
+                        <button type="button" id="editor-mode-json" class="editor-mode-toggle__btn is-active" data-mode="json"></button>
                     </div>
                     <div class="pane-menu" data-pane-menu="editor">
                         <button type="button" class="pane-menu__trigger pane-btn" aria-expanded="false" aria-controls="editor-pane-menu" aria-haspopup="menu">
@@ -76,17 +69,17 @@
                         </button>
                         <div id="editor-pane-menu" class="pane-menu__panel" role="menu" hidden>
                             <input type="file" id="json-file-input" accept=".json,application/json" hidden>
-                            <button type="button" id="load-file" class="pane-btn pane-menu__item" role="menuitem">Open</button>
-                            <button type="button" id="load-example" class="pane-btn pane-menu__item" role="menuitem">Example</button>
+                            <button type="button" id="load-file" class="pane-btn pane-menu__item" role="menuitem"></button>
+                            <button type="button" id="load-example" class="pane-btn pane-menu__item" role="menuitem"></button>
                             <div class="pane-menu__submenu">
-                                <button type="button" id="download-menu-trigger" class="pane-btn pane-menu__item pane-menu__submenu-trigger" aria-expanded="false" aria-haspopup="menu" aria-controls="download-submenu">Download</button>
+                                <button type="button" id="download-menu-trigger" class="pane-btn pane-menu__item pane-menu__submenu-trigger" aria-expanded="false" aria-haspopup="menu" aria-controls="download-submenu"></button>
                                 <div id="download-submenu" class="pane-menu__submenu-panel" role="menu" hidden>
-                                    <button type="button" id="download-json" class="pane-btn pane-menu__item" role="menuitem">JSON</button>
-                                    <button type="button" id="download-tex" class="pane-btn pane-menu__item" role="menuitem">Convert to .tex</button>
+                                    <button type="button" id="download-json" class="pane-btn pane-menu__item" role="menuitem"></button>
+                                    <button type="button" id="download-tex" class="pane-btn pane-menu__item" role="menuitem"></button>
                                 </div>
                             </div>
-                            <button type="button" id="copy-json" class="pane-btn pane-menu__item" role="menuitem">Copy</button>
-                            <button type="button" id="format-json" class="pane-btn pane-menu__item" role="menuitem">Format</button>
+                            <button type="button" id="copy-json" class="pane-btn pane-menu__item" role="menuitem"></button>
+                            <button type="button" id="format-json" class="pane-btn pane-menu__item" role="menuitem"></button>
                         </div>
                     </div>
                 </div>
@@ -94,7 +87,7 @@
             <div class="editor-pane__views" id="editor-views">
                 <div id="editor-loading" class="editor-loading" hidden aria-hidden="true" aria-live="polite">
                     <span class="editor-loading__spinner" aria-hidden="true"></span>
-                    <span class="editor-loading__label" id="editor-loading-label">Loading…</span>
+                    <span class="editor-loading__label" id="editor-loading-label"></span>
                 </div>
                 <div id="json-editor" class="json-editor">
                     <div class="json-editor__body">
@@ -109,19 +102,19 @@
         <div class="preview-pane">
             <div class="pane-header pane-header--preview">
                 <div class="pane-header__preview-start">
-                    <span id="preview-label">Preview</span>
+                    <span id="preview-label"></span>
                     <button type="button" id="app-focus-toggle" class="app-focus-toggle" aria-pressed="false"></button>
                 </div>
                 <div class="pane-header__actions pane-header__actions--preview">
-                    <label for="template-select" id="label-template">Template</label>
+                    <label for="template-select" id="label-template"></label>
                     <select id="template-select" class="pane-select"></select>
                     <div class="pane-menu" data-pane-menu="preview">
                         <button type="button" class="pane-menu__trigger pane-btn" aria-expanded="false" aria-controls="preview-pane-menu" aria-haspopup="menu">
                             <span class="pane-menu__icon" aria-hidden="true"></span>
                         </button>
                         <div id="preview-pane-menu" class="pane-menu__panel" role="menu" hidden>
-                            <button type="button" id="display-html" class="pane-btn pane-btn--primary pane-menu__item" role="menuitem">Download HTML</button>
-                            <button type="button" id="print-pdf" class="pane-btn pane-btn--primary pane-menu__item" role="menuitem">Print / PDF</button>
+                            <button type="button" id="display-html" class="pane-btn pane-btn--primary pane-menu__item" role="menuitem"></button>
+                            <button type="button" id="print-pdf" class="pane-btn pane-btn--primary pane-menu__item" role="menuitem"></button>
                         </div>
                     </div>
                 </div>
@@ -129,10 +122,10 @@
             <div class="preview-scroll" id="preview-scroll">
                 <div id="preview-loading" class="editor-loading editor-loading--preview" hidden aria-hidden="true" aria-live="polite">
                     <span class="editor-loading__spinner" aria-hidden="true"></span>
-                    <span class="editor-loading__label" id="preview-loading-label">Loading…</span>
+                    <span class="editor-loading__label" id="preview-loading-label"></span>
                 </div>
                 <div class="preview-paper">
-                    <iframe id="preview-frame" title="Resume preview" scrolling="no"></iframe>
+                    <iframe id="preview-frame" title="" scrolling="no"></iframe>
                 </div>
             </div>
         </div>
@@ -146,8 +139,8 @@
         <div class="confirm-dialog__panel" role="alertdialog" aria-modal="true" aria-labelledby="confirm-dialog-message">
             <p id="confirm-dialog-message" class="confirm-dialog__message"></p>
             <div class="confirm-dialog__actions">
-                <button type="button" class="confirm-dialog__btn confirm-dialog__btn--secondary confirm-dialog__cancel">Cancel</button>
-                <button type="button" class="confirm-dialog__btn confirm-dialog__ok">Continue</button>
+                <button type="button" class="confirm-dialog__btn confirm-dialog__btn--secondary confirm-dialog__cancel"></button>
+                <button type="button" class="confirm-dialog__btn confirm-dialog__ok"></button>
             </div>
         </div>
     </div>

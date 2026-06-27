@@ -5,7 +5,8 @@
 import { initTheme, toggleTheme } from './theme.js';
 import { setTooltip } from './tooltip.js';
 import { loadLocaleLabels } from './i18n.js';
-import { LOCALES, TEMPLATE_URL_PARAM } from '../lib/templates.js';
+import { LOCALE_IDS, TEMPLATE_URL_PARAM } from '../lib/templates.js';
+import { pickLabel, setAriaLabel, setText } from './labels.js';
 
 const LOCALE_KEY = 'cv-generator-locale';
 const SUPPORTED_LOCALES = new Set(['fr', 'en']);
@@ -62,30 +63,28 @@ function getTheme() {
 
 function updateThemeToggle(btn, labels) {
   if (!btn) return;
+  const t = labels || {};
   const isDark = getTheme() === 'dark';
   const iconEl = btn.querySelector('.theme-toggle__icon');
   const labelEl = btn.querySelector('.theme-toggle__label');
   if (iconEl) iconEl.textContent = isDark ? '☀' : '☾';
-  if (labelEl) {
-    labelEl.textContent = isDark
-      ? (labels.themeLight || 'Light')
-      : (labels.themeDark || 'Dark');
+  setText(labelEl, isDark ? t.themeLight : t.themeDark);
+  const title = isDark ? t.themeToggleLight : t.themeToggleDark;
+  if (title) {
+    setTooltip(btn, title);
+    btn.setAttribute('aria-label', title);
   }
-  const title = isDark
-    ? (labels.themeToggleLight || 'Switch to light mode')
-    : (labels.themeToggleDark || 'Switch to dark mode');
-  setTooltip(btn, title);
-  btn.setAttribute('aria-label', title);
 }
 
-function populateLocaleSelect(select, current) {
+function populateLocaleSelect(select, current, tool = {}) {
   if (!select) return;
+  const names = { fr: tool.localeNameFr, en: tool.localeNameEn };
   select.replaceChildren();
-  for (const locale of LOCALES) {
+  for (const id of LOCALE_IDS) {
     const option = document.createElement('option');
-    option.value = locale.id;
-    option.textContent = locale.name;
-    option.selected = locale.id === current;
+    option.value = id;
+    if (names[id]) option.textContent = names[id];
+    option.selected = id === current;
     select.appendChild(option);
   }
 }
@@ -124,7 +123,6 @@ function renderHeader(siteConfig = {}) {
           class="site-nav__github"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="GitHub repository"
         >
           <svg class="site-nav__github-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
             <path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
@@ -132,7 +130,7 @@ function renderHeader(siteConfig = {}) {
         </a>`
     : '';
   return `
-    <nav class="site-nav" aria-label="Main">
+    <nav class="site-nav">
       <div class="site-nav__brand">
         <a href="index.html" class="site-nav__brand-link">
           <img src="/client/logo.svg" alt="" class="site-nav__logo" width="32" height="32" decoding="async">
@@ -142,7 +140,7 @@ function renderHeader(siteConfig = {}) {
           </span>
         </a>
       </div>
-      <nav class="site-nav__pages" aria-label="Pages">
+      <nav class="site-nav__pages">
         <a href="index.html#app" id="nav-generator"></a>
         <a href="faq.html" id="nav-faq"></a>
       </nav>
@@ -150,7 +148,7 @@ function renderHeader(siteConfig = {}) {
         ${githubLink}
         <label for="locale-select" id="label-locale"></label>
         <select id="locale-select"></select>
-        <button type="button" id="theme-toggle" class="theme-toggle secondary" aria-label="Switch theme">
+        <button type="button" id="theme-toggle" class="theme-toggle secondary">
           <span class="theme-toggle__icon" aria-hidden="true"></span>
           <span class="theme-toggle__label"></span>
         </button>
@@ -166,7 +164,7 @@ function renderFooter() {
         <p id="footer-tagline"></p>
         <p id="footer-tip" class="site-footer__tip"></p>
       </div>
-      <nav class="site-footer__links" aria-label="Footer">
+      <nav class="site-footer__links">
         <a href="index.html#app" id="footer-generator"></a>
         <a href="faq.html" id="footer-faq"></a>
         <a href="terms.html" id="footer-terms"></a>
@@ -207,41 +205,41 @@ function applyShellI18n(tool, siteConfig, locale) {
     if (githubUrl) {
       navGithub.href = githubUrl;
       navGithub.hidden = false;
-      navGithub.setAttribute(
-        'aria-label',
-        tool.navGitHubLabel || tool.footerSource || 'GitHub repository',
-      );
+      setAriaLabel(navGithub, pickLabel(tool.navGitHubLabel, tool.footerSource));
     } else {
       navGithub.hidden = true;
     }
   }
 
   if (brandLink) brandLink.href = localeHref('index.html', locale);
-  if (navTitle) navTitle.textContent = tool.navTitle || siteConfig.title;
-  if (navTagline) navTagline.textContent = tool.navTagline || siteConfig.tagline;
-  if (labelLocale) labelLocale.textContent = tool.locale || 'Language';
+  setText(navTitle, pickLabel(tool.navTitle, siteConfig.title));
+  setText(navTagline, pickLabel(tool.navTagline, siteConfig.tagline));
+  setText(labelLocale, tool.locale);
   if (footerTagline) footerTagline.textContent = tool.footerTagline || '';
   if (footerTip) footerTip.innerHTML = tool.footerTipHtml || '';
   if (navGenerator) {
-    navGenerator.textContent = tool.navGenerator || tool.footerGenerator || 'Generator';
+    setText(navGenerator, pickLabel(tool.navGenerator, tool.footerGenerator));
     navGenerator.href = localeHref('index.html#app', locale);
   }
   if (navFaq) {
-    navFaq.textContent = tool.navFaq || tool.footerFaq || 'FAQ';
+    setText(navFaq, pickLabel(tool.navFaq, tool.footerFaq));
     navFaq.href = localeHref('faq.html', locale);
   }
   if (footerGenerator) {
-    footerGenerator.textContent = tool.footerGenerator || tool.navTitle || siteConfig.title;
+    setText(footerGenerator, pickLabel(tool.footerGenerator, tool.navTitle, siteConfig.title));
     footerGenerator.href = localeHref('index.html#app', locale);
   }
   if (footerFaq) {
-    footerFaq.textContent = tool.footerFaq || 'FAQ';
+    setText(footerFaq, tool.footerFaq);
     footerFaq.href = localeHref('faq.html', locale);
   }
   if (footerTerms) {
-    footerTerms.textContent = tool.footerTerms || 'Legal';
+    setText(footerTerms, tool.footerTerms);
     footerTerms.href = localeHref('terms.html', locale);
   }
+  setAriaLabel(document.querySelector('.site-nav'), tool.navMainLabel);
+  setAriaLabel(document.querySelector('.site-nav__pages'), tool.navPagesLabel);
+  setAriaLabel(document.querySelector('.site-footer__links'), tool.footerNavLabel);
   updateThemeToggle(themeToggleBtn, tool);
 }
 
@@ -270,7 +268,7 @@ export async function mountShell({ siteConfig, onLocaleChange, initialLabels } =
     toolLabels = labels.tool || {};
     document.documentElement.lang = newLocale;
     localStorage.setItem(LOCALE_KEY, newLocale);
-    localeSelect.value = newLocale;
+    populateLocaleSelect(localeSelect, newLocale, toolLabels);
     applyShellI18n(toolLabels, siteConfig, newLocale);
     setActiveNavLink(getCurrentPage());
     setActiveFooterLink(getCurrentPage());

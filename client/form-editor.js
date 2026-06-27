@@ -78,8 +78,8 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
   let mounted = false;
   const sectionOpen = new Map(SECTION_IDS.map((id) => [id, true]));
 
-  function L(key, fallback) {
-    return labels[key] || fallback;
+  function L(key) {
+    return labels[key] ?? '';
   }
 
   function emit() {

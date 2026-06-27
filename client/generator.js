@@ -18,6 +18,7 @@ import { initPaneMenus } from './pane-menu.js';
 import { attachJsonLineNumbers } from './json-line-numbers.js';
 import { setTooltip } from './tooltip.js';
 import { loadLocaleLabels } from './i18n.js';
+import { pickLabel, setAriaLabel, setText } from './labels.js';
 import { IMPORT_URL_PARAM } from '../lib/import.js';
 import {
   TEMPLATE_CSS,
@@ -143,7 +144,8 @@ export function createGenerator(Handlebars, elements, siteConfig) {
       return labels.tool?.missingBasics || error.message;
     }
     if (error.code === 'INVALID_JSON') {
-      return `${labels.tool?.invalidJson || 'Invalid JSON'}: ${error.message}`;
+      const prefix = labels.tool?.invalidJson;
+      return prefix ? `${prefix}: ${error.message}` : error.message;
     }
     return error.message;
   }
@@ -164,7 +166,11 @@ export function createGenerator(Handlebars, elements, siteConfig) {
 
   function resumePrintTitle(name) {
     const trimmed = typeof name === 'string' ? name.trim() : '';
-    return trimmed ? `${trimmed} - CV` : 'CV';
+    const t = labels.tool || {};
+    if (trimmed && t.printDocumentTitleNamed) {
+      return t.printDocumentTitleNamed.replace('{name}', trimmed);
+    }
+    return t.printDocumentTitle ?? '';
   }
 
   function syncTextareaFromForm() {
@@ -172,11 +178,11 @@ export function createGenerator(Handlebars, elements, siteConfig) {
   }
 
   function editorLoadingMessage() {
-    return labels.tool?.editorLoading || 'Loading…';
+    return labels.tool?.editorLoading ?? '';
   }
 
   function templateLoadingMessage() {
-    return labels.tool?.templateLoading || labels.tool?.editorLoading || 'Loading…';
+    return labels.tool?.templateLoading ?? labels.tool?.editorLoading ?? '';
   }
 
   function setAppLoading(active) {
@@ -184,9 +190,10 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     appLoadingEl.hidden = !active;
     appLoadingEl.setAttribute('aria-hidden', active ? 'false' : 'true');
     if (appLoadingLabel) {
-      appLoadingLabel.textContent = labels.tool?.appLoading
-        || labels.tool?.editorLoading
-        || 'Loading…';
+      appLoadingLabel.textContent = pickLabel(
+        labels.tool?.appLoading,
+        labels.tool?.editorLoading,
+      );
     }
     if (generatorMainEl) {
       generatorMainEl.setAttribute('aria-busy', active ? 'true' : 'false');
@@ -245,11 +252,11 @@ export function createGenerator(Handlebars, elements, siteConfig) {
   function updateModeToggle() {
     const t = labels.tool || {};
     if (editorModeFormBtn) {
-      editorModeFormBtn.textContent = t.formModeForm || 'Form';
+      setText(editorModeFormBtn, t.formModeForm);
       editorModeFormBtn.classList.toggle('is-active', editorMode === 'form');
     }
     if (editorModeJsonBtn) {
-      editorModeJsonBtn.textContent = t.formModeJson || 'JSON';
+      setText(editorModeJsonBtn, t.formModeJson);
       editorModeJsonBtn.classList.toggle('is-active', editorMode === 'json');
     }
   }
@@ -264,7 +271,7 @@ export function createGenerator(Handlebars, elements, siteConfig) {
           formEditor.setResume(normalizeResume(parseResumeJson(jsonInput.value)));
           formEditor.mount();
         } catch (error) {
-          showError(t.formSwitchError || translateError(error));
+          showError(pickLabel(t.formSwitchError, translateError(error)));
           return false;
         }
       } else {
@@ -292,73 +299,51 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     }
   }
 
+  function tip(el, ...keys) {
+    if (!el) return;
+    const t = labels.tool || {};
+    const value = pickLabel(...keys.map((key) => t[key]));
+    if (value) setTooltip(el, value);
+  }
+
   function applyToolI18n() {
     const t = labels.tool || {};
     if (pageTitle) {
-      pageTitle.textContent = t.homePageTitle || t.pageTitle || 'CV Twist';
+      setText(pageTitle, pickLabel(t.homePageTitle, t.pageTitle, siteConfig.title));
     }
-    if (ui.labelTemplate) ui.labelTemplate.textContent = t.template || 'Template';
-    if (loadFileBtn) {
-      loadFileBtn.textContent = t.loadFile || 'Open';
-      setTooltip(loadFileBtn, t.loadFileTitle || t.loadFile || 'Open JSON file');
-    }
-    if (loadExampleBtn) {
-      loadExampleBtn.textContent = t.loadExample || 'Example';
-      setTooltip(loadExampleBtn, t.loadExampleTitle || t.loadExample || 'Load example');
-    }
-    if (copyJsonBtn) {
-      copyJsonBtn.textContent = t.copyJson || 'Copy';
-      setTooltip(copyJsonBtn, t.copyJsonTitle || t.copyJson || 'Copy JSON to clipboard');
-    }
-    if (formatJsonBtn) {
-      formatJsonBtn.textContent = t.formatJson || 'Format';
-      setTooltip(formatJsonBtn, t.formatJsonTitle || t.formatJson || 'Format JSON');
-    }
-    if (downloadMenuTrigger) {
-      downloadMenuTrigger.textContent = t.downloadJson || 'Download';
-    }
-    if (downloadJsonBtn) {
-      downloadJsonBtn.textContent = t.downloadJsonItem || 'JSON';
-      setTooltip(
-        downloadJsonBtn,
-        t.downloadJsonItemTitle || t.downloadJsonItem || 'Download JSON file',
-      );
-    }
-    if (displayHtmlBtn) {
-      displayHtmlBtn.textContent = t.displayHtml || 'Download HTML';
-      setTooltip(
-        displayHtmlBtn,
-        t.displayHtmlTitle || t.displayHtml || 'Download the resume as an HTML file',
-      );
-    }
-    if (downloadTexBtn) {
-      downloadTexBtn.textContent = t.downloadTexItem || 'Convert to .tex';
-      setTooltip(
-        downloadTexBtn,
-        t.downloadTexTitle || t.downloadTexItem || 'Download LaTeX source',
-      );
-    }
-    if (printPdfBtn) {
-      printPdfBtn.textContent = t.printPdf || 'Print / PDF';
-      setTooltip(
-        printPdfBtn,
-        t.printPdfTitle || t.printPdf || 'Print or save as PDF',
-      );
-    }
-    if (ui.editorLabel) {
+    setText(ui.labelTemplate, t.template);
+    setText(loadFileBtn, t.loadFile);
+    tip(loadFileBtn, 'loadFileTitle', 'loadFile');
+    setText(loadExampleBtn, t.loadExample);
+    tip(loadExampleBtn, 'loadExampleTitle', 'loadExample');
+    setText(copyJsonBtn, t.copyJson);
+    tip(copyJsonBtn, 'copyJsonTitle', 'copyJson');
+    setText(formatJsonBtn, t.formatJson);
+    tip(formatJsonBtn, 'formatJsonTitle', 'formatJson');
+    setText(downloadMenuTrigger, t.downloadJson);
+    setText(downloadJsonBtn, t.downloadJsonItem);
+    tip(downloadJsonBtn, 'downloadJsonItemTitle', 'downloadJsonItem');
+    setText(displayHtmlBtn, t.displayHtml);
+    tip(displayHtmlBtn, 'displayHtmlTitle', 'displayHtml');
+    setText(downloadTexBtn, t.downloadTexItem);
+    tip(downloadTexBtn, 'downloadTexTitle', 'downloadTexItem');
+    setText(printPdfBtn, t.printPdf);
+    tip(printPdfBtn, 'printPdfTitle', 'printPdf');
+    if (ui.editorLabel && (t.editorLabelPrefix || t.editorLabelLink || t.editorLabelSuffix)) {
       const schemaUrl = siteConfig.links?.jsonResume || 'https://jsonresume.org/schema';
-      const linkLabel = t.editorLabelLink || 'JSON Resume';
-      const link = `<a href="${schemaUrl}" target="_blank" rel="noopener noreferrer">${linkLabel}</a>`;
-      const prefix = t.editorLabelPrefix || 'Data in ';
-      const suffix = t.editorLabelSuffix ?? ' format';
-      ui.editorLabel.innerHTML = `${prefix}${link}${suffix}`;
+      const linkLabel = t.editorLabelLink || '';
+      const link = linkLabel
+        ? `<a href="${schemaUrl}" target="_blank" rel="noopener noreferrer">${linkLabel}</a>`
+        : '';
+      ui.editorLabel.innerHTML = `${t.editorLabelPrefix || ''}${link}${t.editorLabelSuffix || ''}`;
     }
-    if (ui.previewLabel) ui.previewLabel.textContent = t.previewLabel || 'Preview';
-    if (jsonInput) jsonInput.placeholder = t.jsonPlaceholder || '';
+    setText(ui.previewLabel, t.previewLabel);
+    if (jsonInput && t.jsonPlaceholder) jsonInput.placeholder = t.jsonPlaceholder;
+    if (previewFrame && t.previewFrameTitle) previewFrame.title = t.previewFrameTitle;
     if (confirmDialog) {
       confirmDialog.setLabels({
-        confirm: t.confirmOk || 'Continue',
-        cancel: t.confirmCancel || 'Cancel',
+        confirm: t.confirmOk ?? '',
+        cancel: t.confirmCancel ?? '',
       });
     }
     formEditor.setLabels(t.form || {});
@@ -370,22 +355,17 @@ export function createGenerator(Handlebars, elements, siteConfig) {
       editorLoadingLabel.textContent = editorLoadingMessage();
     }
     if (appLoadingEl && !appLoadingEl.hidden && appLoadingLabel) {
-      appLoadingLabel.textContent = labels.tool?.appLoading
-        || labels.tool?.editorLoading
-        || 'Loading…';
+      appLoadingLabel.textContent = pickLabel(t.appLoading, t.editorLoading);
     }
-    const editorModeToggle = document.querySelector('.editor-mode-toggle');
-    if (editorModeToggle) {
-      editorModeToggle.setAttribute('aria-label', t.editorModeGroupLabel || 'Editor mode');
-    }
-    const editorMenuTrigger = document.querySelector('[data-pane-menu="editor"] .pane-menu__trigger');
-    const previewMenuTrigger = document.querySelector('[data-pane-menu="preview"] .pane-menu__trigger');
-    if (editorMenuTrigger) {
-      editorMenuTrigger.setAttribute('aria-label', t.editorMenuLabel || 'Editor actions');
-    }
-    if (previewMenuTrigger) {
-      previewMenuTrigger.setAttribute('aria-label', t.previewMenuLabel || 'Export actions');
-    }
+    setAriaLabel(document.querySelector('.editor-mode-toggle'), t.editorModeGroupLabel);
+    setAriaLabel(
+      document.querySelector('[data-pane-menu="editor"] .pane-menu__trigger'),
+      t.editorMenuLabel,
+    );
+    setAriaLabel(
+      document.querySelector('[data-pane-menu="preview"] .pane-menu__trigger'),
+      t.previewMenuLabel,
+    );
     const fileProtocolEl = document.getElementById('file-protocol-warning');
     if (fileProtocolEl && t.fileProtocolWarningHtml) {
       fileProtocolEl.innerHTML = t.fileProtocolWarningHtml;
@@ -396,8 +376,8 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     if (!confirmDialog) return Promise.resolve(window.confirm(message));
     const t = labels.tool || {};
     return confirmDialog.show(message, {
-      confirm: buttonLabels.confirm || t.confirmOk || 'Continue',
-      cancel: buttonLabels.cancel || t.confirmCancel || 'Cancel',
+      confirm: pickLabel(buttonLabels.confirm, t.confirmOk),
+      cancel: pickLabel(buttonLabels.cancel, t.confirmCancel),
     });
   }
 
@@ -586,12 +566,13 @@ export function createGenerator(Handlebars, elements, siteConfig) {
   }
 
   async function importResume(data, { skipConfirm = false } = {}) {
-    const message = labels.tool?.importConfirm
-      || 'Import this data? Your current JSON will be replaced.';
+    const message = labels.tool?.importConfirm;
+    if (!message) return false;
     if (!skipConfirm && !(await confirmAction(message))) return false;
     try {
       if (!data?.basics?.name) {
-        throw new Error(labels.tool?.importError || 'Import failed: invalid data.');
+        if (labels.tool?.importError) throw new Error(labels.tool.importError);
+        return false;
       }
       const resume = normalizeResume(data);
       await runWithEditorLoading(() => {
@@ -692,9 +673,8 @@ export function createGenerator(Handlebars, elements, siteConfig) {
   });
 
   loadFileBtn.addEventListener('click', async () => {
-    const message = labels.tool?.loadFileConfirm
-      || 'Load this file? Your current JSON will be replaced.';
-    if (!(await confirmAction(message))) return;
+    const message = labels.tool?.loadFileConfirm;
+    if (!message || !(await confirmAction(message))) return;
     jsonFileInput.click();
   });
 
@@ -720,16 +700,15 @@ export function createGenerator(Handlebars, elements, siteConfig) {
       }
     };
     reader.onerror = () => {
-      showError(labels.tool?.loadFileError || 'Could not read file');
+      if (labels.tool?.loadFileError) showError(labels.tool.loadFileError);
       jsonFileInput.value = '';
     };
     reader.readAsText(file);
   });
 
   loadExampleBtn.addEventListener('click', async () => {
-    const message = labels.tool?.loadExampleConfirm
-      || 'Load the example? Your current JSON will be replaced.';
-    if (!(await confirmAction(message))) return;
+    const message = labels.tool?.loadExampleConfirm;
+    if (!message || !(await confirmAction(message))) return;
     loadExample().catch((e) => showError(e.message));
   });
 
@@ -742,12 +721,12 @@ export function createGenerator(Handlebars, elements, siteConfig) {
       await navigator.clipboard.writeText(json);
       clearError();
       const label = copyJsonBtn.textContent;
-      copyJsonBtn.textContent = t.copyJsonCopied || 'Copied!';
+      if (t.copyJsonCopied) copyJsonBtn.textContent = t.copyJsonCopied;
       setTimeout(() => {
         copyJsonBtn.textContent = label;
       }, 1500);
     } catch {
-      showError(t.copyJsonError || 'Could not copy to clipboard');
+      if (t.copyJsonError) showError(t.copyJsonError);
     }
   });
 
@@ -786,11 +765,8 @@ export function createGenerator(Handlebars, elements, siteConfig) {
       const resume = getResumeData();
       const slug = resumeSlug(resume.basics?.name);
       downloadHtmlForDisplay(lastHtml, `${slug}-cv.html`);
-      if (!openHtmlForDisplay(lastHtml)) {
-        showError(
-          labels.tool?.displayHtmlPopupBlocked
-            || 'Popup blocked. The HTML file was downloaded; allow popups to open it in a tab as well.',
-        );
+      if (!openHtmlForDisplay(lastHtml) && labels.tool?.displayHtmlPopupBlocked) {
+        showError(labels.tool.displayHtmlPopupBlocked);
       }
     } catch (error) {
       showError(translateError(error));

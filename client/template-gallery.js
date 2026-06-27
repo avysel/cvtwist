@@ -3,6 +3,7 @@
  * and template selection in the generator.
  */
 import { loadTemplateCatalog } from '../lib/templates.js';
+import { setAriaLabel, setText } from './labels.js';
 
 const EAGER_THUMB_COUNT = 4;
 const THUMB_WIDTH = 280;
@@ -53,17 +54,19 @@ export function initTemplateGallery({
 
   function applyI18n() {
     const tool = t();
-    if (titleEl) titleEl.textContent = tool.heroGalleryTitle || 'Template gallery';
+    setText(titleEl, tool.heroGalleryTitle);
     if (subtitleEl) {
       const subtitle = tool.heroGallerySubtitle || '';
       subtitleEl.textContent = subtitle;
       subtitleEl.hidden = !subtitle;
     }
-    if (prevBtn) prevBtn.setAttribute('aria-label', tool.heroGalleryPrev || 'Previous templates');
-    if (nextBtn) nextBtn.setAttribute('aria-label', tool.heroGalleryNext || 'Next templates');
+    setAriaLabel(prevBtn, tool.heroGalleryPrev);
+    setAriaLabel(nextBtn, tool.heroGalleryNext);
     trackEl?.querySelectorAll('.template-gallery__card').forEach((card) => {
       const name = card.querySelector('.template-gallery__name')?.textContent || '';
-      card.setAttribute('aria-label', (tool.heroGallerySelect || 'Use template {name}').replace('{name}', name));
+      if (tool.heroGallerySelect) {
+        card.setAttribute('aria-label', tool.heroGallerySelect.replace('{name}', name));
+      }
     });
   }
 

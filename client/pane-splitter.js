@@ -216,10 +216,9 @@ export function initPaneSplitter(mainEl, splitterEl) {
       'aria-orientation',
       isStacked() ? 'horizontal' : 'vertical',
     );
-    splitterEl.setAttribute(
-      'aria-label',
-      labels.paneSplitterLabel || 'Resize editor and preview panes',
-    );
+    if (labels.paneSplitterLabel) {
+      splitterEl.setAttribute('aria-label', labels.paneSplitterLabel);
+    }
   }
 
   function syncPaneChrome() {

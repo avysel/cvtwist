@@ -4,6 +4,7 @@
  */
 import { localeHref } from './shell.js';
 import { applySeo } from './seo.js';
+import { pickLabel, setText } from './labels.js';
 
 const FOCUS_KEY = 'cv-generator-app-focus';
 
@@ -17,29 +18,23 @@ export function updateAppFocusToggle(labels) {
   const t = (labels || focusLabels)?.tool || {};
   const inFocus = document.body.classList.contains('app-focus');
   btn.setAttribute('aria-pressed', inFocus ? 'true' : 'false');
-  btn.textContent = inFocus
-    ? (t.appFocusExit || 'Back to site')
-    : (t.appFocusEnter || 'Full screen');
-  btn.setAttribute(
-    'aria-label',
-    inFocus
-      ? (t.appFocusExitLabel || t.appFocusExit || 'Leave full screen and return to site')
-      : (t.appFocusEnterLabel || t.appFocusEnter || 'Open editor in full screen'),
-  );
+  setText(btn, inFocus ? t.appFocusExit : t.appFocusEnter);
+  const ariaLabel = inFocus
+    ? pickLabel(t.appFocusExitLabel, t.appFocusExit)
+    : pickLabel(t.appFocusEnterLabel, t.appFocusEnter);
+  if (ariaLabel) btn.setAttribute('aria-label', ariaLabel);
 }
 
 export function applyLandingI18n(labels, locale, siteConfig = {}) {
   const t = labels.tool || {};
   const jsonResumeHomeUrl = siteConfig.links?.jsonResumeHome || 'https://jsonresume.org/';
 
-  const heroTitle = document.getElementById('hero-title');
-  if (heroTitle) heroTitle.textContent = t.heroTitle || 'Free resume generator';
+  setText(document.getElementById('hero-title'), t.heroTitle);
 
   const heroLead = document.getElementById('hero-lead');
-  if (heroLead) {
-    const before = t.heroLeadBefore
-      || 'Enter, preview and export to PDF. Compatible with the ';
-    const name = t.heroFormatName || 'JSON Resume';
+  if (heroLead && (t.heroLeadBefore || t.heroFormatName || t.heroLeadAfter)) {
+    const before = t.heroLeadBefore || '';
+    const name = t.heroFormatName || '';
     const after = t.heroLeadAfter || '';
     const linkLabel = t.heroFormatLinkLabel || '';
     const linkAttrs = linkLabel ? ` aria-label="${linkLabel}"` : '';
@@ -68,14 +63,13 @@ export function applyLandingI18n(labels, locale, siteConfig = {}) {
     }
   }
 
-  const cta = document.getElementById('hero-cta');
-  if (cta) cta.textContent = t.heroCta || 'Create my resume';
-
   const ctaSecondary = document.getElementById('hero-cta-secondary');
   if (ctaSecondary) {
-    ctaSecondary.textContent = t.heroCtaSecondary || 'Learn more';
+    setText(ctaSecondary, t.heroCtaSecondary);
     ctaSecondary.href = localeHref('faq.html', locale);
   }
+
+  setText(document.getElementById('hero-cta'), t.heroCta);
 
   updateAppFocusToggle(labels);
 
@@ -83,8 +77,8 @@ export function applyLandingI18n(labels, locale, siteConfig = {}) {
     siteConfig,
     page: 'generator',
     locale,
-    title: t.homePageTitle || t.pageTitle || t.navTitle || 'CV Twist',
-    description: t.seoDescription || t.heroLeadBefore,
+    title: pickLabel(t.homePageTitle, t.pageTitle, t.navTitle, siteConfig.title),
+    description: t.seoDescription || t.heroLeadBefore || '',
   });
 }
 
