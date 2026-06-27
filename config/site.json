@@ -13,9 +13,10 @@
   },
   "googleAnalyticsId": "G-JYDM9BJ8ZP",
   "provenance": {
-    "id": "cv-generator",
+    "id": "cvtwist.com",
     "version": "1",
     "generatorName": "CV Twist",
+    "watermarkEnabled": true,
     "watermarkLabel": "made with cvtwist.com"
   }
 }
