@@ -1,11 +1,10 @@
 # Static site: npm run build → dist/ (same as GitHub Pages / Docker).
-# Chromium is required for template thumbnail generation (Puppeteer).
+# Netlify has no apt/root: install Puppeteer's Chrome before the build.
 
 [build]
   publish = "dist"
-  command = "apt-get update && apt-get install -y --no-install-recommends chromium && npm run build"
+  command = "npx puppeteer browsers install chrome && npm run build"
 
 [build.environment]
   NODE_VERSION = "24"
   PUPPETEER_SKIP_DOWNLOAD = "true"
-  PUPPETEER_EXECUTABLE_PATH = "/usr/bin/chromium"
