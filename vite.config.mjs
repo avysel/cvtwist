@@ -29,7 +29,7 @@ export default defineConfig({
         { src: 'i18n/**/*', dest: '.' },
         { src: 'config/**/*', dest: '.' },
         { src: 'data/example.json', dest: 'data' },
-        { src: 'lib/export.tex.hbs', dest: 'lib' },
+        { src: 'lib/export.tex.hbs', dest: '.' },
         { src: 'client/favicon.svg', dest: '.' },
         { src: 'client/logo.svg', dest: '.' },
         { src: 'client/og.svg', dest: '.' },
