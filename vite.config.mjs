@@ -28,7 +28,7 @@ export default defineConfig({
         { src: 'templates/**/*', dest: '.' },
         { src: 'i18n/**/*', dest: '.' },
         { src: 'config/**/*', dest: '.' },
-        { src: 'data/example.json', dest: 'data' },
+        { src: 'data/example.json', dest: '.' },
         { src: 'lib/export.tex.hbs', dest: '.' },
         { src: 'client/favicon.svg', dest: '.' },
         { src: 'client/logo.svg', dest: '.' },

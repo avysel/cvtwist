@@ -6,6 +6,7 @@ import { generateDataManifest } from './lib/manifest.mjs';
 import { generateTemplateThumbnails } from './lib/generate-thumbnails.mjs';
 import { generateTemplateManifest } from './lib/template-manifest.mjs';
 import { generateSeoFiles } from './lib/seo.mjs';
+import { verifyDistAssets } from './lib/verify-dist-assets.mjs';
 
 const rootDir = dirname(fileURLToPath(import.meta.url));
 
@@ -25,6 +26,7 @@ async function main() {
   await generateTemplateManifest(rootDir);
   await viteBuild({ configFile: join(rootDir, 'vite.config.mjs') });
   const distDir = join(rootDir, 'dist');
+  await verifyDistAssets(distDir);
   await writePublicDataManifest(distDir);
   await generateSeoFiles(rootDir, distDir);
   console.log('✓ static site → dist/');
