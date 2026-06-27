@@ -6,10 +6,8 @@
   "defaultTemplate": "default",
   "exampleData": "data/example.json",
   "links": {
-    "github": "https://github.com/avysel",
     "jsonResume": "https://jsonresume.org/schema",
-    "jsonResumeHome": "https://jsonresume.org/",
-    "source": "https://github.com/avysel/cvtwist"
+    "jsonResumeHome": "https://jsonresume.org/"
   },
   "googleAnalyticsId": "G-JYDM9BJ8ZP",
   "provenance": {
