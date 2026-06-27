@@ -46,13 +46,13 @@
 
         <div class="resume__body">
             {{#if basics.summary}}
-            <section class="section">
+            <section class="section section--atomic">
                 <h2>{{labels.profile}}</h2>
                 <p class="summary">{{basics.summary}}</p>
             </section>
             {{/if}}
             {{#if work}}
-            <section class="section">
+            <section class="section section--splittable">
                 <h2>{{labels.experience}}</h2>
                 <div class="timeline">
                     {{#each work}}
@@ -78,7 +78,7 @@
             {{/if}}
 
             {{#if education}}
-            <section class="section">
+            <section class="section section--atomic">
                 <h2>{{labels.education}}</h2>
                 <div class="timeline">
                     {{#each education}}
@@ -101,7 +101,7 @@
             {{/if}}
 
             {{#if skills}}
-            <section class="section">
+            <section class="section section--atomic">
                 <h2>{{labels.skills}}</h2>
                 {{#each skills}}
                 <div class="skill-group">
@@ -117,7 +117,7 @@
             {{/if}}
 
             {{#if languages}}
-            <section class="section section--compact">
+            <section class="section section--compact section--atomic">
                 <h2>{{labels.languages}}</h2>
                 <ul class="lang-list">
                     {{#each languages}}
@@ -128,7 +128,7 @@
             {{/if}}
 
             {{#if certificates}}
-            <section class="section section--compact">
+            <section class="section section--compact section--atomic">
                 <h2>{{labels.certificates}}</h2>
                 <ul class="simple-list">
                     {{#each certificates}}
@@ -139,7 +139,7 @@
             {{/if}}
 
             {{#if projects}}
-            <section class="section">
+            <section class="section section--splittable">
                 <h2>{{labels.projects}}</h2>
                 <div class="timeline">
                     {{#each projects}}
@@ -167,7 +167,7 @@
             {{/if}}
 
             {{#if volunteer}}
-            <section class="section">
+            <section class="section section--splittable">
                 <h2>{{labels.volunteer}}</h2>
                 <div class="timeline">
                     {{#each volunteer}}
@@ -193,7 +193,7 @@
             {{/if}}
 
             {{#if awards}}
-            <section class="section">
+            <section class="section section--atomic">
                 <h2>{{labels.awards}}</h2>
                 <div class="timeline timeline--compact">
                     {{#each awards}}
@@ -212,7 +212,7 @@
             {{/if}}
 
             {{#if publications}}
-            <section class="section">
+            <section class="section section--atomic">
                 <h2>{{labels.publications}}</h2>
                 <div class="timeline timeline--compact">
                     {{#each publications}}
@@ -231,7 +231,7 @@
             {{/if}}
 
             {{#if references}}
-            <section class="section">
+            <section class="section section--atomic">
                 <h2>{{labels.references}}</h2>
                 {{#each references}}
                 <blockquote class="reference">
@@ -243,7 +243,7 @@
             {{/if}}
 
             {{#if interests}}
-            <section class="section section--compact">
+            <section class="section section--compact section--atomic">
                 <h2>{{labels.interests}}</h2>
                 <ul class="simple-list">
                     {{#each interests}}

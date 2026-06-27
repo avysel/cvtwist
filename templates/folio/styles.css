@@ -363,7 +363,6 @@ a {
     color: var(--copper);
 }
 
-
 .entry-org-name {
     font-weight: 500;
 }
@@ -379,7 +378,6 @@ a {
 .entry-org-name a:hover {
     text-decoration: underline;
 }
-
 
 @media print {
     @page {
@@ -420,20 +418,9 @@ a {
 
     .block,
     .aside-block {
-        break-inside: auto;
-        page-break-inside: auto;
-    }
-
-    .entry {
-        break-inside: avoid;
-        page-break-inside: avoid;
-        orphans: 2;
-        widows: 2;
     }
 
     .entry__head {
-        break-after: avoid;
-        page-break-after: avoid;
     }
 }
 

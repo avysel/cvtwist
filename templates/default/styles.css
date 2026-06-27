@@ -219,7 +219,6 @@ a {
     color: var(--text);
 }
 
-
 .entry-org-name {
     font-weight: 500;
 }
@@ -235,7 +234,6 @@ a {
 .entry-org-name a:hover {
     text-decoration: underline;
 }
-
 
 @media print {
     @page {
@@ -256,24 +254,6 @@ a {
         background: #fff !important;
         box-decoration-break: clone;
         -webkit-box-decoration-break: clone;
-    }
-
-    .section {
-        break-inside: auto;
-        page-break-inside: auto;
-    }
-
-    .entry,
-    .side-entry {
-        break-inside: avoid;
-        page-break-inside: avoid;
-        orphans: 2;
-        widows: 2;
-    }
-
-    .entry-row {
-        break-after: avoid;
-        page-break-after: avoid;
     }
 }
 

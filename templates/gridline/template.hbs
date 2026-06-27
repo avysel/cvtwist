@@ -27,7 +27,7 @@
 
         {{#if basics.summary}}
         <hr class="rule">
-        <section class="split">
+        <section class="split section--atomic">
             <h2 class="split__label">{{labels.profile}}</h2>
             <div class="split__content prose">{{basics.summary}}</div>
         </section>
@@ -35,7 +35,7 @@
 
         {{#hasContactInfo}}
         <hr class="rule">
-        <section class="split">
+        <section class="split section--atomic">
             <h2 class="split__label">{{labels.socialNetworks}}</h2>
             <ul class="social-grid split__content">
                 {{#if basics.email}}
@@ -66,7 +66,7 @@
         {{/hasContactInfo}}
         {{#if work}}
         <hr class="rule">
-        <section class="split">
+        <section class="split section--splittable">
             <h2 class="split__label">{{labels.recentExperience}}</h2>
             <div class="split__content">
                 {{#each work}}
@@ -114,7 +114,7 @@
 
         {{#if education}}
         <hr class="rule">
-        <section class="split">
+        <section class="split section--atomic">
             <h2 class="split__label">{{labels.education}}</h2>
             <div class="split__content">
                 {{#each education}}
@@ -137,7 +137,7 @@
 
         {{#if skills}}
         <hr class="rule">
-        <section class="split">
+        <section class="split section--atomic">
             <h2 class="split__label">{{labels.skills}}</h2>
             <div class="split__content">
                 {{#each skills}}
@@ -152,7 +152,7 @@
 
         {{#if languages}}
         <hr class="rule">
-        <section class="split split--compact">
+        <section class="split split--compact section--atomic">
             <h2 class="split__label">{{labels.languages}}</h2>
             <ul class="lang-list split__content prose">
                 {{#each languages}}
@@ -164,7 +164,7 @@
 
         {{#if certificates}}
         <hr class="rule">
-        <section class="split split--compact">
+        <section class="split split--compact section--atomic">
             <h2 class="split__label">{{labels.certificates}}</h2>
             <ul class="simple-list split__content">
                 {{#each certificates}}
@@ -176,7 +176,7 @@
 
         {{#if projects}}
         <hr class="rule">
-        <section class="split">
+        <section class="split section--splittable">
             <h2 class="split__label">{{labels.projects}}</h2>
             <div class="split__content">
                 {{#each projects}}
@@ -206,7 +206,7 @@
 
         {{#if volunteer}}
         <hr class="rule">
-        <section class="split">
+        <section class="split section--splittable">
             <h2 class="split__label">{{labels.volunteer}}</h2>
             <div class="split__content">
                 {{#each volunteer}}
@@ -239,7 +239,7 @@
 
         {{#if awards}}
         <hr class="rule">
-        <section class="split">
+        <section class="split section--atomic">
             <h2 class="split__label">{{labels.awards}}</h2>
             <div class="split__content">
                 {{#each awards}}
@@ -258,7 +258,7 @@
 
         {{#if publications}}
         <hr class="rule">
-        <section class="split">
+        <section class="split section--atomic">
             <h2 class="split__label">{{labels.publications}}</h2>
             <div class="split__content">
                 {{#each publications}}
@@ -277,7 +277,7 @@
 
         {{#if references}}
         <hr class="rule">
-        <section class="split">
+        <section class="split section--atomic">
             <h2 class="split__label">{{labels.references}}</h2>
             <div class="split__content">
                 {{#each references}}
@@ -292,7 +292,7 @@
 
         {{#if interests}}
         <hr class="rule">
-        <section class="split split--compact">
+        <section class="split split--compact section--atomic">
             <h2 class="split__label">{{labels.interests}}</h2>
             <ul class="simple-list split__content">
                 {{#each interests}}

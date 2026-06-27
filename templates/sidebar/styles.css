@@ -65,7 +65,7 @@
             padding: var(--inner-y) var(--inner-x-main);
         }
 
-        /* Left sidebar — contact only */
+        /* Left sidebar — contact, skills, education, languages */
         .sidebar {
             order: 1;
             width: 33.333%;
@@ -286,7 +286,7 @@
             color: var(--color-text-light);
         }
         
-        /* Skills in sidebar */
+        /* Skills */
         .skills-list {
             list-style: none;
             padding: 0;
@@ -303,7 +303,7 @@
         
         .skills-list > li strong {
             font-weight: 600;
-            color: var(--color-text-light);
+            color: var(--color-text);
             font-size: 10pt;
             display: block;
             margin-bottom: 0.4em;
@@ -319,7 +319,7 @@
         
         .skills-list ul li {
             font-size: 9pt;
-            color: var(--color-text-light-muted);
+            color: var(--color-text-muted);
             line-height: 1.5;
             margin-bottom: 0.2em;
         }
@@ -327,8 +327,16 @@
         .skills-list ul li:last-child {
             margin-bottom: 0;
         }
+
+        .sidebar .skills-list > li strong {
+            color: var(--color-text-light);
+        }
+
+        .sidebar .skills-list ul li {
+            color: var(--color-text-light-muted);
+        }
         
-        /* Education in sidebar */
+        /* Education */
         .education-item {
             margin-bottom: 1em;
         }
@@ -339,23 +347,32 @@
         
         .education-item-title {
             font-weight: 600;
-            color: var(--color-text-light);
+            color: var(--color-text);
             font-size: 10pt;
             margin-bottom: 0.25em;
         }
         
         .education-item-school {
-            color: var(--color-text-light-muted);
+            color: var(--color-text-muted);
             font-size: 9pt;
             margin-bottom: 0.15em;
         }
         
         .education-item-dates {
-            color: var(--color-text-light-muted);
+            color: var(--color-text-muted);
             font-size: 8.5pt;
         }
+
+        .sidebar .education-item-title {
+            color: var(--color-text-light);
+        }
+
+        .sidebar .education-item-school,
+        .sidebar .education-item-dates {
+            color: var(--color-text-light-muted);
+        }
         
-        /* Languages in sidebar */
+        /* Languages */
         .language-item {
             margin-bottom: 0.75em;
         }
@@ -366,13 +383,21 @@
         
         .language-name {
             font-weight: 600;
-            color: var(--color-text-light);
+            color: var(--color-text);
             font-size: 10pt;
         }
         
         .language-level {
-            color: var(--color-text-light-muted);
+            color: var(--color-text-muted);
             font-size: 9pt;
+        }
+
+        .sidebar .language-name {
+            color: var(--color-text-light);
+        }
+
+        .sidebar .language-level {
+            color: var(--color-text-light-muted);
         }
         
         /* Links */
@@ -449,7 +474,6 @@
 .entry-org-name a:hover {
     text-decoration: underline;
 }
-
 
 @media print {
             @page {
@@ -530,38 +554,23 @@
             }
 
             .contact-social {
-                break-inside: avoid !important;
-                page-break-inside: avoid !important;
             }
 
             .contact-profile {
-                break-inside: avoid !important;
-                page-break-inside: avoid !important;
             }
             
             .sidebar section {
-                break-inside: auto;
-                page-break-inside: auto;
                 margin-bottom: 0.5em;
             }
             
             .main-content section {
-                break-inside: auto;
-                page-break-inside: auto;
                 margin-bottom: 0.75em;
             }
 
             .experience-header {
-                break-after: avoid;
-                page-break-after: avoid;
             }
 
-            article {
-                break-inside: avoid;
-                page-break-inside: avoid;
-                orphans: 2;
-                widows: 2;
-            }
+            article {            }
             
             /* Reduce spacing in sidebar for print to fit more content on page 1 */
             .sidebar .skills-list {

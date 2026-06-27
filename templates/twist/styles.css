@@ -369,22 +369,10 @@ a {
         -webkit-print-color-adjust: exact;
     }
 
-    .section {
-        break-inside: auto;
-        page-break-inside: auto;
-    }
-
     .entry,
-    .side-item {
-        break-inside: avoid;
-        page-break-inside: avoid;
-        orphans: 2;
-        widows: 2;
-    }
+    .side-item {    }
 
     .entry-head {
-        break-after: avoid;
-        page-break-after: avoid;
     }
 }
 

@@ -182,12 +182,29 @@ print-color-adjust: exact;
 
 ### Page breaks
 
-| Element | Rule | Reason |
-|---------|------|--------|
-| Section (`section`, `.resume-section`, …) | `break-inside: auto` | Long sections may span pages |
-| Entry (job, degree, project, …) | `break-inside: avoid` + `orphans: 2; widows: 2` | Do not split one entry across pages if possible |
-| Entry header (title + dates) | `break-after: avoid` | Keep title with its body |
-| Section `h2` | **Avoid** `break-after: avoid` if it leaves large empty gaps | Often causes bad pagination |
+Pagination rules are **shared** across all templates: [`lib/print-pagination.mjs`](lib/print-pagination.mjs) is injected into every rendered CV via [`lib/print-utils.js`](lib/print-utils.js). Tag each `<section>` in `template.hbs` with a modifier class — do **not** duplicate these rules in `styles.css`.
+
+#### Section modifiers (required)
+
+| Class | JSON Resume sections | Print behaviour |
+|-------|---------------------|-----------------|
+| `section--splittable` | `work`, `projects`, `volunteer` | Section may span pages; each item (`.entry`, `article`, `.work-block`) stays intact |
+| `section--atomic` | `basics.summary`, `education`, `skills`, `languages`, `certificates`, `awards`, `publications`, `references`, `interests` | Whole section on one page (designed to fit; browser may split if content is exceptionally long) |
+
+Add the modifier next to the template’s section class, e.g. `class="section section--splittable"` or `class="main-section section--atomic"`.
+
+#### Rules (handled by shared CSS)
+
+| Element | Rule |
+|---------|------|
+| `.section--splittable` | `break-inside: auto` |
+| `.section--splittable > h2` | `break-after: avoid` |
+| `.section--splittable > h2 + .entry`, `h2 + article`, `h2 + .split__content > :first-child` | `break-before: avoid` (title + first item stay together when they fit) |
+| `.section--splittable .entry`, `article`, `.work-block` | `break-inside: avoid` + `orphans: 2; widows: 2` (each item unbreakable; section still spans pages) |
+| `.section--splittable .entry-row`, `.entry-head`, `.experience-header`, `.work-role__head`, `.bubble-card-head` | `break-inside: avoid` |
+| `.section--atomic` | `break-inside: avoid` |
+
+Do **not** wrap splittable items in a `break-inside: avoid` container (e.g. grouping `h2` + full first entry) — if the block does not fit in the remaining space, the whole group jumps to the next page and wastes space.
 
 In `@media print`, reset screen-only constraints:
 
@@ -226,8 +243,9 @@ Pattern B structure:
 
 Not enforced by the build, but recommended for consistency with existing templates:
 
-- **`.entry`**: one résumé item (experience, education, …); use for `break-inside: avoid`.
-- **`.section`** / **`.resume-section`**: group of entries; use for `break-inside: auto`.
+- **`.section--splittable`** / **`.section--atomic`**: print pagination modifiers (required on every section); see [Page breaks](#page-breaks).
+- **`.entry`**: one résumé item in splittable sections (experience, project, …).
+- **`.section`** / **`.resume-section`**: section wrapper; always pair with a pagination modifier.
 - Inner **content** wrapper inside a colored zone: carries padding and `box-decoration-break: clone`.
 
 ### Readability checklist
@@ -236,7 +254,7 @@ Before opening a PR:
 
 - [ ] `@media print` block present with `@page { size: A4; margin: 0 }`
 - [ ] `--inner-y: 13mm` and cloned padding on the text container (`box-decoration-break: clone`)
-- [ ] Entries use `break-inside: avoid`; sections use `break-inside: auto`
+- [ ] Every section tagged `section--splittable` or `section--atomic` (pagination CSS comes from `print-utils`, not `styles.css`)
 - [ ] Colored areas: bleed + inner content padding; `print-color-adjust: exact`
 - [ ] Preview OK on screen with `data/example.json`
 - [ ] **Print / PDF** tested on **2+ pages** (add extra work entries locally if needed)
@@ -250,7 +268,8 @@ Before opening a PR:
 - `@page` top/bottom margin instead of cloned `--inner-y` padding on single-column layouts → inconsistent gaps between pages (prefer pattern A).
 - Keeping `min-height: 297mm` in print → extra blank pages.
 - `overflow: hidden` on `.resume` → clipped content.
-- `break-inside: avoid` on an entire long section → huge whitespace at page bottom.
+- `break-inside: avoid` on an entire splittable item (`.entry`, `.work-block`) or on a wrapper around `h2` + first item → huge whitespace at page bottom when the block does not fit
+- `break-after: avoid` on every section `h2` globally (not scoped to `.section--splittable > h2`) → can push a whole section to the next page
 - Visible URL duplicated next to link labels → use [shared link helpers](#available-handlebars-helpers) and see [ATS compatibility](#ats-compatibility).
 
 ## ATS compatibility

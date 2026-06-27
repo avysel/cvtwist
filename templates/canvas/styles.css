@@ -353,24 +353,6 @@ a {
         print-color-adjust: exact;
         -webkit-print-color-adjust: exact;
     }
-
-    .section {
-        break-inside: auto;
-        page-break-inside: auto;
-    }
-
-    .entry,
-    .side-entry {
-        break-inside: avoid;
-        page-break-inside: avoid;
-        orphans: 2;
-        widows: 2;
-    }
-
-    .entry-row {
-        break-after: avoid;
-        page-break-after: avoid;
-    }
 }
 
 @media (max-width: 640px) {

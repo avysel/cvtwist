@@ -295,25 +295,10 @@ body {
     .section {
         padding: 0;
         margin-bottom: 1.35rem;
-        break-inside: auto;
-        page-break-inside: auto;
     }
 
     .resume > .section:last-child {
         margin-bottom: 0;
-    }
-
-    .entry,
-    .side-entry {
-        break-inside: avoid;
-        page-break-inside: avoid;
-        orphans: 2;
-        widows: 2;
-    }
-
-    .entry-row {
-        break-after: avoid;
-        page-break-after: avoid;
     }
 }
 

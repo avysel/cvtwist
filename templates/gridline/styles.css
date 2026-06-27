@@ -385,23 +385,10 @@ a {
         -webkit-box-decoration-break: clone;
     }
 
-    .section {
-        break-inside: auto;
-        page-break-inside: auto;
-    }
-
     .work-block,
-    .side-entry {
-        break-inside: avoid;
-        page-break-inside: avoid;
-        orphans: 2;
-        widows: 2;
-    }
 
     .work-role__head,
     .side-entry__head {
-        break-after: avoid;
-        page-break-after: avoid;
     }
 }
 

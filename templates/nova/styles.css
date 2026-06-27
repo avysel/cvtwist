@@ -442,32 +442,15 @@ a {
         z-index: -1;
     }
 
-    .rail-top {
-        break-inside: avoid;
-        page-break-inside: avoid;
-    }
+    .rail-top {    }
 
-    .contact li {
-        break-inside: avoid;
-        page-break-inside: avoid;
-    }
-
-    .entry {
-        break-inside: avoid;
-        page-break-inside: avoid;
-        orphans: 2;
-        widows: 2;
-    }
+    .contact li {    }
 
     .main-section,
     .rail-section {
-        break-inside: auto;
-        page-break-inside: auto;
     }
 
     .entry-head {
-        break-after: avoid;
-        page-break-after: avoid;
     }
 }
 

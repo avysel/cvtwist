@@ -296,23 +296,8 @@ a {
         -webkit-box-decoration-break: clone;
     }
 
-    .section {
-        break-inside: auto;
-        page-break-inside: auto;
-    }
-
     .entry,
-    .edu-entry {
-        break-inside: avoid;
-        page-break-inside: avoid;
-        orphans: 2;
-        widows: 2;
-    }
-
-    .entry-row {
-        break-after: avoid;
-        page-break-after: avoid;
-    }
+    .edu-entry {    }
 
     .section--profile .summary {
         print-color-adjust: exact;

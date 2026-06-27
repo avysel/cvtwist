@@ -302,24 +302,6 @@ a:hover {
         box-decoration-break: clone;
         -webkit-box-decoration-break: clone;
     }
-
-    .section {
-        break-inside: auto;
-        page-break-inside: auto;
-    }
-
-    .entry,
-    .side-entry {
-        break-inside: avoid;
-        page-break-inside: avoid;
-        orphans: 2;
-        widows: 2;
-    }
-
-    .entry-row {
-        break-after: avoid;
-        page-break-after: avoid;
-    }
 }
 
 @media (max-width: 640px) {

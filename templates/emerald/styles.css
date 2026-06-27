@@ -127,11 +127,11 @@ body {
 }
 
 .section {
-    margin-bottom: 1.35rem;
+    margin-bottom: 2.7rem;
 }
 
 .section--compact {
-    margin-bottom: 0.85rem;
+    margin-bottom: 1.7rem;
 }
 
 .section h2 {
@@ -326,7 +326,6 @@ a {
     color: var(--green);
 }
 
-
 .entry-org-name {
     font-weight: 500;
 }
@@ -342,7 +341,6 @@ a {
 .entry-org-name a:hover {
     text-decoration: underline;
 }
-
 
 @media print {
     @page {
@@ -372,21 +370,6 @@ a {
     }
 
     section {
-        break-inside: auto;
-        page-break-inside: auto;
-    }
-
-    .entry,
-    .side-entry {
-        break-inside: avoid;
-        page-break-inside: avoid;
-        orphans: 2;
-        widows: 2;
-    }
-
-    .entry-row {
-        break-after: avoid;
-        page-break-after: avoid;
     }
 }
 

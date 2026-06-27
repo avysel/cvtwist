@@ -301,7 +301,6 @@ a {
     color: var(--ink);
 }
 
-
 .entry-org-name {
     font-weight: 500;
 }
@@ -317,7 +316,6 @@ a {
 .entry-org-name a:hover {
     text-decoration: underline;
 }
-
 
 @media print {
     @page {
@@ -343,22 +341,7 @@ a {
     }
 
     .section {
-        break-inside: auto;
-        page-break-inside: auto;
         background: #fff !important;
-    }
-
-    .entry,
-    .side-entry {
-        break-inside: avoid;
-        page-break-inside: avoid;
-        orphans: 2;
-        widows: 2;
-    }
-
-    .entry-row {
-        break-after: avoid;
-        page-break-after: avoid;
     }
 
     .entry-date {

@@ -116,11 +116,11 @@ body {
 }
 
 .section {
-    margin-bottom: 1.4rem;
+    margin-bottom: 2.8rem;
 }
 
 .section--compact {
-    margin-bottom: 0.9rem;
+    margin-bottom: 1.8rem;
 }
 
 .section h2 {
@@ -146,12 +146,12 @@ body {
     padding-left: var(--timeline-pad);
 }
 
-.timeline::before {
+.timeline__item:not(:last-child)::after {
     content: '';
     position: absolute;
-    left: var(--timeline-line);
-    top: 0.45rem;
-    bottom: 0.15rem;
+    left: calc(-1 * var(--timeline-pad) + var(--timeline-line));
+    top: calc(0.45rem + 4px);
+    bottom: 0;
     width: 2px;
     background: var(--accent-line);
     print-color-adjust: exact;
@@ -384,25 +384,13 @@ a {
         box-decoration-break: clone;
     }
 
-    .section {
-        break-inside: auto;
-        page-break-inside: auto;
-    }
-
-    .timeline__item {
-        break-inside: avoid;
-        page-break-inside: avoid;
-        orphans: 2;
-        widows: 2;
-    }
+    .timeline__item {    }
 
     .timeline__content h3 {
-        break-after: avoid;
-        page-break-after: avoid;
     }
 
     .timeline__marker,
-    .timeline::before,
+    .timeline__item::after,
     .pill {
         print-color-adjust: exact;
         -webkit-print-color-adjust: exact;

@@ -53,13 +53,13 @@
 
         <main class="main">
             {{#if basics.summary}}
-            <section class="zone zone-violet">
+            <section class="zone zone-violet section--atomic">
                 <h2><span class="title-bubble">{{labels.profile}}</span></h2>
                 <p class="summary">{{basics.summary}}</p>
             </section>
             {{/if}}
             {{#if work}}
-            <section class="zone zone-cyan">
+            <section class="zone zone-cyan section--splittable">
                 <h2><span class="title-bubble">{{labels.experience}}</span></h2>
                 {{#each work}}
                 <article class="bubble-card">
@@ -84,7 +84,7 @@
             {{/if}}
 
                 {{#if education}}
-                <section class="zone zone-orange zone-half">
+                <section class="zone zone-orange zone-half section--atomic">
                     <h2><span class="title-bubble">{{labels.education}}</span></h2>
                     {{#each education}}
                     <div class="mini-bubble">
@@ -101,7 +101,7 @@
                 {{/if}}
 
             {{#if skills}}
-            <section class="zone zone-lime">
+            <section class="zone zone-lime section--atomic">
                 <h2><span class="title-bubble">{{labels.skills}}</span></h2>
                 {{#each skills}}
                 <div class="skill-zone">
@@ -117,7 +117,7 @@
             {{/if}}
 
                 {{#if languages}}
-                <section class="zone zone-magenta zone-half">
+                <section class="zone zone-magenta zone-half section--atomic">
                     <h2><span class="title-bubble">{{labels.languages}}</span></h2>
                     <ul class="lang-list">
                         {{#each languages}}
@@ -128,7 +128,7 @@
                 {{/if}}
 
             {{#if certificates}}
-            <section class="zone zone-lime">
+            <section class="zone zone-lime section--atomic">
                 <h2><span class="title-bubble">{{labels.certificates}}</span></h2>
                 <ul class="lang-list">
                     {{#each certificates}}
@@ -139,7 +139,7 @@
             {{/if}}
 
             {{#if projects}}
-            <section class="zone zone-yellow">
+            <section class="zone zone-yellow section--splittable">
                 <h2><span class="title-bubble">{{labels.projects}}</span></h2>
                 {{#each projects}}
                 <article class="bubble-card">
@@ -166,7 +166,7 @@
             {{/if}}
 
             {{#if volunteer}}
-            <section class="zone zone-cyan">
+            <section class="zone zone-cyan section--splittable">
                 <h2><span class="title-bubble">{{labels.volunteer}}</span></h2>
                 {{#each volunteer}}
                 <article class="bubble-card">
@@ -191,7 +191,7 @@
             {{/if}}
 
             {{#if awards}}
-            <section class="zone zone-yellow">
+            <section class="zone zone-yellow section--atomic">
                 <h2><span class="title-bubble">{{labels.awards}}</span></h2>
                 {{#each awards}}
                 <article class="bubble-card">
@@ -209,7 +209,7 @@
             {{/if}}
 
             {{#if publications}}
-            <section class="zone zone-yellow">
+            <section class="zone zone-yellow section--atomic">
                 <h2><span class="title-bubble">{{labels.publications}}</span></h2>
                 {{#each publications}}
                 <article class="bubble-card">
@@ -227,7 +227,7 @@
             {{/if}}
 
             {{#if references}}
-            <section class="zone zone-violet">
+            <section class="zone zone-violet section--atomic">
                 <h2><span class="title-bubble">{{labels.references}}</span></h2>
                 {{#each references}}
                 <blockquote class="reference">
@@ -239,7 +239,7 @@
             {{/if}}
 
             {{#if interests}}
-            <section class="zone zone-lime">
+            <section class="zone zone-lime section--atomic">
                 <h2><span class="title-bubble">{{labels.interests}}</span></h2>
                 <ul class="lang-list">
                     {{#each interests}}

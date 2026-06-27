@@ -39,13 +39,13 @@
         </header>
 
         {{#if basics.summary}}
-        <section class="section">
+        <section class="section section--atomic">
             <h2>{{labels.profile}}</h2>
             <p class="summary">{{basics.summary}}</p>
         </section>
         {{/if}}
         {{#if work}}
-        <section class="section">
+        <section class="section section--splittable">
             <h2>{{labels.experience}}</h2>
             {{#each work}}
             <article class="entry">
@@ -70,7 +70,7 @@
         {{/if}}
 
         {{#if education}}
-        <section class="section">
+        <section class="section section--atomic">
             <h2>{{labels.education}}</h2>
             {{#each education}}
             <div class="side-entry">
@@ -87,7 +87,7 @@
         {{/if}}
 
         {{#if skills}}
-        <section class="section">
+        <section class="section section--atomic">
             <h2>{{labels.skills}}</h2>
             {{#each skills}}
             <div class="skill-row">
@@ -99,7 +99,7 @@
         {{/if}}
 
         {{#if languages}}
-        <section class="section">
+        <section class="section section--atomic">
             <h2>{{labels.languages}}</h2>
             <ul class="lang-list">
                 {{#each languages}}
@@ -110,7 +110,7 @@
         {{/if}}
 
         {{#if certificates}}
-        <section class="section">
+        <section class="section section--atomic">
             <h2>{{labels.certificates}}</h2>
             <ul class="simple-list">
                 {{#each certificates}}
@@ -121,7 +121,7 @@
         {{/if}}
 
         {{#if projects}}
-        <section class="section">
+        <section class="section section--splittable">
             <h2>{{labels.projects}}</h2>
             {{#each projects}}
             <article class="entry">
@@ -148,7 +148,7 @@
         {{/if}}
 
         {{#if volunteer}}
-        <section class="section">
+        <section class="section section--splittable">
             <h2>{{labels.volunteer}}</h2>
             {{#each volunteer}}
             <article class="entry">
@@ -173,7 +173,7 @@
         {{/if}}
 
         {{#if awards}}
-        <section class="section">
+        <section class="section section--atomic">
             <h2>{{labels.awards}}</h2>
             {{#each awards}}
             <article class="entry">
@@ -191,7 +191,7 @@
         {{/if}}
 
         {{#if publications}}
-        <section class="section">
+        <section class="section section--atomic">
             <h2>{{labels.publications}}</h2>
             {{#each publications}}
             <article class="entry">
@@ -209,7 +209,7 @@
         {{/if}}
 
         {{#if references}}
-        <section class="section">
+        <section class="section section--atomic">
             <h2>{{labels.references}}</h2>
             {{#each references}}
             <blockquote class="reference">
@@ -221,7 +221,7 @@
         {{/if}}
 
         {{#if interests}}
-        <section class="section">
+        <section class="section section--atomic">
             <h2>{{labels.interests}}</h2>
             <ul class="simple-list">
                 {{#each interests}}
