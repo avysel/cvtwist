@@ -2,8 +2,6 @@
 
 A template is an HTML + CSS layout that turns [JSON Resume](https://jsonresume.org/schema) into a printable CV. This guide explains how to add one to the generator.
 
-> On the deployed site: [create-template.html](create-template.html), or `npm run dev` then `/create-template.html`.
-
 ## In brief
 
 Each template is a folder under `templates/`:

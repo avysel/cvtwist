@@ -48,7 +48,7 @@ npx serve dist -p 3456
 ### Typical workflow
 
 1. Edit `client/`, `templates/`, `i18n/`, `index.html`, etc.
-2. Test on the generator (`/`) and other pages (`/faq.html`, `/create-template.html`, …).
+2. Test on the generator (`/`) and other public pages (`/faq.html`, `/terms.html`, …).
 3. New or changed UI copy → key in **both** `i18n/fr.json` and `i18n/en.json` (`tool.*`).
 4. Before merging: run `npm run build` to verify the build passes.
 
@@ -107,7 +107,7 @@ Commit the generated `.webp` files for faster `npm run dev` without re-running P
 | `dist/` | **Deployable output** (generated; do not edit by hand) |
 | `extension/` | Chrome extension (`/?import=1`) |
 
-Pages: `index.html` (generator), `create-template.html` (template guide), `faq.html`. Nav via `client/shell.js`.
+Pages: `index.html` (generator), `faq.html`, `terms.html`. Nav via `client/shell.js`. `create-template.html` is kept in the repo as an archived guide (not linked, `noindex`); see [CREATE-TEMPLATE.md](CREATE-TEMPLATE.md).
 
 ### HTML pages: `<head>` vs shell
 
