@@ -25,7 +25,7 @@ npm run dev
 
 **Do not open via `file://`**. ES modules and `fetch` are blocked. Always use the dev server.
 
-[Vite](https://vite.dev/) serves the repo with hot reload. Shared `<head>` fragments (analytics, theme bootstrap, SEO) are injected at dev and build time via `lib/vite-page-head-plugin.mjs` (same output as production).
+[Vite](https://vite.dev/) serves the repo with hot reload. Shared `<head>` fragments (analytics, theme bootstrap, canonical/hreflang, OG) and **FR static copy** for public pages are injected at dev and build time via `lib/vite-page-head-plugin.mjs` (same output as production).
 
 To test the production build locally:
 
@@ -95,8 +95,10 @@ Commit the generated `.webp` files for faster `npm run dev` without re-running P
 | `client/form-editor.js`, `lib/resume-form.js` | Form editor |
 | `client/shell.js`, `client/landing.js` | Nav, footer, locale, theme toggle (runtime `<body>` chrome) |
 | `lib/` | Shared logic imported by client code and Node build scripts |
-| `lib/page-head.mjs` | `<head>` transform (gtag, theme, SEO tags) |
-| `lib/vite-page-head-plugin.mjs` | Vite plugin wrapping `processHtmlHead` |
+| `lib/page-head.mjs` | `<head>` transform (gtag, theme, canonical, hreflang) |
+| `lib/inject-static-fr.mjs` | Build-time FR copy + social meta in public HTML |
+| `lib/seo.mjs` | `SEO_HTML_PAGES`, `socialMetaTags()`, `robots.txt` / `sitemap.xml` |
+| `lib/vite-page-head-plugin.mjs` | Vite plugin: `processHtmlHead` + `injectStaticFr` at dev and build |
 | `lib/render.js`, `lib/helpers.js` | Handlebars rendering (Node + browser) |
 | `templates/{id}/` | `template.hbs`, `styles.css`, `manifest.json` (required; [schema](CREATE-TEMPLATE.md#4-add-manifestjson)) |
 | `i18n/` | UI labels + CV section labels (`fr`, `en`) |
@@ -109,14 +111,32 @@ Commit the generated `.webp` files for faster `npm run dev` without re-running P
 
 Pages: `index.html` (generator), `faq.html`, `terms.html`. Nav via `client/shell.js`. `create-template.html` is kept in the repo as an archived guide (not linked, `noindex`); see [CREATE-TEMPLATE.md](CREATE-TEMPLATE.md).
 
-### HTML pages: `<head>` vs shell
+### HTML pages: `<head>`, static FR injection, shell
 
-Source HTML files keep page-specific metadata (title, description, stylesheets) and two markers:
+Public pages (`index.html`, `faq.html`, `terms.html`) keep **empty** SEO placeholders in source (`<title>`, `<meta name="description">`, hero copy, article bodies). At **dev and build** time, `lib/vite-page-head-plugin.mjs` fills them so crawlers and social bots see French content without executing JS.
 
-- `<!-- cv-common-head -->`: replaced at dev/build with gtag (from `config/site.json` → `googleAnalyticsId`) and the theme inline script
-- `<!-- cv-seo-head -->`: replaced with canonical, hreflang, and `og:url` (requires `siteUrl` in config)
+**Pipeline** (same order in dev and production):
 
-Do **not** duplicate gtag or SEO tags in source HTML. Runtime navigation, footer, and locale switching stay in `client/shell.js`; external links (e.g. GitHub repo) use `config/site.json` → `links.source` with no hardcoded fallback.
+1. **`processHtmlHead`** (`lib/page-head.mjs`) — for pages listed in `SEO_HTML_PAGES` (`lib/seo.mjs`):
+   - `<!-- cv-common-head -->` → gtag (from `config/site.json` → `googleAnalyticsId`) + theme inline script
+   - `<!-- cv-seo-head -->` → canonical + hreflang (`fr`, `en`, `x-default`; requires `siteUrl` in config)
+2. **`injectStaticFr`** (`lib/inject-static-fr.mjs`) — default locale only (`config/site.json` → `defaultLocale`, currently **fr**):
+
+| Page | i18n source | Injected into HTML |
+|------|-------------|-------------------|
+| `index.html` | `i18n/fr.json` → `tool.*` | `<title>`, meta description, hero (h1, lead, benefits, CTAs), main editor labels |
+| `faq.html` | `i18n/faq-fr.json` | title, description, `#faq-content` (`html` field) |
+| `terms.html` | `i18n/terms-fr.json` | title, description, `#terms-content` (`html` field) |
+
+3. **Social meta** (`lib/seo.mjs` → `socialMetaTags()`) — inserted before `<!-- cv-seo-head -->` on the same pages: Open Graph (`og:*`) and Twitter Card tags, including `og:image` → `{siteUrl}/client/og.svg`.
+
+Do **not** duplicate gtag, canonical, hreflang, or OG tags in source HTML.
+
+**Runtime (browser):** `client/shell.js` injects nav/footer; `client/landing.js` + `client/seo.js` re-apply labels and SEO when the user picks **English** (`?lang=en` or locale switch). Static HTML stays FR; JS updates title, description, OG, and visible copy client-side. No hardcoded UI fallbacks in JS — strings live in `i18n/*.json` only.
+
+**Still JS-only** (not injected at build): `#site-header`, template gallery, FAQ JSON-LD (`client/seo.js` → `injectFaqJsonLd` on `/faq.html`).
+
+**Adding a public SEO page:** empty shell in repo + `data-page` on `<body>` + entry in `PAGE_IDS` (`client/shell.js`) + `SEO_HTML_PAGES` + Vite `rollupOptions.input` + FR locale file with `pageTitle`, `seoDescription`, and body (`html` or `tool.*` keys). Extend `injectStaticFr` / `staticFrForFile` if the page shape differs.
 
 **Locale** (`client/shell.js` → `getLocale`): URL `?lang=` → `localStorage` (`cv-generator-locale`) → browser language (`navigator.languages`) → `defaultLocale` in `config/site.json`.
 
