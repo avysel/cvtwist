@@ -35,7 +35,6 @@
   --hero-glow: transparent;
 }
 
-:root,
 [data-theme="light"] {
   --bg: #f4f5f7;
   --panel: #ffffff;
