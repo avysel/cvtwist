@@ -1,16 +1,23 @@
 import { defineConfig } from 'vite';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readFileSync } from 'node:fs';
 import { viteStaticCopy } from 'vite-plugin-static-copy';
 import { vitePageHeadPlugin } from './lib/vite-page-head-plugin.mjs';
 import { viteManifestPlugin } from './lib/vite-manifest-plugin.mjs';
 import { viteRawStaticPlugin } from './lib/vite-raw-static-plugin.mjs';
 
 const rootDir = dirname(fileURLToPath(import.meta.url));
+const appVersion = JSON.parse(
+  readFileSync(resolve(rootDir, 'package.json'), 'utf8'),
+).version;
 
 export default defineConfig({
   root: rootDir,
   publicDir: false,
+  define: {
+    __APP_VERSION__: JSON.stringify(appVersion),
+  },
   server: {
     port: 3456,
     strictPort: true,

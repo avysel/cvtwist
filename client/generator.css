@@ -1183,6 +1183,12 @@ body.is-resizing-panes iframe {
   font-size: 0.8125rem;
 }
 
+.site-footer__version {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
 .site-footer nav {
   display: flex;
   flex-wrap: wrap;

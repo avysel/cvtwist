@@ -1,13 +1,16 @@
 {
   "name": "cv-generator",
-  "version": "0.1.0",
+  "version": "0.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "node build.mjs",
     "preview": "vite preview",
-    "thumbnails": "node scripts/generate-thumbnails.mjs"
+    "thumbnails": "node scripts/generate-thumbnails.mjs",
+    "release:patch": "npm version patch -m \"chore(release): %s\" --sign && git push --follow-tags",
+    "release:minor": "npm version minor -m \"chore(release): %s\" --sign && git push --follow-tags",
+    "release:major": "npm version major -m \"chore(release): %s\" --sign && git push --follow-tags"
   },
   "dependencies": {
     "handlebars": "^4.7.8"

@@ -8,6 +8,9 @@ import { loadLocaleLabels } from './i18n.js';
 import { LOCALE_IDS, TEMPLATE_URL_PARAM } from '../lib/templates.js';
 import { pickLabel, setAriaLabel, setText } from './labels.js';
 
+/** Injected by Vite from package.json (`vite.config.mjs` → define). */
+const APP_VERSION = __APP_VERSION__;
+
 const LOCALE_KEY = 'cv-generator-locale';
 const SUPPORTED_LOCALES = new Set(['fr', 'en']);
 
@@ -153,6 +156,7 @@ function renderFooter() {
         <a href="index.html#app" id="footer-generator"></a>
         <a href="faq.html" id="footer-faq"></a>
         <a href="terms.html" id="footer-terms"></a>
+        <span class="site-footer__version">v${APP_VERSION}</span>
       </nav>
     </footer>
   `;
