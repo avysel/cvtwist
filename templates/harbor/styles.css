@@ -302,11 +302,11 @@ a {
 
 .resume-photo {
     flex-shrink: 0;
-    width: 68px;
-    height: 68px;
-    border-radius: 4px;
+    width: 76px;
+    height: 76px;
+    border-radius: 12px;
     object-fit: cover;
-    border: 1px solid var(--rule);
+    border: 2px solid var(--accent-soft);
 }
 
 @media print {

@@ -67,14 +67,16 @@ body {
 .header__identity {
     display: flex;
     align-items: flex-end;
-    gap: 0.85rem;
+    gap: 1rem;
 }
 
 .resume-photo {
-    width: 64px;
-    height: 64px;
-    object-fit: cover;
     flex-shrink: 0;
+    width: 76px;
+    height: 76px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 2px solid var(--accent-soft);
 }
 
 .header h1 {
