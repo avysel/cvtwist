@@ -164,6 +164,17 @@ export function createGenerator(Handlebars, elements, siteConfig) {
       .replace(/^-|-$/g, '') || 'resume';
   }
 
+  function resumeTimestamp() {
+    const now = new Date();
+    const yyyymmdd = now.getFullYear() +
+      String(now.getMonth() + 1).padStart(2, '0') +
+      String(now.getDate()).padStart(2, '0');
+    const hhmmss = String(now.getHours()).padStart(2, '0') +
+      String(now.getMinutes()).padStart(2, '0') +
+      String(now.getSeconds()).padStart(2, '0');
+    return yyyymmdd + hhmmss;
+  }
+
   function resumePrintTitle(name) {
     const trimmed = typeof name === 'string' ? name.trim() : '';
     const t = labels.tool || {};
@@ -755,7 +766,7 @@ export function createGenerator(Handlebars, elements, siteConfig) {
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.download = `${slug}-json-resume-data.json`;
+      link.download = `${slug}-json-resume-data-${resumeTimestamp()}.json`;
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 10_000);
       clearError();
@@ -770,7 +781,7 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     try {
       const resume = getResumeData();
       const slug = resumeSlug(resume.basics?.name);
-      downloadHtmlForDisplay(lastHtml, `${slug}-cv.html`);
+      downloadHtmlForDisplay(lastHtml, `${slug}-cv-${resumeTimestamp()}.html`);
       if (!openHtmlForDisplay(lastHtml) && labels.tool?.displayHtmlPopupBlocked) {
         showError(labels.tool.displayHtmlPopupBlocked);
       }
@@ -786,7 +797,7 @@ export function createGenerator(Handlebars, elements, siteConfig) {
       const resume = getResumeData();
       const slug = resumeSlug(resume.basics?.name);
       const context = buildRenderContext(resume, locale, labels, '', { dateFormat: 'full' });
-      downloadTexFile(compileTex(context), `${slug}-cv.tex`);
+      downloadTexFile(compileTex(context), `${slug}-cv-${resumeTimestamp()}.tex`);
     } catch (error) {
       showError(translateError(error));
     }
