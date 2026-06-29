@@ -167,8 +167,14 @@ export function createGenerator(Handlebars, elements, siteConfig) {
   function resumePrintTitle(name) {
     const trimmed = typeof name === 'string' ? name.trim() : '';
     const t = labels.tool || {};
+    const now = new Date();
+    const yyyymmdd = now.getFullYear() +
+      String(now.getMonth() + 1).padStart(2, '0') +
+      String(now.getDate()).padStart(2, '0');
     if (trimmed && t.printDocumentTitleNamed) {
-      return t.printDocumentTitleNamed.replace('{name}', trimmed);
+      return t.printDocumentTitleNamed
+        .replace('{name}', trimmed)
+        .replace('{date}', yyyymmdd);
     }
     return t.printDocumentTitle ?? '';
   }

@@ -85,7 +85,7 @@
     "footerNavLabel": "Footer links",
     "previewFrameTitle": "Resume preview",
     "printDocumentTitle": "CV",
-    "printDocumentTitleNamed": "{name} - CV",
+    "printDocumentTitleNamed": "{name} - CV - {date} - cvtwist",
     "importConfirm": "Import this data? Your current JSON will be replaced.",
     "importError": "Import failed: invalid data.",
     "footerSchema": "JSON Resume schema",

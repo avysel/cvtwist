@@ -84,7 +84,7 @@
     "footerNavLabel": "Liens du pied de page",
     "previewFrameTitle": "Aperçu du CV",
     "printDocumentTitle": "CV",
-    "printDocumentTitleNamed": "{name} - CV",
+    "printDocumentTitleNamed": "{name} - CV - {date} - cvtwist",
     "importConfirm": "Importer ces données ? Le JSON en cours sera remplacé.",
     "importError": "Import impossible : données invalides.",
     "footerSchema": "Schéma JSON Resume",
