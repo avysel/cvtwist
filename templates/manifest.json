@@ -36,6 +36,13 @@
       "dateFormat": "full"
     },
     {
+      "id": "corail",
+      "name": "Corail",
+      "thumbnail": "thumbnail-corail.webp",
+      "author": "CV Twist",
+      "dateFormat": "numeric"
+    },
+    {
       "id": "emerald",
       "name": "Emerald",
       "thumbnail": "thumbnail-emerald.webp",
