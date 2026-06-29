@@ -99,6 +99,13 @@
       "dateFormat": "numeric"
     },
     {
+      "id": "navy",
+      "name": "Navy",
+      "thumbnail": "thumbnail-navy.webp",
+      "author": "CV Twist",
+      "dateFormat": "numeric"
+    },
+    {
       "id": "nova",
       "name": "Nova",
       "thumbnail": "thumbnail-nova.webp",
