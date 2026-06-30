@@ -20,6 +20,8 @@ Docs : setup/build/déploiement → [DEVELOPERS.md](DEVELOPERS.md) · nouveau te
 
 Commit/push **uniquement sur ordre explicite**. Format : `git commit -S -m "type(scope): description"` (Conventional Commits). Pas de `--force`, `--no-verify`, amend si déjà poussé, ni modification de `git config`.
 
+**Push sur `main`** — demander confirmation explicite avant tout `git push` vers `main` ou `origin/main` (merge FF inclus), même si l'utilisateur a demandé un commit ou un push sur une autre branche. `staging` et les branches feature : push seulement sur ordre explicite, sans confirmation supplémentaire.
+
 **Workflow avant tout commit :** `git add` → proposer le message complet dans le chat (si identifiant/sécurité : remplacer par `[config]`) → **attendre validation explicite** → `git commit` dans un tour séparé. Jamais `git add && git commit` en une commande.
 
 ## Avant de terminer
