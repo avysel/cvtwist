@@ -71,31 +71,6 @@
         </section>
         {{/if}}
 
-        {{#if work}}
-        <section class="section section--splittable">
-            <h2>{{labels.experience}}</h2>
-            {{#each work}}
-            <article class="entry">
-                <div class="entry-row">
-                    <div class="entry-main">
-                        <h3>{{position}}</h3>
-                        <p class="entry-meta">{{{companyMetaHtml name description url location}}}</p>
-                        {{{entrySummaryHtml summary class="entry-meta"}}}
-                    </div>
-                    <time class="entry-date">{{formatDateRange startDate endDate}}</time>
-                </div>
-                {{#if highlights}}
-                <ul>
-                    {{#each highlights}}
-                    <li>{{{highlightHtml this}}}</li>
-                    {{/each}}
-                </ul>
-                {{/if}}
-            </article>
-            {{/each}}
-        </section>
-        {{/if}}
-
         {{#if skills}}
         <section class="section section--atomic">
             <h2>{{labels.skills}}</h2>
@@ -124,6 +99,31 @@
                         <p class="entry-meta">{{description}}</p>
                         {{/if}}
                         {{{projectExtraMetaHtml entity type roles keywords}}}
+                    </div>
+                    <time class="entry-date">{{formatDateRange startDate endDate}}</time>
+                </div>
+                {{#if highlights}}
+                <ul>
+                    {{#each highlights}}
+                    <li>{{{highlightHtml this}}}</li>
+                    {{/each}}
+                </ul>
+                {{/if}}
+            </article>
+            {{/each}}
+        </section>
+        {{/if}}
+
+        {{#if work}}
+        <section class="section section--splittable">
+            <h2>{{labels.experience}}</h2>
+            {{#each work}}
+            <article class="entry">
+                <div class="entry-row">
+                    <div class="entry-main">
+                        <h3>{{position}}</h3>
+                        <p class="entry-meta">{{{companyMetaHtml name description url location}}}</p>
+                        {{{entrySummaryHtml summary class="entry-meta"}}}
                     </div>
                     <time class="entry-date">{{formatDateRange startDate endDate}}</time>
                 </div>
