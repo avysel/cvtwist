@@ -344,12 +344,14 @@ body {
     border: 1px solid var(--border-soft);
 }
 
-.entry ul {
+.entry ul,
+.rail-item ul {
     list-style: none;
     padding: 0;
 }
 
-.entry ul li {
+.entry ul li,
+.rail-item ul li {
     position: relative;
     padding-left: 0.85rem;
     margin-bottom: 0.15rem;
@@ -357,7 +359,8 @@ body {
     color: var(--text-muted);
 }
 
-.entry ul li::before {
+.entry ul li::before,
+.rail-item ul li::before {
     content: "▸";
     position: absolute;
     left: 0;

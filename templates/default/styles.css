@@ -151,13 +151,15 @@ body {
     flex-shrink: 0;
 }
 
-.entry ul {
+.entry ul,
+.side-entry ul {
     list-style: disc;
     padding-left: 1.1rem;
     margin-top: 0.15rem;
 }
 
-.entry ul li {
+.entry ul li,
+.side-entry ul li {
     font-size: 9.5pt;
     color: var(--muted);
     margin-bottom: 0.12rem;

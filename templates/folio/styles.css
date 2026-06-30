@@ -213,12 +213,14 @@ body {
     padding-top: 0.2rem;
 }
 
-.entry__list {
+.entry__list,
+.aside-item ul {
     list-style: none;
     padding: 0;
 }
 
-.entry__list li {
+.entry__list li,
+.aside-item ul li {
     position: relative;
     padding-left: 0.75rem;
     margin-bottom: 0.18rem;
@@ -226,7 +228,8 @@ body {
     color: var(--ink-muted);
 }
 
-.entry__list li::before {
+.entry__list li::before,
+.aside-item ul li::before {
     content: "";
     position: absolute;
     left: 0;

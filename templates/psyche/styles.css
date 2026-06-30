@@ -349,12 +349,14 @@ body {
     color: var(--ink);
 }
 
-.bubble-card ul {
+.bubble-card ul,
+.mini-bubble ul {
     list-style: none;
     padding: 0;
 }
 
-.bubble-card ul li {
+.bubble-card ul li,
+.mini-bubble ul li {
     position: relative;
     padding-left: 1rem;
     margin-bottom: 0.12rem;
@@ -362,7 +364,8 @@ body {
     color: #374151;
 }
 
-.bubble-card ul li::before {
+.bubble-card ul li::before,
+.mini-bubble ul li::before {
     content: "";
     position: absolute;
     left: 0;

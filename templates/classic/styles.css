@@ -188,19 +188,22 @@ body {
     margin-bottom: 0.35rem;
 }
 
-.timeline-body ul {
+.timeline-body ul,
+.edu-item ul {
     list-style: none;
     padding: 0;
 }
 
-.timeline-body ul li {
+.timeline-body ul li,
+.edu-item ul li {
     position: relative;
     padding-left: 1rem;
     margin-bottom: 0.2rem;
     font-size: 9.5pt;
 }
 
-.timeline-body ul li::before {
+.timeline-body ul li::before,
+.edu-item ul li::before {
     content: "•";
     position: absolute;
     left: 0;

@@ -216,12 +216,14 @@ body {
     flex-shrink: 0;
 }
 
-.entry ul {
+.entry ul,
+.side-entry ul {
     list-style: none;
     padding: 0;
 }
 
-.entry ul li {
+.entry ul li,
+.side-entry ul li {
     position: relative;
     padding-left: 0.75rem;
     margin-bottom: 0.12rem;
@@ -229,7 +231,8 @@ body {
     color: var(--muted);
 }
 
-.entry ul li::before {
+.entry ul li::before,
+.side-entry ul li::before {
     content: "•";
     position: absolute;
     left: 0;
