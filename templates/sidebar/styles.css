@@ -495,25 +495,26 @@
             }
 
             .resume-wrapper {
-                background: #fff !important;
-            }
-            
-            .resume-wrapper {
-                display: flex !important;
-                flex-direction: row !important;
-                flex-wrap: nowrap !important;
+                display: table !important;
+                table-layout: fixed;
                 width: 100%;
                 margin: 0;
                 min-height: auto;
+                background: #fff !important;
+                /* Main is first in DOM (ATS); sidebar left via rtl column order */
+                direction: rtl;
             }
-            
-            .sidebar {
-                position: relative;
-                flex: 0 0 33.333% !important;
-                width: 33.333% !important;
-                max-width: 33.333% !important;
-                min-width: 33.333% !important;
+
+            .sidebar,
+            .main-content {
+                display: table-cell !important;
+                vertical-align: top;
                 float: none !important;
+                direction: ltr;
+            }
+
+            .sidebar {
+                width: 33.333%;
                 background: var(--color-bg-dark) !important;
                 color: var(--color-text-light);
                 padding: 0 !important;
@@ -533,11 +534,7 @@
             }
             
             .main-content {
-                flex: 0 0 66.666% !important;
-                width: 66.666% !important;
-                max-width: 66.666% !important;
-                min-width: 66.666% !important;
-                float: none !important;
+                width: 66.666%;
                 background: var(--color-bg) !important;
                 padding: var(--inner-y) var(--inner-x-main);
                 -webkit-box-decoration-break: clone;
@@ -618,23 +615,3 @@
             }
         }
 
-        @media print {
-            .resume-wrapper {
-                flex-direction: row !important;
-                flex-wrap: nowrap !important;
-            }
-
-            .sidebar {
-                flex: 0 0 33.333% !important;
-                width: 33.333% !important;
-                max-width: 33.333% !important;
-                min-width: 33.333% !important;
-            }
-
-            .main-content {
-                flex: 0 0 66.666% !important;
-                width: 66.666% !important;
-                max-width: 66.666% !important;
-                min-width: 66.666% !important;
-            }
-        }

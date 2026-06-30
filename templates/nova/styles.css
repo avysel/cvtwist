@@ -403,17 +403,24 @@ a {
     }
 
     .resume {
-        display: flex !important;
-        flex-direction: row;
-        flex-wrap: nowrap;
-        align-items: stretch;
+        display: table !important;
+        table-layout: fixed;
+        width: 100%;
         min-height: auto;
         background: #fff !important;
+        /* Main is first in DOM (ATS); rail left via rtl column order */
+        direction: rtl;
+    }
+
+    .rail,
+    .main {
+        display: table-cell !important;
+        vertical-align: top;
+        direction: ltr;
     }
 
     .main {
-        order: 2;
-        flex: 1;
+        width: auto;
         padding: var(--inner-y) var(--inner-x);
         background: #fff !important;
         -webkit-box-decoration-break: clone;
@@ -421,10 +428,7 @@ a {
     }
 
     .rail {
-        order: 1;
-        flex: 0 0 var(--rail-width);
         width: var(--rail-width);
-        align-self: stretch;
         padding: var(--inner-y) 5mm var(--inner-y) var(--inner-x);
         background-color: var(--rail-bg) !important;
         -webkit-box-decoration-break: clone;
@@ -432,25 +436,7 @@ a {
     }
 
     .rail::before {
-        content: '';
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: var(--rail-width);
-        height: 100%;
-        background-color: var(--rail-bg) !important;
-        z-index: -1;
-    }
-
-    .rail-top {    }
-
-    .contact li {    }
-
-    .main-section,
-    .rail-section {
-    }
-
-    .entry-head {
+        display: none !important;
     }
 }
 

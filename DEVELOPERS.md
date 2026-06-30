@@ -42,6 +42,7 @@ All modes: [http://localhost:3456/](http://localhost:3456/)
 | `npm run build` | Full build → `dist/` |
 | `npm run preview` | Serve `dist/` (port **3456**) |
 | `npm run thumbnails` | Regenerate `templates/*/thumbnail-{id}.webp` only |
+| `npm run fonts:sync` | Download fonts from [`templates/fonts/sources.json`](templates/fonts/sources.json) → `templates/fonts/faces.css` |
 | `npm run release:patch` | Semver patch + signed tag + push — see [Releases](#releases) |
 | `npm run release:minor` | Semver minor + signed tag + push |
 | `npm run release:major` | Semver major + signed tag + push |

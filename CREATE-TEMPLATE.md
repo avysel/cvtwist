@@ -128,7 +128,7 @@ PDF export uses the browser print dialog (**Chrome is the reference**). Firefox 
 | **Page size** | Always `@page { size: A4; margin: 0; }` — never rely on browser default margins or user print-dialog margins. Use **`mm` / `pt`** for print dimensions; avoid `vh`, `vw`, and `%` heights that depend on the viewport. |
 | **Text margins** | Do **not** use `@page { margin: … }` for breathing room — use `--inner-y` / `--inner-x` + `box-decoration-break: clone` on the text container (see [Text margins between pages](#text-margins-between-pages)). |
 | **Backgrounds** | `print-color-adjust: exact` on colored areas (also injected globally — see below). Test with **Background graphics** unchecked in the print dialog; content must stay readable without tinted fills. |
-| **Fonts** | Templates may load web fonts (Google Fonts CDN today). PDF export waits for `document.fonts.ready` before `window.print()`. Use explicit fallbacks (`'MyFont', Arial, sans-serif`). Local `@font-face` files are the long-term target for OS-independent metrics. |
+| **Fonts** | Local `@font-face` in [`templates/fonts/faces.css`](templates/fonts/faces.css) (prepended to every render). Add a Google Fonts CSS2 URL to [`templates/fonts/sources.json`](templates/fonts/sources.json), then `npm run fonts:sync`. PDF export waits for `document.fonts.ready`. Keep explicit fallbacks (`'MyFont', Arial, sans-serif`). Downloaded `.html` uses relative font paths — keep a `templates/fonts/` folder next to the file for offline viewing. |
 | **Page breaks** | Shared rules in [`lib/print-pagination.mjs`](lib/print-pagination.mjs); tag sections `section--splittable` / `section--atomic`. Never `break-inside: avoid` on a whole long section — only on individual entries. Prefer `break-*` + `page-break-*` pairs for Safari. |
 | **Layout** | Prefer block flow for paginated content. Flex/Grid are OK for micro-layouts (e.g. `.entry-row`) and single-page blocks; use caution on multi-column sidebars — test 3+ pages. Audit `position: fixed` / `sticky` in print (duplication or overlap). |
 | **Print dialog** | Uncheck **Headers and footers**. Optionally uncheck **Background graphics** when validating degradation. |
@@ -141,6 +141,7 @@ PDF export uses the browser print dialog (**Chrome is the reference**). Firefox 
 |--------|------|
 | [`lib/print-baseline.mjs`](lib/print-baseline.mjs) | `@page { size: A4; margin: 0 }`; reset `min-height` / `overflow` on `html`, `body`, `.resume`; global `print-color-adjust: exact` |
 | [`lib/print-pagination.mjs`](lib/print-pagination.mjs) | `section--splittable` / `section--atomic` break rules |
+| [`lib/template-font-faces.mjs`](lib/template-font-faces.mjs) + [`templates/fonts/faces.css`](templates/fonts/faces.css) | Local `@font-face` bundle prepended to template CSS |
 | inline in `print-utils.js` | no link URL suffixes; no word hyphenation; optional provenance watermark |
 
 Templates still declare `@page` and layout-specific print rules in `styles.css` — injected baseline is the floor, not a substitute for template bleed/padding patterns.
@@ -236,7 +237,7 @@ Never leave `overflow: hidden` or a fixed `min-height: 297mm` active in print �
 ### Layout and flex/grid
 
 - **Paginated body content** should stay in normal block flow. Section items (`.entry`, `article`, `.work-block`) may use flex for title/date rows if the row fits on one page.
-- **Multi-column templates** (sidebar, rail): keep bleed backgrounds on the column wrapper; pad inner content only. Test **3+ printed pages** in Chrome.
+- **Multi-column templates** (sidebar, rail): keep bleed backgrounds on the column wrapper; pad inner content only. In print, prefer **`display: table` / `table-cell`** over flex or grid for the page shell (see [`sidebar`](templates/sidebar/styles.css), [`nova`](templates/nova/styles.css)). Test **3+ printed pages** in Chrome.
 - Avoid `position: fixed` for large content areas unless you accept browser-specific behaviour (see pattern C below).
 
 ### Layout patterns
@@ -244,8 +245,8 @@ Never leave `overflow: hidden` or a fixed `min-height: 297mm` active in print �
 | Pattern | Use when | Reference | Key idea |
 |---------|----------|-----------|----------|
 | **A: Single column, light background** | Simple layouts | [`atlas`](templates/atlas/styles.css), [`default`](templates/default/styles.css) | `@page { margin: 0 }`; `padding: var(--inner-y) var(--inner-x)` + `box-decoration-break: clone` on `.resume` |
-| **B: Colored column + main content** | Sidebar layouts | [`sidebar`](templates/sidebar/styles.css), [`emerald`](templates/emerald/styles.css) | Column: `background` + `padding: 0` (bleed). Inner wrapper: `padding: var(--inner-y) …` + `box-decoration-break: clone` |
-| **C: Fixed rail across pages** | Narrow colored rail | [`nova`](templates/nova/styles.css) | Fixed pseudo-element for rail background; main/rail content padded with `--inner-y`; test 3+ pages |
+| **B: Colored column + main content** | Sidebar layouts | [`sidebar`](templates/sidebar/styles.css), [`emerald`](templates/emerald/styles.css) | Column: `background` + `padding: 0` (bleed). Inner wrapper: `padding: var(--inner-y) …` + `box-decoration-break: clone`. Print: `display: table` + `direction: rtl` on shell when main is first in DOM |
+| **C: Fixed rail across pages** | Narrow colored rail | [`nova`](templates/nova/styles.css) | Print: `display: table` + `table-cell` (no `position: fixed` rail pseudo); rail background via `box-decoration-break: clone`; test 3+ pages |
 | **D: Full-bleed header on page 1** | Colored band under the name | [`summit`](templates/summit/styles.css), [`slate`](templates/slate/styles.css) | Pattern A on `.resume`, then `margin-top: calc(-1 * var(--inner-y))` on `.header` so page 1 keeps the band at the physical top while page 2+ still gets cloned top inset |
 
 Pattern B structure:

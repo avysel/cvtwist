@@ -22,6 +22,7 @@ import { pickLabel, setAriaLabel, setText } from './labels.js';
 import { IMPORT_URL_PARAM } from '../lib/import.js';
 import {
   TEMPLATE_CSS,
+  TEMPLATE_FONT_FACES_URL,
   TEMPLATE_HBS,
   getTemplate,
   getTemplateIdFromUrl,
@@ -44,14 +45,16 @@ async function loadTemplateAssets(templateId, templates) {
   const def = getTemplate(templates, templateId);
   if (!def) throw new Error(`Unknown template: ${templateId}`);
   const base = `templates/${templateId}`;
-  const [hbsRes, cssRes] = await Promise.all([
+  const [hbsRes, cssRes, facesRes] = await Promise.all([
     fetch(`${base}/${TEMPLATE_HBS}`),
     fetch(`${base}/${TEMPLATE_CSS}`),
+    fetch(TEMPLATE_FONT_FACES_URL),
   ]);
   if (!hbsRes.ok || !cssRes.ok) throw new Error('Could not load template');
+  const facesCss = facesRes.ok ? await facesRes.text() : '';
   return {
     source: await hbsRes.text(),
-    styles: await cssRes.text(),
+    styles: `${facesCss}\n${await cssRes.text()}`,
   };
 }
 
