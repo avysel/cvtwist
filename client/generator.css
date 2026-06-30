@@ -653,10 +653,36 @@ body.app-focus .app-focus-toggle {
   padding: 0;
   border: none;
   background: var(--border);
+  color: color-mix(in srgb, var(--text) 38%, transparent);
   cursor: col-resize;
   touch-action: none;
   position: relative;
   z-index: 2;
+}
+
+.pane-splitter::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: transparent;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  box-shadow:
+    -2px -6px 0 0 currentColor,
+    2px -6px 0 0 currentColor,
+    -2px 0 0 0 currentColor,
+    2px 0 0 0 currentColor,
+    -2px 6px 0 0 currentColor,
+    2px 6px 0 0 currentColor;
+}
+
+.pane-splitter:hover,
+.pane-splitter:focus-visible {
+  color: color-mix(in srgb, var(--text) 58%, transparent);
 }
 
 .pane-splitter::after {
@@ -1269,6 +1295,15 @@ body.is-resizing-panes iframe {
     width: 100%;
     height: 6px;
     cursor: row-resize;
+  }
+  .pane-splitter::before {
+    box-shadow:
+      -6px -2px 0 0 currentColor,
+      0 -2px 0 0 currentColor,
+      6px -2px 0 0 currentColor,
+      -6px 2px 0 0 currentColor,
+      0 2px 0 0 currentColor,
+      6px 2px 0 0 currentColor;
   }
   .pane-splitter::after {
     top: -5px;
