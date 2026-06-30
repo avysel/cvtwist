@@ -119,17 +119,33 @@ Registered in [`lib/helpers.js`](lib/helpers.js): do not duplicate them in the t
 
 Every template must stay **readable on screen, in Print / PDF (multi-page), and as extractable text**, not only with the short gallery sample. A template is done when a recruiter can read a **long** CV comfortably: clear hierarchy on screen, no lines glued to page edges, no awkward entry splits, colored backgrounds edge-to-edge with inset text, and logical [section order](#section-order) in the HTML.
 
-PDF export uses the browser print dialog (**Chrome is the reference**). Each template ships its own `@media print` rules in `styles.css`.
+PDF export uses the browser print dialog (**Chrome is the reference**). Firefox and Safari are **best effort** — aim for the same pagination on Chrome; spot-check others on a 2+ page sample. Each template ships its own `@media print` rules in `styles.css`.
+
+### Cross-browser print policy
+
+| Topic | Rule |
+|-------|------|
+| **Page size** | Always `@page { size: A4; margin: 0; }` — never rely on browser default margins or user print-dialog margins. Use **`mm` / `pt`** for print dimensions; avoid `vh`, `vw`, and `%` heights that depend on the viewport. |
+| **Text margins** | Do **not** use `@page { margin: … }` for breathing room — use `--inner-y` / `--inner-x` + `box-decoration-break: clone` on the text container (see [Text margins between pages](#text-margins-between-pages)). |
+| **Backgrounds** | `print-color-adjust: exact` on colored areas (also injected globally — see below). Test with **Background graphics** unchecked in the print dialog; content must stay readable without tinted fills. |
+| **Fonts** | Templates may load web fonts (Google Fonts CDN today). PDF export waits for `document.fonts.ready` before `window.print()`. Use explicit fallbacks (`'MyFont', Arial, sans-serif`). Local `@font-face` files are the long-term target for OS-independent metrics. |
+| **Page breaks** | Shared rules in [`lib/print-pagination.mjs`](lib/print-pagination.mjs); tag sections `section--splittable` / `section--atomic`. Never `break-inside: avoid` on a whole long section — only on individual entries. Prefer `break-*` + `page-break-*` pairs for Safari. |
+| **Layout** | Prefer block flow for paginated content. Flex/Grid are OK for micro-layouts (e.g. `.entry-row`) and single-page blocks; use caution on multi-column sidebars — test 3+ pages. Audit `position: fixed` / `sticky` in print (duplication or overlap). |
+| **Print dialog** | Uncheck **Headers and footers**. Optionally uncheck **Background graphics** when validating degradation. |
 
 ### What the generator injects
 
-[`lib/print-utils.js`](lib/print-utils.js) is appended to every rendered CV. It does **not** define page margins or pagination. It only:
+[`lib/print-utils.js`](lib/print-utils.js) is appended to every rendered CV. Shared print CSS:
 
-- disables browser-generated URL suffixes on links (`a[href]::after { content: none }`);
-- disables word hyphenation in the résumé;
-- adds a faint provenance watermark when printing.
+| Module | Role |
+|--------|------|
+| [`lib/print-baseline.mjs`](lib/print-baseline.mjs) | `@page { size: A4; margin: 0 }`; reset `min-height` / `overflow` on `html`, `body`, `.resume`; global `print-color-adjust: exact` |
+| [`lib/print-pagination.mjs`](lib/print-pagination.mjs) | `section--splittable` / `section--atomic` break rules |
+| inline in `print-utils.js` | no link URL suffixes; no word hyphenation; optional provenance watermark |
 
-Do not duplicate or override these unless you have a strong reason. For a clean PDF, uncheck **Headers and footers** in the print dialog (no URL or page-number chrome).
+Templates still declare `@page` and layout-specific print rules in `styles.css` — injected baseline is the floor, not a substitute for template bleed/padding patterns.
+
+Do not duplicate or override injected rules unless you have a strong reason. For a clean PDF, uncheck **Headers and footers** in the print dialog (no URL or page-number chrome).
 
 ### CSS variables (repo convention)
 
@@ -206,13 +222,22 @@ Add the modifier next to the template’s section class, e.g. `class="section se
 
 Do **not** wrap splittable items in a `break-inside: avoid` container (e.g. grouping `h2` + full first entry) — if the block does not fit in the remaining space, the whole group jumps to the next page and wastes space.
 
-In `@media print`, reset screen-only constraints:
+In `@media print`, reset screen-only constraints (also enforced by injected [`print-baseline.mjs`](lib/print-baseline.mjs)):
 
 ```css
 html, body, .resume {
   min-height: auto;
+  overflow: visible;
 }
 ```
+
+Never leave `overflow: hidden` or a fixed `min-height: 297mm` active in print — content will clip or leave blank pages.
+
+### Layout and flex/grid
+
+- **Paginated body content** should stay in normal block flow. Section items (`.entry`, `article`, `.work-block`) may use flex for title/date rows if the row fits on one page.
+- **Multi-column templates** (sidebar, rail): keep bleed backgrounds on the column wrapper; pad inner content only. Test **3+ printed pages** in Chrome.
+- Avoid `position: fixed` for large content areas unless you accept browser-specific behaviour (see pattern C below).
 
 ### Layout patterns
 
@@ -252,13 +277,15 @@ Not enforced by the build, but recommended for consistency with existing templat
 
 Before opening a PR:
 
-- [ ] `@media print` block present with `@page { size: A4; margin: 0 }`
+- [ ] `@media print` block present with `@page { size: A4; margin: 0 }` (redundant with injected baseline — keep for standalone HTML clarity)
 - [ ] `--inner-y: 13mm` and cloned padding on the text container (`box-decoration-break: clone`)
-- [ ] Every section tagged `section--splittable` or `section--atomic` (pagination CSS comes from `print-utils`, not `styles.css`)
-- [ ] Colored areas: bleed + inner content padding; `print-color-adjust: exact`
+- [ ] Every section tagged `section--splittable` or `section--atomic` (pagination CSS from `print-utils`, not duplicated in `styles.css`)
+- [ ] Colored areas: bleed + inner content padding; `print-color-adjust: exact` on custom overrides if needed
+- [ ] No `overflow: hidden` or `min-height: 297mm` left active in print
 - [ ] Preview OK on screen with `data/example.json`
-- [ ] **Print / PDF** tested on **2+ pages** (add extra work entries locally if needed)
-- [ ] **Headers and footers** unchecked in the print dialog
+- [ ] **Print / PDF** tested in **Chrome** on **2+ pages** (add extra work entries locally if needed)
+- [ ] Optional: spot-check Firefox or Safari on the same long sample
+- [ ] **Headers and footers** unchecked; test once with **Background graphics** off
 - [ ] Text selectable in PDF; section order matches [section order](#section-order)
 
 ### Common pitfalls
