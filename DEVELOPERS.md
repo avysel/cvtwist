@@ -66,8 +66,8 @@ Gallery thumbnails are screenshots of each template's HTML/CSS render. At build,
 
 Chrome/Chromium required. Puppeteer controls a headless browser. Local: via `npm install`; CI: install before build ([Deployment](#deployment)).
 
-- Flags: `--no-sandbox`, `--disable-setuid-sandbox` (`lib/generate-thumbnails.mjs`).
-- Commit `.webp` files to skip Puppeteer on every dev session.
+- Flags: `--no-sandbox`, `--disable-dev-shm-usage`, … (`lib/generate-thumbnails.mjs`). CI/Docker without Chromium: `SKIP_THUMBNAILS=1` (Docker sets this in [`Dockerfile`](Dockerfile)).
+- Commit `.webp` files so Docker/CI can skip Puppeteer; regenerate locally after template layout changes.
 
 ## Project layout
 
@@ -170,7 +170,7 @@ Static site: **`npm run build` → `dist/`**. One host per domain. Set **`siteUr
 
 | | |
 |-|-|
-| Build | [`Dockerfile`](Dockerfile) — Node 24 + Chromium → `dist/` |
+| Build | [`Dockerfile`](Dockerfile) — Node 24 → `dist/` (`SKIP_THUMBNAILS=1`; committed `.webp`) |
 | Serve | nginx in container (port **80**) |
 | Smoke test | `docker build -t cv-generator . && docker run --rm -p 3456:80 cv-generator` |
 

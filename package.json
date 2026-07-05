@@ -9,6 +9,8 @@
     "preview": "vite preview",
     "thumbnails": "node scripts/generate-thumbnails.mjs",
     "fonts:sync": "node scripts/sync-template-fonts.mjs",
+    "demo:video": "node scripts/record-feature-demo.mjs",
+    "demo:video:deps": "playwright install chromium ffmpeg",
     "release:patch": "npm version patch -m \"chore(release): %s\" --sign && git push --follow-tags",
     "release:minor": "npm version minor -m \"chore(release): %s\" --sign && git push --follow-tags",
     "release:major": "npm version major -m \"chore(release): %s\" --sign && git push --follow-tags"
@@ -17,6 +19,8 @@
     "handlebars": "^4.7.8"
   },
   "devDependencies": {
+    "ffmpeg-static": "^5.3.0",
+    "playwright": "^1.52.0",
     "puppeteer": "^25.2.1",
     "sharp": "^0.35.2",
     "vite": "^8.1.0",

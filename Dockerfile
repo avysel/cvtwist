@@ -1,20 +1,17 @@
-# Production static site: build dist/ with Node + Chromium, serve with nginx.
+# Production static site: build dist/ with Node, serve with nginx.
 # Used by self-hosted Docker deployments. GitHub Pages uses .github/workflows/pages.yml instead.
 # See DEVELOPERS.md → Deployment.
 
 FROM node:24-bookworm AS build
 
-RUN apt-get update \
-  && apt-get install -y --no-install-recommends chromium fonts-noto-core \
-  && rm -rf /var/lib/apt/lists/*
-
 WORKDIR /app
 
 COPY package.json package-lock.json ./
+ENV PUPPETEER_SKIP_DOWNLOAD=true
 RUN npm ci
 
-ENV PUPPETEER_SKIP_DOWNLOAD=true
-ENV PUPPETEER_EXECUTABLE_PATH=/usr/bin/chromium
+# Thumbnails are committed in templates/*/thumbnail-*.webp; Puppeteer/Chromium is unreliable in Docker builders.
+ENV SKIP_THUMBNAILS=1
 
 COPY . .
 RUN npm run build

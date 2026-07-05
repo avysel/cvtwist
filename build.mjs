@@ -22,7 +22,11 @@ async function writePublicDataManifest(distDir) {
 
 async function main() {
   await generateDataManifest(rootDir);
-  await generateTemplateThumbnails(rootDir);
+  if (process.env.SKIP_THUMBNAILS === '1') {
+    console.log('⊘ thumbnails skipped (SKIP_THUMBNAILS=1; using committed templates/*/thumbnail-*.webp)');
+  } else {
+    await generateTemplateThumbnails(rootDir);
+  }
   await generateTemplateManifest(rootDir);
   await viteBuild({ configFile: join(rootDir, 'vite.config.mjs') });
   const distDir = join(rootDir, 'dist');
