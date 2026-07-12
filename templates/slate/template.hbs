@@ -179,8 +179,8 @@
                 <div class="entry-body">
                     <h3>{{title}}</h3>
                     {{#if awarder}}<p class="entry-meta">{{awarder}}</p>{{/if}}
+                    {{{entrySummaryHtml summary class="entry-meta"}}}
                 </div>
-                {{#if summary}}<p>{{summary}}</p>{{/if}}
             </article>
             {{/each}}
         </section>
@@ -195,8 +195,8 @@
                 <div class="entry-body">
                     <h3>{{{namedHttpLink url name}}}</h3>
                     {{#if publisher}}<p class="entry-meta">{{publisher}}</p>{{/if}}
+                    {{{entrySummaryHtml summary class="entry-meta"}}}
                 </div>
-                {{#if summary}}<p>{{summary}}</p>{{/if}}
             </article>
             {{/each}}
         </section>
