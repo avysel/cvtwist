@@ -245,7 +245,7 @@
                         {{#if date}}<time class="side-entry__date">{{formatDate date}}</time>{{/if}}
                     </div>
                     {{#if awarder}}<p class="prose entry-meta">{{awarder}}</p>{{/if}}
-                    {{#if summary}}<p class="prose">{{summary}}</p>{{/if}}
+                    {{{entrySummaryHtml summary class="prose"}}}
                 </article>
                 {{/each}}
             </div>
@@ -264,7 +264,7 @@
                         {{#if releaseDate}}<time class="side-entry__date">{{formatDate releaseDate}}</time>{{/if}}
                     </div>
                     {{#if publisher}}<p class="prose entry-meta">{{publisher}}</p>{{/if}}
-                    {{#if summary}}<p class="prose">{{summary}}</p>{{/if}}
+                    {{{entrySummaryHtml summary class="prose"}}}
                 </article>
                 {{/each}}
             </div>
