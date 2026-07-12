@@ -160,7 +160,7 @@
                 <div class="rail-item">
                     <h3>{{title}}</h3>
                     {{#if awarder}}<p>{{awarder}}{{#if date}} · {{formatDate date}}{{/if}}</p>{{else}}{{#if date}}<p>{{formatDate date}}</p>{{/if}}{{/if}}
-                    {{#if summary}}<p>{{summary}}</p>{{/if}}
+                    {{{entrySummaryHtml summary class="entry-meta"}}}
                 </div>
                 {{/each}}
             </section>
@@ -178,7 +178,7 @@
                         </div>
                         {{#if releaseDate}}<time>{{formatDate releaseDate}}</time>{{/if}}
                     </div>
-                    {{#if summary}}<p>{{summary}}</p>{{/if}}
+                    {{{entrySummaryHtml summary class="entry-meta"}}}
                 </article>
                 {{/each}}
             </section>
@@ -245,7 +245,7 @@
                     {{#if basics.url}}
                     <li>
                         <span class="contact-key">url</span>
-                        <a href="{{basics.url}}" target="_blank" rel="noopener noreferrer">{{basics.url}}</a>
+                        <a href="{{basics.url}}" target="_blank" rel="noopener noreferrer">{{profileShortUrl basics.url}}</a>
                     </li>
                     {{/if}}
                     {{#if basics.location}}
