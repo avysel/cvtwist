@@ -120,13 +120,6 @@
       "dateFormat": "numeric"
     },
     {
-      "id": "psyche",
-      "name": "Psychedelic",
-      "thumbnail": "thumbnail-psyche.webp",
-      "author": "CV Twist",
-      "dateFormat": "full"
-    },
-    {
       "id": "sapphire",
       "name": "Sapphire",
       "thumbnail": "thumbnail-sapphire.webp",
