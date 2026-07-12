@@ -101,7 +101,11 @@ body {
 }
 
 .section {
-    margin-bottom: 1.4rem;
+    margin-bottom: 2.7rem;
+}
+
+.section--compact {
+    margin-bottom: 1.7rem;
 }
 
 .section h2 {
@@ -163,12 +167,6 @@ body {
     color: var(--accent);
     white-space: nowrap;
     flex-shrink: 0;
-}
-
-.entry-summary {
-    font-size: 9.5pt;
-    color: var(--muted);
-    margin-top: 0.2rem;
 }
 
 .entry ul,
