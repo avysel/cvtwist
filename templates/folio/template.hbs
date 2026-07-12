@@ -192,7 +192,7 @@
                             </div>
                             {{#if date}}<time>{{formatDate date}}</time>{{/if}}
                         </div>
-                        {{#if summary}}<p class="entry__note">{{summary}}</p>{{/if}}
+                        {{{entrySummaryHtml summary class="entry__note"}}}
                     </article>
                     {{/each}}
                 </section>
@@ -210,7 +210,7 @@
                             </div>
                             {{#if releaseDate}}<time>{{formatDate releaseDate}}</time>{{/if}}
                         </div>
-                        {{#if summary}}<p class="entry__note">{{summary}}</p>{{/if}}
+                        {{{entrySummaryHtml summary class="entry__note"}}}
                     </article>
                     {{/each}}
                 </section>
