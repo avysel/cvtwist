@@ -5,6 +5,10 @@
             --color-text-light: #ffffff;
             --color-text-light-muted: rgba(255, 255, 255, 0.9);
             --color-accent: #2563eb;
+            --color-link: #3d6d8f;
+            --color-link-hover: #2f5875;
+            --color-link-sidebar: #9ecae6;
+            --color-link-sidebar-hover: #c5e2f4;
             --color-bg: #ffffff;
             --color-bg-dark: #243b52;
             --color-bg-dark-accent: #334155;
@@ -20,8 +24,9 @@
             --spacing-section: 1.25em;
             --spacing-item: 0.5em;
             --inner-y: 13mm;
-            --inner-x-sidebar: 12mm;
+            --inner-x-sidebar: 8mm;
             --inner-x-main: 14mm;
+            --sidebar-width: 70mm;
         }
         
         * {
@@ -60,7 +65,9 @@
         /* Main first in DOM for ATS section order; displayed right via flex order */
         .main-content {
             order: 2;
-            width: 66.666%;
+            flex: 1 1 auto;
+            width: auto;
+            min-width: 0;
             background: var(--color-bg);
             padding: var(--inner-y) var(--inner-x-main);
         }
@@ -68,7 +75,9 @@
         /* Left sidebar — contact, skills, education, languages */
         .sidebar {
             order: 1;
-            width: 33.333%;
+            flex: 0 0 var(--sidebar-width);
+            width: var(--sidebar-width);
+            max-width: var(--sidebar-width);
             background: var(--color-bg-dark);
             color: var(--color-text-light);
             padding: var(--inner-y) var(--inner-x-sidebar);
@@ -155,12 +164,12 @@
         }
         
         .contact-info a {
-            color: var(--color-text-light-muted);
+            color: var(--color-link-sidebar);
             text-decoration: none;
         }
         
         .contact-info a:hover {
-            color: var(--color-text-light);
+            color: var(--color-link-sidebar-hover);
         }
         
         /* Sections */
@@ -401,12 +410,23 @@
         }
         
         /* Links */
-        a {
-            color: var(--color-accent);
+        .main-content a {
+            color: var(--color-link);
             text-decoration: none;
         }
-        
-        a:hover {
+
+        .main-content a:hover {
+            color: var(--color-link-hover);
+            text-decoration: underline;
+        }
+
+        .sidebar a {
+            color: var(--color-link-sidebar);
+            text-decoration: none;
+        }
+
+        .sidebar a:hover {
+            color: var(--color-link-sidebar-hover);
             text-decoration: underline;
         }
         
@@ -514,7 +534,8 @@
             }
 
             .sidebar {
-                width: 33.333%;
+                width: var(--sidebar-width) !important;
+                max-width: var(--sidebar-width) !important;
                 background: var(--color-bg-dark) !important;
                 color: var(--color-text-light);
                 padding: 0 !important;
@@ -534,7 +555,7 @@
             }
             
             .main-content {
-                width: 66.666%;
+                width: auto !important;
                 background: var(--color-bg) !important;
                 padding: var(--inner-y) var(--inner-x-main);
                 -webkit-box-decoration-break: clone;
@@ -548,12 +569,6 @@
             .sidebar h2 {
                 padding-bottom: 0.3em;
                 margin-bottom: 0.4em;
-            }
-
-            .contact-social {
-            }
-
-            .contact-profile {
             }
             
             .sidebar section {

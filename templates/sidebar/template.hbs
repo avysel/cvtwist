@@ -115,7 +115,7 @@
                     <div class="education-item-title">{{title}}</div>
                     {{#if awarder}}<div class="education-item-school">{{awarder}}</div>{{/if}}
                     {{#if date}}<div class="education-item-dates">{{formatDate date}}</div>{{/if}}
-                    {{#if summary}}<p>{{summary}}</p>{{/if}}
+                    {{{entrySummaryHtml summary class="entry-meta"}}}
                 </div>
                 {{/each}}
             </section>
@@ -133,7 +133,7 @@
                         </div>
                         {{#if releaseDate}}<div class="experience-dates">{{formatDate releaseDate}}</div>{{/if}}
                     </div>
-                    {{#if summary}}<p>{{summary}}</p>{{/if}}
+                    {{{entrySummaryHtml summary class="entry-meta"}}}
                 </article>
                 {{/each}}
             </section>
@@ -207,7 +207,7 @@
                             <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
                             <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
                         </svg>
-                        <a href="{{basics.url}}" target="_blank" rel="noopener noreferrer">{{basics.url}}</a>
+                        <a href="{{basics.url}}" target="_blank" rel="noopener noreferrer">{{profileShortUrl basics.url}}</a>
                     </div>
                     {{/if}}
                     {{#if basics.profiles}}
