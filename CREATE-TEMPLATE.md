@@ -91,6 +91,8 @@ After `basics` (header, and optionally a profile block from `basics.summary`), l
 
 All templates in this repository follow this order by default. You **may** use a different order when it is an intentional design choice (e.g. portfolio-first layout), but document the rationale and test PDF text extraction if ATS compatibility matters.
 
+**Junior** (`templates/junior/`) is aimed at students: it uses education → skills → projects → work → … instead of the default order (work first). The `work` section remains available when present in the JSON.
+
 ### Side-column layouts
 
 Keep **main content first in the DOM** and use CSS placement if the sidebar should still appear on the left visually. Reference templates: **Sidebar**, **Nova**. Always re-test multi-page print output when changing these layouts.
