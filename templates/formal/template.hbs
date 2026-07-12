@@ -25,7 +25,7 @@
                 <li><a href="tel:{{basics.phone}}">{{basics.phone}}</a></li>
                 {{/if}}
                 {{#if basics.url}}
-                <li><a href="{{basics.url}}" target="_blank" rel="noopener noreferrer">{{basics.url}}</a></li>
+                <li><a href="{{basics.url}}" target="_blank" rel="noopener noreferrer">{{profileShortUrl basics.url}}</a></li>
                 {{/if}}
                 {{#if basics.location}}
                 <li>{{locationLine basics.location}}</li>
@@ -52,7 +52,7 @@
                 <div class="entry-row">
                     <div class="entry-main">
                         <h3>{{position}}</h3>
-                        <p class="entry-org">{{{companyMetaHtml name description url location}}}</p>
+                        <p class="entry-meta">{{{companyMetaHtml name description url location}}}</p>
                         {{{entrySummaryHtml summary class="entry-org"}}}
                     </div>
                     <time class="entry-date">{{formatDateRange startDate endDate}}</time>
@@ -129,7 +129,7 @@
                     <div class="entry-main">
                         <h3>{{{namedHttpLink url name}}}</h3>
                         {{#if description}}
-                        <p class="entry-org">{{description}}</p>
+                        <p class="entry-meta">{{description}}</p>
                         {{/if}}
                     {{{projectExtraMetaHtml entity type roles keywords class="entry-org"}}}
                     </div>
@@ -155,7 +155,7 @@
                 <div class="entry-row">
                     <div class="entry-main">
                         <h3>{{position}}</h3>
-                        <p class="entry-org">{{{volunteerOrgMetaHtml organization url}}}</p>
+                        <p class="entry-meta">{{{volunteerOrgMetaHtml organization url}}}</p>
                         {{{entrySummaryHtml summary class="entry-org"}}}
                     </div>
                     <time class="entry-date">{{formatDateRange startDate endDate}}</time>
@@ -180,11 +180,11 @@
                 <div class="entry-row">
                     <div class="entry-main">
                         <h3>{{title}}</h3>
-                        {{#if awarder}}<p class="entry-org">{{awarder}}</p>{{/if}}
+                        {{#if awarder}}<p class="entry-meta">{{awarder}}</p>{{/if}}
                     </div>
                     {{#if date}}<time class="entry-date">{{formatDate date}}</time>{{/if}}
                 </div>
-                {{#if summary}}<p>{{summary}}</p>{{/if}}
+                {{{entrySummaryHtml summary class="entry-meta"}}}
             </article>
             {{/each}}
         </section>
@@ -198,11 +198,11 @@
                 <div class="entry-row">
                     <div class="entry-main">
                         <h3>{{{namedHttpLink url name}}}</h3>
-                        {{#if publisher}}<p class="entry-org">{{publisher}}</p>{{/if}}
+                        {{#if publisher}}<p class="entry-meta">{{publisher}}</p>{{/if}}
                     </div>
                     {{#if releaseDate}}<time class="entry-date">{{formatDate releaseDate}}</time>{{/if}}
                 </div>
-                {{#if summary}}<p>{{summary}}</p>{{/if}}
+                {{{entrySummaryHtml summary class="entry-meta"}}}
             </article>
             {{/each}}
         </section>
