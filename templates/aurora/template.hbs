@@ -25,7 +25,7 @@
                 <li><a href="tel:{{basics.phone}}">{{basics.phone}}</a></li>
                 {{/if}}
                 {{#if basics.url}}
-                <li><a href="{{basics.url}}" target="_blank" rel="noopener noreferrer">{{basics.url}}</a></li>
+                <li><a href="{{basics.url}}" target="_blank" rel="noopener noreferrer">{{profileShortUrl basics.url}}</a></li>
                 {{/if}}
                 {{#if basics.location}}
                 <li>{{locationLine basics.location}}</li>
@@ -184,7 +184,7 @@
                     </div>
                     {{#if date}}<time class="entry-date">{{formatDate date}}</time>{{/if}}
                 </div>
-                {{#if summary}}<p>{{summary}}</p>{{/if}}
+                {{{entrySummaryHtml summary class="entry-meta"}}}
             </article>
             {{/each}}
         </section>
@@ -202,7 +202,7 @@
                     </div>
                     {{#if releaseDate}}<time class="entry-date">{{formatDate releaseDate}}</time>{{/if}}
                 </div>
-                {{#if summary}}<p>{{summary}}</p>{{/if}}
+                {{{entrySummaryHtml summary class="entry-meta"}}}
             </article>
             {{/each}}
         </section>
