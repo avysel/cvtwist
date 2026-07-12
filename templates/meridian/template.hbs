@@ -199,7 +199,7 @@
                         <div class="timeline__content">
                             <h3>{{title}}</h3>
                             {{#if awarder}}<p class="entry-meta">{{awarder}}</p>{{/if}}
-                            {{#if summary}}<p>{{summary}}</p>{{/if}}
+                            {{{entrySummaryHtml summary class="entry-meta"}}}
                         </div>
                     </article>
                     {{/each}}
@@ -218,7 +218,7 @@
                         <div class="timeline__content">
                             <h3>{{{namedHttpLink url name}}}</h3>
                             {{#if publisher}}<p class="entry-meta">{{publisher}}</p>{{/if}}
-                            {{#if summary}}<p>{{summary}}</p>{{/if}}
+                            {{{entrySummaryHtml summary class="entry-meta"}}}
                         </div>
                     </article>
                     {{/each}}
