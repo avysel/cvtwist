@@ -212,20 +212,6 @@ body {
 }
 
 /* Skills + side column */
-.resume-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
-    align-items: start;
-    padding: 0 var(--inner-x) var(--inner-y);
-}
-
-.resume-grid .resume-section {
-    padding-left: 0;
-    padding-right: 0;
-    margin-bottom: 0;
-}
-
 .skill-block {
     margin-bottom: 0.75rem;
 }
@@ -348,10 +334,6 @@ a {
     .timeline-item {
         grid-template-columns: 1fr;
         gap: 0.25rem;
-    }
-
-    .resume-grid {
-        grid-template-columns: 1fr;
     }
 
     .contact-row {
