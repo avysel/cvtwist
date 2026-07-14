@@ -191,6 +191,8 @@
       "sectionCollapse": "Replier la section {title}",
       "remove": "Supprimer",
       "removeConfirm": "Supprimer « {name} » ?",
+      "moveUp": "Monter",
+      "moveDown": "Descendre",
       "profile": "Profil",
       "work": "Expérience",
       "volunteer": "Bénévolat",

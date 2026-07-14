@@ -192,6 +192,8 @@
       "sectionCollapse": "Collapse {title} section",
       "remove": "Remove",
       "removeConfirm": "Remove \"{name}\"?",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
       "profile": "Profile",
       "work": "Experience",
       "volunteer": "Volunteer",

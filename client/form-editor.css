@@ -226,6 +226,19 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  flex: 1;
+}
+
+.form-card__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-shrink: 0;
+}
+
+.form-card__reorder {
+  display: flex;
+  gap: 0.15rem;
 }
 
 .form-card__body {
@@ -261,6 +274,15 @@
   color: var(--error);
   border-color: var(--border);
   background: var(--bg);
+}
+
+.form-btn--move {
+  color: var(--muted);
+  border-color: var(--border);
+}
+
+.form-btn--move:hover {
+  color: var(--text);
 }
 
 .form-btn--icon {

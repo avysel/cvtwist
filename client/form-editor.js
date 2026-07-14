@@ -165,11 +165,50 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
     return wrap;
   }
 
-  function card(title, onRemove, children) {
+  function moveItem(array, index, delta) {
+    const target = index + delta;
+    if (target < 0 || target >= array.length) return;
+    const [item] = array.splice(index, 1);
+    array.splice(target, 0, item);
+    refresh();
+    emit();
+  }
+
+  function moveBtn(direction, itemTitle, onClick) {
+    const isUp = direction === 'up';
+    const label = (isUp ? L('moveUp', 'Move up') : L('moveDown', 'Move down'))
+      .replace('{name}', itemTitle);
+    const btn = el('button', 'form-btn form-btn--move form-btn--icon', [isUp ? '↑' : '↓']);
+    btn.type = 'button';
+    setTooltip(btn, label);
+    btn.setAttribute('aria-label', label);
+    btn.addEventListener('click', onClick);
+    return btn;
+  }
+
+  function reorderControls(itemTitle, index, total, array) {
+    if (total <= 1) return null;
+    const wrap = el('div', 'form-card__reorder');
+    if (index > 0) {
+      wrap.appendChild(moveBtn('up', itemTitle, () => moveItem(array, index, -1)));
+    }
+    if (index < total - 1) {
+      wrap.appendChild(moveBtn('down', itemTitle, () => moveItem(array, index, 1)));
+    }
+    return wrap;
+  }
+
+  function card(title, onRemove, children, { index, total, array } = {}) {
     const wrap = el('article', 'form-card');
     const head = el('div', 'form-card__head');
     head.appendChild(el('h3', 'form-card__title', [title]));
-    head.appendChild(removeBtn(title, onRemove));
+    const actions = el('div', 'form-card__actions');
+    const reorder = array != null && total > 1
+      ? reorderControls(title, index, total, array)
+      : null;
+    if (reorder) actions.appendChild(reorder);
+    actions.appendChild(removeBtn(title, onRemove));
+    head.appendChild(actions);
     wrap.appendChild(head);
     wrap.appendChild(el('div', 'form-card__body', children));
     return wrap;
@@ -259,7 +298,8 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
             profile.url = v;
             emit();
           })),
-        ]
+        ],
+        { index, total: b.profiles.length, array: b.profiles }
       ));
     });
     profilesWrap.appendChild(profileList);
@@ -318,7 +358,8 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
             emit();
           }, 4)),
           el('p', 'form-hint', [L('highlightsHint', 'One bullet per line')]),
-        ]
+        ],
+        { index, total: resume.work.length, array: resume.work }
       ));
     });
     return section(
@@ -375,7 +416,8 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
             emit();
           }, 4)),
           el('p', 'form-hint', [L('highlightsHint', 'One bullet per line')]),
-        ]
+        ],
+        { index, total: resume.volunteer.length, array: resume.volunteer }
       ));
     });
     return section(
@@ -436,7 +478,8 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
             emit();
           }, 3)),
           el('p', 'form-hint', [L('coursesHint', 'One course per line')]),
-        ]
+        ],
+        { index, total: resume.education.length, array: resume.education }
       ));
     });
     return section(
@@ -475,7 +518,8 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
             emit();
           })),
           el('p', 'form-hint', [L('keywordsHint', 'Comma-separated')]),
-        ]
+        ],
+        { index, total: resume.skills.length, array: resume.skills }
       ));
     });
     return section(
@@ -511,7 +555,8 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
               emit();
             })),
           ]),
-        ]
+        ],
+        { index, total: resume.languages.length, array: resume.languages }
       ));
     });
     return section(
@@ -555,7 +600,8 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
             item.summary = v;
             emit();
           }, 2)),
-        ]
+        ],
+        { index, total: resume.awards.length, array: resume.awards }
       ));
     });
     return section(
@@ -599,7 +645,8 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
               emit();
             })),
           ]),
-        ]
+        ],
+        { index, total: resume.certificates.length, array: resume.certificates }
       ));
     });
     return section(
@@ -647,7 +694,8 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
             item.summary = v;
             emit();
           }, 2)),
-        ]
+        ],
+        { index, total: resume.publications.length, array: resume.publications }
       ));
     });
     return section(
@@ -682,7 +730,8 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
             emit();
           })),
           el('p', 'form-hint', [L('keywordsHint', 'Comma-separated')]),
-        ]
+        ],
+        { index, total: resume.interests.length, array: resume.interests }
       ));
     });
     return section(
@@ -716,7 +765,8 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
             item.reference = v;
             emit();
           }, 3)),
-        ]
+        ],
+        { index, total: resume.references.length, array: resume.references }
       ));
     });
     return section(
@@ -787,7 +837,8 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
             emit();
           }, 3)),
           el('p', 'form-hint', [L('highlightsHint', 'One bullet per line')]),
-        ]
+        ],
+        { index, total: resume.projects.length, array: resume.projects }
       ));
     });
     return section(
