@@ -77,6 +77,52 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
   let labels = {};
   let mounted = false;
   const sectionOpen = new Map(SECTION_IDS.map((id) => [id, true]));
+  /** Collapsed item keys: `${listId}:${index}` (default open). */
+  const itemCollapsed = new Set();
+
+  function itemKey(listId, index) {
+    return `${listId}:${index}`;
+  }
+
+  function isItemOpen(listId, index) {
+    return !itemCollapsed.has(itemKey(listId, index));
+  }
+
+  function toggleItem(listId, index) {
+    const key = itemKey(listId, index);
+    if (itemCollapsed.has(key)) itemCollapsed.delete(key);
+    else itemCollapsed.add(key);
+    refresh();
+  }
+
+  function remapItemCollapsed(listId, from, to) {
+    const fromKey = itemKey(listId, from);
+    const toKey = itemKey(listId, to);
+    const fromCollapsed = itemCollapsed.has(fromKey);
+    const toCollapsed = itemCollapsed.has(toKey);
+    itemCollapsed.delete(fromKey);
+    itemCollapsed.delete(toKey);
+    if (fromCollapsed) itemCollapsed.add(toKey);
+    if (toCollapsed) itemCollapsed.add(fromKey);
+  }
+
+  function shiftItemCollapsedOnRemove(listId, removedIndex, length) {
+    itemCollapsed.delete(itemKey(listId, removedIndex));
+    for (let i = removedIndex + 1; i < length; i += 1) {
+      const key = itemKey(listId, i);
+      if (itemCollapsed.has(key)) {
+        itemCollapsed.delete(key);
+        itemCollapsed.add(itemKey(listId, i - 1));
+      }
+    }
+  }
+
+  function removeItem(listId, array, index) {
+    shiftItemCollapsedOnRemove(listId, index, array.length);
+    array.splice(index, 1);
+    refresh();
+    emit();
+  }
 
   function L(key) {
     return labels[key] ?? '';
@@ -96,12 +142,13 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
   }
 
   function removeBtn(itemTitle, onClick) {
-    const btn = el('button', 'form-btn form-btn--remove form-btn--icon', ['−']);
+    const btn = el('button', 'form-btn form-btn--remove form-btn--icon', ['✕']);
     const ariaLabel = `${L('remove', 'Remove')}: ${itemTitle}`;
     btn.type = 'button';
     setTooltip(btn, ariaLabel);
     btn.setAttribute('aria-label', ariaLabel);
-    btn.addEventListener('click', async () => {
+    btn.addEventListener('click', async (event) => {
+      event.stopPropagation();
       const message = L('removeConfirm', 'Remove "{name}"?').replace('{name}', itemTitle);
       if (confirmRemove) {
         if (await confirmRemove(message)) onClick();
@@ -125,49 +172,57 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
     refresh();
   }
 
+  function collapseBtn(itemTitle, open, onClick, { controlsId } = {}) {
+    const label = (open
+      ? L('sectionCollapse', 'Collapse {title}')
+      : L('sectionExpand', 'Expand {title}')
+    ).replace('{title}', itemTitle);
+    const btn = el('button', 'form-btn form-btn--collapse form-btn--icon');
+    btn.type = 'button';
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', label);
+    if (controlsId) btn.setAttribute('aria-controls', controlsId);
+    setTooltip(btn, label);
+    btn.appendChild(el('span', 'form-chevron', ['▾']));
+    btn.addEventListener('click', (event) => {
+      event.stopPropagation();
+      onClick();
+    });
+    return btn;
+  }
+
   function section(sectionId, title, addLabel, onAdd, bodyChildren) {
     const open = isSectionOpen(sectionId);
+    const bodyId = `form-section-${sectionId}`;
     const wrap = el('section', open ? 'form-section' : 'form-section form-section--collapsed');
 
     const head = el('div', 'form-section__head');
-    head.setAttribute('role', 'button');
-    head.setAttribute('tabindex', '0');
-    head.setAttribute('aria-expanded', String(open));
-    head.setAttribute('aria-controls', `form-section-${sectionId}`);
-    head.setAttribute('aria-label', (open
-      ? L('sectionCollapse', 'Collapse {title}')
-      : L('sectionExpand', 'Expand {title}')
-    ).replace('{title}', title));
 
     const headStart = el('div', 'form-section__head-start', [
-      el('span', 'form-section__chevron', ['▾']),
       el('h2', 'form-section__title', [title]),
     ]);
     head.appendChild(headStart);
 
+    const actions = el('div', 'form-section__actions');
+    actions.appendChild(collapseBtn(title, open, () => toggleSection(sectionId), {
+      controlsId: bodyId,
+    }));
     if (onAdd) {
       const add = addBtn(addLabel, onAdd);
-      add.addEventListener('click', (event) => event.stopPropagation());
-      head.appendChild(add);
+      actions.appendChild(add);
     }
-
-    head.addEventListener('click', () => toggleSection(sectionId));
-    head.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        toggleSection(sectionId);
-      }
-    });
+    head.appendChild(actions);
 
     const body = el('div', 'form-section__body', bodyChildren);
-    body.id = `form-section-${sectionId}`;
+    body.id = bodyId;
     wrap.append(head, body);
     return wrap;
   }
 
-  function moveItem(array, index, delta) {
+  function moveItem(listId, array, index, delta) {
     const target = index + delta;
     if (target < 0 || target >= array.length) return;
+    remapItemCollapsed(listId, index, target);
     const [item] = array.splice(index, 1);
     array.splice(target, 0, item);
     refresh();
@@ -182,35 +237,50 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
     btn.type = 'button';
     setTooltip(btn, label);
     btn.setAttribute('aria-label', label);
-    btn.addEventListener('click', onClick);
+    btn.addEventListener('click', (event) => {
+      event.stopPropagation();
+      onClick();
+    });
     return btn;
   }
 
-  function reorderControls(itemTitle, index, total, array) {
+  function reorderControls(itemTitle, listId, index, total, array) {
     if (total <= 1) return null;
     const wrap = el('div', 'form-card__reorder');
     if (index > 0) {
-      wrap.appendChild(moveBtn('up', itemTitle, () => moveItem(array, index, -1)));
+      wrap.appendChild(moveBtn('up', itemTitle, () => moveItem(listId, array, index, -1)));
     }
     if (index < total - 1) {
-      wrap.appendChild(moveBtn('down', itemTitle, () => moveItem(array, index, 1)));
+      wrap.appendChild(moveBtn('down', itemTitle, () => moveItem(listId, array, index, 1)));
     }
     return wrap;
   }
 
-  function card(title, onRemove, children, { index, total, array } = {}) {
-    const wrap = el('article', 'form-card');
+  function card(title, onRemove, children, { index, total, array, listId } = {}) {
+    const open = listId != null ? isItemOpen(listId, index) : true;
+    const bodyId = listId != null ? `form-card-${listId}-${index}` : undefined;
+    const wrap = el('article', open ? 'form-card' : 'form-card form-card--collapsed');
+
     const head = el('div', 'form-card__head');
     head.appendChild(el('h3', 'form-card__title', [title]));
+
     const actions = el('div', 'form-card__actions');
-    const reorder = array != null && total > 1
-      ? reorderControls(title, index, total, array)
+    if (listId != null) {
+      actions.appendChild(collapseBtn(title, open, () => toggleItem(listId, index), {
+        controlsId: bodyId,
+      }));
+    }
+    const reorder = array != null && listId != null && total > 1
+      ? reorderControls(title, listId, index, total, array)
       : null;
     if (reorder) actions.appendChild(reorder);
     actions.appendChild(removeBtn(title, onRemove));
     head.appendChild(actions);
+
     wrap.appendChild(head);
-    wrap.appendChild(el('div', 'form-card__body', children));
+    const body = el('div', 'form-card__body', children);
+    if (bodyId) body.id = bodyId;
+    wrap.appendChild(body);
     return wrap;
   }
 
@@ -280,11 +350,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
     b.profiles.forEach((profile, index) => {
       profileList.appendChild(card(
         profile.network || `${L('profile', 'Profile')} ${index + 1}`,
-        () => {
-          b.profiles.splice(index, 1);
-          refresh();
-          emit();
-        },
+        () => removeItem('basics:profiles', b.profiles, index),
         [
           field(L('fieldNetwork', 'Network'), input('text', profile.network, (v) => {
             profile.network = v;
@@ -299,7 +365,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
             emit();
           })),
         ],
-        { index, total: b.profiles.length, array: b.profiles }
+        { index, total: b.profiles.length, array: b.profiles, listId: 'basics:profiles' }
       ));
     });
     profilesWrap.appendChild(profileList);
@@ -313,11 +379,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
     resume.work.forEach((item, index) => {
       list.appendChild(card(
         item.position || item.name || `${L('work', 'Experience')} ${index + 1}`,
-        () => {
-          resume.work.splice(index, 1);
-          refresh();
-          emit();
-        },
+        () => removeItem('work', resume.work, index),
         [
           el('div', 'form-grid', [
             field(L('fieldPosition', 'Position'), input('text', item.position, (v) => {
@@ -359,7 +421,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
           }, 4)),
           el('p', 'form-hint', [L('highlightsHint', 'One bullet per line')]),
         ],
-        { index, total: resume.work.length, array: resume.work }
+        { index, total: resume.work.length, array: resume.work, listId: 'work' }
       ));
     });
     return section(
@@ -379,11 +441,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
     resume.volunteer.forEach((item, index) => {
       list.appendChild(card(
         item.position || item.organization || `${L('volunteer', 'Volunteer')} ${index + 1}`,
-        () => {
-          resume.volunteer.splice(index, 1);
-          refresh();
-          emit();
-        },
+        () => removeItem('volunteer', resume.volunteer, index),
         [
           el('div', 'form-grid', [
             field(L('fieldPosition', 'Position'), input('text', item.position, (v) => {
@@ -417,7 +475,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
           }, 4)),
           el('p', 'form-hint', [L('highlightsHint', 'One bullet per line')]),
         ],
-        { index, total: resume.volunteer.length, array: resume.volunteer }
+        { index, total: resume.volunteer.length, array: resume.volunteer, listId: 'volunteer' }
       ));
     });
     return section(
@@ -437,11 +495,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
     resume.education.forEach((item, index) => {
       list.appendChild(card(
         item.institution || `${L('education', 'Education')} ${index + 1}`,
-        () => {
-          resume.education.splice(index, 1);
-          refresh();
-          emit();
-        },
+        () => removeItem('education', resume.education, index),
         [
           el('div', 'form-grid', [
             field(L('fieldInstitution', 'Institution'), input('text', item.institution, (v) => {
@@ -479,7 +533,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
           }, 3)),
           el('p', 'form-hint', [L('coursesHint', 'One course per line')]),
         ],
-        { index, total: resume.education.length, array: resume.education }
+        { index, total: resume.education.length, array: resume.education, listId: 'education' }
       ));
     });
     return section(
@@ -499,11 +553,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
     resume.skills.forEach((item, index) => {
       list.appendChild(card(
         item.name || `${L('skills', 'Skills')} ${index + 1}`,
-        () => {
-          resume.skills.splice(index, 1);
-          refresh();
-          emit();
-        },
+        () => removeItem('skills', resume.skills, index),
         [
           field(L('fieldSkillName', 'Category'), input('text', item.name, (v) => {
             item.name = v;
@@ -519,7 +569,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
           })),
           el('p', 'form-hint', [L('keywordsHint', 'Comma-separated')]),
         ],
-        { index, total: resume.skills.length, array: resume.skills }
+        { index, total: resume.skills.length, array: resume.skills, listId: 'skills' }
       ));
     });
     return section(
@@ -539,11 +589,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
     resume.languages.forEach((item, index) => {
       list.appendChild(card(
         item.language || `${L('language', 'Language')} ${index + 1}`,
-        () => {
-          resume.languages.splice(index, 1);
-          refresh();
-          emit();
-        },
+        () => removeItem('languages', resume.languages, index),
         [
           el('div', 'form-grid', [
             field(L('fieldLanguage', 'Language'), input('text', item.language, (v) => {
@@ -556,7 +602,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
             })),
           ]),
         ],
-        { index, total: resume.languages.length, array: resume.languages }
+        { index, total: resume.languages.length, array: resume.languages, listId: 'languages' }
       ));
     });
     return section(
@@ -576,11 +622,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
     resume.awards.forEach((item, index) => {
       list.appendChild(card(
         item.title || `${L('award', 'Award')} ${index + 1}`,
-        () => {
-          resume.awards.splice(index, 1);
-          refresh();
-          emit();
-        },
+        () => removeItem('awards', resume.awards, index),
         [
           el('div', 'form-grid', [
             field(L('fieldAwardTitle', 'Title'), input('text', item.title, (v) => {
@@ -601,7 +643,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
             emit();
           }, 2)),
         ],
-        { index, total: resume.awards.length, array: resume.awards }
+        { index, total: resume.awards.length, array: resume.awards, listId: 'awards' }
       ));
     });
     return section(
@@ -621,11 +663,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
     resume.certificates.forEach((item, index) => {
       list.appendChild(card(
         item.name || `${L('certificate', 'Certificate')} ${index + 1}`,
-        () => {
-          resume.certificates.splice(index, 1);
-          refresh();
-          emit();
-        },
+        () => removeItem('certificates', resume.certificates, index),
         [
           el('div', 'form-grid', [
             field(L('fieldCertificateName', 'Name'), input('text', item.name, (v) => {
@@ -646,7 +684,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
             })),
           ]),
         ],
-        { index, total: resume.certificates.length, array: resume.certificates }
+        { index, total: resume.certificates.length, array: resume.certificates, listId: 'certificates' }
       ));
     });
     return section(
@@ -666,11 +704,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
     resume.publications.forEach((item, index) => {
       list.appendChild(card(
         item.name || `${L('publication', 'Publication')} ${index + 1}`,
-        () => {
-          resume.publications.splice(index, 1);
-          refresh();
-          emit();
-        },
+        () => removeItem('publications', resume.publications, index),
         [
           el('div', 'form-grid', [
             field(L('fieldPublicationName', 'Title'), input('text', item.name, (v) => {
@@ -695,7 +729,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
             emit();
           }, 2)),
         ],
-        { index, total: resume.publications.length, array: resume.publications }
+        { index, total: resume.publications.length, array: resume.publications, listId: 'publications' }
       ));
     });
     return section(
@@ -715,11 +749,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
     resume.interests.forEach((item, index) => {
       list.appendChild(card(
         item.name || `${L('interest', 'Interest')} ${index + 1}`,
-        () => {
-          resume.interests.splice(index, 1);
-          refresh();
-          emit();
-        },
+        () => removeItem('interests', resume.interests, index),
         [
           field(L('fieldInterestName', 'Name'), input('text', item.name, (v) => {
             item.name = v;
@@ -731,7 +761,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
           })),
           el('p', 'form-hint', [L('keywordsHint', 'Comma-separated')]),
         ],
-        { index, total: resume.interests.length, array: resume.interests }
+        { index, total: resume.interests.length, array: resume.interests, listId: 'interests' }
       ));
     });
     return section(
@@ -751,11 +781,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
     resume.references.forEach((item, index) => {
       list.appendChild(card(
         item.name || `${L('reference', 'Reference')} ${index + 1}`,
-        () => {
-          resume.references.splice(index, 1);
-          refresh();
-          emit();
-        },
+        () => removeItem('references', resume.references, index),
         [
           field(L('fieldReferenceName', 'Name'), input('text', item.name, (v) => {
             item.name = v;
@@ -766,7 +792,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
             emit();
           }, 3)),
         ],
-        { index, total: resume.references.length, array: resume.references }
+        { index, total: resume.references.length, array: resume.references, listId: 'references' }
       ));
     });
     return section(
@@ -786,11 +812,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
     resume.projects.forEach((item, index) => {
       list.appendChild(card(
         item.name || `${L('project', 'Project')} ${index + 1}`,
-        () => {
-          resume.projects.splice(index, 1);
-          refresh();
-          emit();
-        },
+        () => removeItem('projects', resume.projects, index),
         [
           el('div', 'form-grid', [
             field(L('fieldProjectName', 'Name'), input('text', item.name, (v) => {
@@ -838,7 +860,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
           }, 3)),
           el('p', 'form-hint', [L('highlightsHint', 'One bullet per line')]),
         ],
-        { index, total: resume.projects.length, array: resume.projects }
+        { index, total: resume.projects.length, array: resume.projects, listId: 'projects' }
       ));
     });
     return section(
