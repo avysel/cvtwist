@@ -117,6 +117,23 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
     }
   }
 
+  function shiftItemCollapsedOnInsert(listId, length) {
+    for (let i = length - 1; i >= 0; i -= 1) {
+      const key = itemKey(listId, i);
+      if (itemCollapsed.has(key)) {
+        itemCollapsed.delete(key);
+        itemCollapsed.add(itemKey(listId, i + 1));
+      }
+    }
+  }
+
+  function addItem(listId, array, item) {
+    shiftItemCollapsedOnInsert(listId, array.length);
+    array.unshift(item);
+    refresh();
+    emit();
+  }
+
   function removeItem(listId, array, index) {
     shiftItemCollapsedOnRemove(listId, index, array.length);
     array.splice(index, 1);
@@ -342,8 +359,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
     const profilesHead = el('div', 'form-subsection__head');
     profilesHead.appendChild(el('h3', 'form-subsection__title', [L('sectionProfiles', 'Profiles')]));
     profilesHead.appendChild(addBtn(L('addProfile', 'Add profile'), () => {
-      b.profiles.push(emptyProfile());
-          refresh();
+      addItem('basics:profiles', b.profiles, emptyProfile());
     }));
     profilesWrap.appendChild(profilesHead);
     const profileList = el('div', 'form-card-list');
@@ -428,10 +444,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
       'work',
       L('sectionWork', 'Experience'),
       L('addWork', 'Add experience'),
-      () => {
-        resume.work.push(emptyWork());
-        refresh();
-      },
+      () => addItem('work', resume.work, emptyWork()),
       [list]
     );
   }
@@ -482,10 +495,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
       'volunteer',
       L('sectionVolunteer', 'Volunteer'),
       L('addVolunteer', 'Add volunteer experience'),
-      () => {
-        resume.volunteer.push(emptyVolunteer());
-        refresh();
-      },
+      () => addItem('volunteer', resume.volunteer, emptyVolunteer()),
       [list]
     );
   }
@@ -540,10 +550,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
       'education',
       L('sectionEducation', 'Education'),
       L('addEducation', 'Add education'),
-      () => {
-        resume.education.push(emptyEducation());
-        refresh();
-      },
+      () => addItem('education', resume.education, emptyEducation()),
       [list]
     );
   }
@@ -576,10 +583,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
       'skills',
       L('sectionSkills', 'Skills'),
       L('addSkill', 'Add skill group'),
-      () => {
-        resume.skills.push(emptySkill());
-        refresh();
-      },
+      () => addItem('skills', resume.skills, emptySkill()),
       [list]
     );
   }
@@ -609,10 +613,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
       'languages',
       L('sectionLanguages', 'Languages'),
       L('addLanguage', 'Add language'),
-      () => {
-        resume.languages.push(emptyLanguage());
-        refresh();
-      },
+      () => addItem('languages', resume.languages, emptyLanguage()),
       [list]
     );
   }
@@ -650,10 +651,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
       'awards',
       L('sectionAwards', 'Awards'),
       L('addAward', 'Add award'),
-      () => {
-        resume.awards.push(emptyAward());
-        refresh();
-      },
+      () => addItem('awards', resume.awards, emptyAward()),
       [list]
     );
   }
@@ -691,10 +689,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
       'certificates',
       L('sectionCertificates', 'Certificates'),
       L('addCertificate', 'Add certificate'),
-      () => {
-        resume.certificates.push(emptyCertificate());
-        refresh();
-      },
+      () => addItem('certificates', resume.certificates, emptyCertificate()),
       [list]
     );
   }
@@ -736,10 +731,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
       'publications',
       L('sectionPublications', 'Publications'),
       L('addPublication', 'Add publication'),
-      () => {
-        resume.publications.push(emptyPublication());
-        refresh();
-      },
+      () => addItem('publications', resume.publications, emptyPublication()),
       [list]
     );
   }
@@ -768,10 +760,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
       'interests',
       L('sectionInterests', 'Interests'),
       L('addInterest', 'Add interest'),
-      () => {
-        resume.interests.push(emptyInterest());
-        refresh();
-      },
+      () => addItem('interests', resume.interests, emptyInterest()),
       [list]
     );
   }
@@ -799,10 +788,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
       'references',
       L('sectionReferences', 'References'),
       L('addReference', 'Add reference'),
-      () => {
-        resume.references.push(emptyReference());
-        refresh();
-      },
+      () => addItem('references', resume.references, emptyReference()),
       [list]
     );
   }
@@ -867,10 +853,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
       'projects',
       L('sectionProjects', 'Projects'),
       L('addProject', 'Add project'),
-      () => {
-        resume.projects.push(emptyProject());
-        refresh();
-      },
+      () => addItem('projects', resume.projects, emptyProject()),
       [list]
     );
   }
