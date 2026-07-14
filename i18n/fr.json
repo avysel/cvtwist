@@ -189,6 +189,8 @@
       "addProject": "Ajouter un projet",
       "sectionExpand": "Déplier la section {title}",
       "sectionCollapse": "Replier la section {title}",
+      "collapseAll": "Tout replier",
+      "expandAll": "Tout déplier",
       "remove": "Supprimer",
       "removeConfirm": "Supprimer « {name} » ?",
       "moveUp": "Monter",

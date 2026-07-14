@@ -190,6 +190,8 @@
       "addProject": "Add project",
       "sectionExpand": "Expand {title} section",
       "sectionCollapse": "Collapse {title} section",
+      "collapseAll": "Collapse all",
+      "expandAll": "Expand all",
       "remove": "Remove",
       "removeConfirm": "Remove \"{name}\"?",
       "moveUp": "Move up",

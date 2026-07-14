@@ -75,6 +75,31 @@
   display: none;
 }
 
+.form-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.65rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.form-toolbar__actions {
+  display: flex;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.form-btn--toolbar {
+  font-size: 0.72rem;
+  padding: 0.25rem 0.55rem;
+  color: var(--muted);
+  background: var(--form-action-btn-bg);
+}
+
+.form-btn--toolbar:hover {
+  color: var(--text);
+}
+
 .form-section {
   margin-bottom: 0.65rem;
   border: 1px solid var(--form-section-border);

@@ -72,6 +72,22 @@ const SECTION_IDS = [
   'projects',
 ];
 
+/** Repeatable lists keyed for per-item collapse state. */
+const ITEM_LIST_GETTERS = [
+  { listId: 'basics:profiles', getItems: (r) => r.basics.profiles },
+  { listId: 'work', getItems: (r) => r.work },
+  { listId: 'volunteer', getItems: (r) => r.volunteer },
+  { listId: 'education', getItems: (r) => r.education },
+  { listId: 'awards', getItems: (r) => r.awards },
+  { listId: 'certificates', getItems: (r) => r.certificates },
+  { listId: 'publications', getItems: (r) => r.publications },
+  { listId: 'skills', getItems: (r) => r.skills },
+  { listId: 'languages', getItems: (r) => r.languages },
+  { listId: 'interests', getItems: (r) => r.interests },
+  { listId: 'references', getItems: (r) => r.references },
+  { listId: 'projects', getItems: (r) => r.projects },
+];
+
 export function createFormEditor(container, { onChange, confirmRemove }) {
   let resume = normalizeResume({ basics: { name: '' } });
   let labels = {};
@@ -187,6 +203,48 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
   function toggleSection(sectionId) {
     sectionOpen.set(sectionId, !isSectionOpen(sectionId));
     refresh();
+  }
+
+  function collectItemKeys() {
+    const keys = [];
+    for (const { listId, getItems } of ITEM_LIST_GETTERS) {
+      const items = getItems(resume);
+      for (let index = 0; index < items.length; index += 1) {
+        keys.push(itemKey(listId, index));
+      }
+    }
+    return keys;
+  }
+
+  function collapseAll() {
+    for (const sectionId of SECTION_IDS) sectionOpen.set(sectionId, false);
+    itemCollapsed.clear();
+    for (const key of collectItemKeys()) itemCollapsed.add(key);
+    refresh();
+  }
+
+  function expandAll() {
+    for (const sectionId of SECTION_IDS) sectionOpen.set(sectionId, true);
+    itemCollapsed.clear();
+    refresh();
+  }
+
+  function toolbarBtn(label, onClick) {
+    const btn = el('button', 'form-btn form-btn--toolbar', [label]);
+    btn.type = 'button';
+    setTooltip(btn, label);
+    btn.setAttribute('aria-label', label);
+    btn.addEventListener('click', onClick);
+    return btn;
+  }
+
+  function renderToolbar() {
+    const bar = el('div', 'form-toolbar');
+    const actions = el('div', 'form-toolbar__actions');
+    actions.appendChild(toolbarBtn(L('collapseAll', 'Collapse all'), collapseAll));
+    actions.appendChild(toolbarBtn(L('expandAll', 'Expand all'), expandAll));
+    bar.appendChild(actions);
+    return bar;
   }
 
   function collapseBtn(itemTitle, open, onClick, { controlsId } = {}) {
@@ -861,6 +919,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
   function render() {
     const fragment = document.createDocumentFragment();
     fragment.append(
+      renderToolbar(),
       renderBasics(),
       renderWork(),
       renderVolunteer(),
