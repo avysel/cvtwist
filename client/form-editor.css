@@ -47,6 +47,27 @@
 #form-editor {
   overflow: auto;
   padding: 0.75rem;
+  --form-section-bg: color-mix(in srgb, var(--panel) 12%, var(--bg));
+  --form-section-head-bg: color-mix(in srgb, var(--panel) 4%, var(--bg));
+  --form-section-head-bg-hover: color-mix(in srgb, var(--panel) 10%, var(--bg));
+  --form-section-border: color-mix(in srgb, var(--border) 55%, var(--text));
+  --form-item-bg: var(--panel);
+  --form-item-head-bg: color-mix(in srgb, var(--panel) 82%, white);
+  --form-item-border: color-mix(in srgb, var(--border) 35%, var(--panel));
+  --form-item-shadow: 0 1px 4px color-mix(in srgb, var(--text) 8%, transparent);
+  --form-action-btn-bg: color-mix(in srgb, var(--panel) 38%, var(--bg));
+}
+
+[data-theme="dark"] #form-editor {
+  --form-section-bg: color-mix(in srgb, var(--panel) 10%, var(--editor-bg));
+  --form-section-head-bg: color-mix(in srgb, var(--panel) 2%, var(--editor-bg));
+  --form-section-head-bg-hover: color-mix(in srgb, var(--panel) 8%, var(--editor-bg));
+  --form-section-border: color-mix(in srgb, var(--border) 45%, black);
+  --form-item-bg: color-mix(in srgb, var(--panel) 58%, white);
+  --form-item-head-bg: color-mix(in srgb, var(--panel-elevated) 48%, white);
+  --form-item-border: color-mix(in srgb, var(--border) 25%, white);
+  --form-item-shadow: 0 1px 5px color-mix(in srgb, black 28%, transparent);
+  --form-action-btn-bg: color-mix(in srgb, var(--panel) 28%, var(--editor-bg));
 }
 
 #form-editor[hidden],
@@ -56,10 +77,10 @@
 
 .form-section {
   margin-bottom: 0.65rem;
-  border: 1px solid var(--border);
+  border: 1px solid var(--form-section-border);
   border-radius: var(--radius-md);
   overflow: hidden;
-  background: var(--panel);
+  background: var(--form-section-bg);
 }
 
 .form-section__head {
@@ -69,12 +90,12 @@
   gap: 0.5rem;
   padding: 0.55rem 0.65rem;
   user-select: none;
-  background: var(--bg);
+  background: var(--form-section-head-bg);
   border-bottom: 1px solid var(--border);
 }
 
 .form-section__head:hover {
-  background: var(--panel);
+  background: var(--form-section-head-bg-hover);
 }
 
 .form-section__actions {
@@ -118,6 +139,7 @@
 
 .form-section__body {
   padding: 0.65rem;
+  background: var(--form-section-bg);
 }
 
 .form-section--collapsed .form-section__body {
@@ -200,13 +222,14 @@
 .form-card-list {
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
+  gap: 0.75rem;
 }
 
 .form-card {
-  border: 1px solid var(--border);
+  border: 1px solid var(--form-item-border);
   border-radius: 8px;
-  background: var(--panel);
+  background: var(--form-item-bg);
+  box-shadow: var(--form-item-shadow);
   overflow: hidden;
 }
 
@@ -216,8 +239,8 @@
   justify-content: space-between;
   gap: 0.5rem;
   padding: 0.45rem 0.6rem;
-  background: var(--bg);
-  border-bottom: 1px solid var(--border);
+  background: var(--form-item-head-bg);
+  border-bottom: 1px solid var(--form-item-border);
   user-select: none;
 }
 
@@ -253,6 +276,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
+  background: var(--form-item-bg);
 }
 
 .form-card--collapsed .form-card__body {
@@ -266,7 +290,7 @@
   border-radius: 5px;
   border: 1px solid var(--border);
   cursor: pointer;
-  background: var(--bg);
+  background: var(--form-action-btn-bg);
   color: var(--text);
   flex-shrink: 0;
 }
@@ -287,7 +311,7 @@
 .form-btn--remove {
   color: var(--error);
   border-color: var(--border);
-  background: var(--bg);
+  background: var(--form-action-btn-bg);
   font-size: 0.9rem;
 }
 
