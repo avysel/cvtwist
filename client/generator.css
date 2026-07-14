@@ -232,6 +232,11 @@ body {
 
 .site-error.visible { display: block; }
 
+.editor-pane__error {
+  flex-shrink: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--error) 35%, var(--border));
+}
+
 .generator-hero {
   padding: 2.5rem 1.5rem 2rem;
   border-bottom: 1px solid var(--border);
