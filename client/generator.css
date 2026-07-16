@@ -232,7 +232,8 @@ body {
 
 .site-error.visible { display: block; }
 
-.editor-pane__error {
+.editor-pane__error,
+.preview-pane__error {
   flex-shrink: 0;
   border-bottom: 1px solid color-mix(in srgb, var(--error) 35%, var(--border));
 }

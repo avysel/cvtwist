@@ -61,6 +61,7 @@ if (location.protocol === 'file:') {
     appLoadingLabel: document.getElementById('app-loading-label'),
     generatorMainEl: generatorMain,
     errorEl: document.getElementById('error'),
+    previewErrorEl: document.getElementById('preview-error'),
     loadFileBtn: document.getElementById('load-file'),
     jsonFileInput: document.getElementById('json-file-input'),
     loadExampleBtn: document.getElementById('load-example'),

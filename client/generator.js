@@ -91,6 +91,7 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     appLoadingLabel,
     generatorMainEl,
     errorEl,
+    previewErrorEl,
     loadFileBtn,
     jsonFileInput,
     loadExampleBtn,
@@ -132,14 +133,31 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     if (refreshGutter) refreshJsonLineNumbers();
   }
 
-  function showError(message) {
-    errorEl.textContent = message;
-    errorEl.classList.add('visible');
+  function setErrorBanner(el, message) {
+    if (!el) return;
+    if (message) {
+      el.textContent = message;
+      el.classList.add('visible');
+    } else {
+      el.textContent = '';
+      el.classList.remove('visible');
+    }
   }
 
-  function clearError() {
-    errorEl.textContent = '';
-    errorEl.classList.remove('visible');
+  function showEditorError(message) {
+    setErrorBanner(errorEl, message);
+  }
+
+  function clearEditorError() {
+    setErrorBanner(errorEl, '');
+  }
+
+  function showPreviewError(message) {
+    setErrorBanner(previewErrorEl, message);
+  }
+
+  function clearPreviewError() {
+    setErrorBanner(previewErrorEl, '');
   }
 
   function translateError(error) {
@@ -291,7 +309,7 @@ export function createGenerator(Handlebars, elements, siteConfig) {
           formEditor.setResume(normalizeResume(parseResumeJson(jsonInput.value)));
           formEditor.mount();
         } catch (error) {
-          showError(pickLabel(t.formSwitchError, translateError(error)));
+          showEditorError(pickLabel(t.formSwitchError, translateError(error)));
           return false;
         }
       } else {
@@ -303,7 +321,7 @@ export function createGenerator(Handlebars, elements, siteConfig) {
       localStorage.setItem(EDITOR_MODE_KEY, mode);
       applyEditorModeView();
       updateModeToggle();
-      clearError();
+      clearEditorError();
       render();
       return true;
     };
@@ -530,7 +548,7 @@ export function createGenerator(Handlebars, elements, siteConfig) {
   }
 
   function render() {
-    clearError();
+    clearEditorError();
     try {
       const resume = getResumeData();
       const draftJson = editorMode === 'form'
@@ -545,13 +563,14 @@ export function createGenerator(Handlebars, elements, siteConfig) {
       previewResizeGen += 1;
       previewFrame.srcdoc = lastHtml;
       localStorage.setItem(DRAFT_KEY, draftJson);
+      clearPreviewError();
     } catch (error) {
       lastHtml = '';
       stopPreviewResizeObserver();
       previewResizeGen += 1;
       previewFrame.srcdoc = '';
       previewFrame.style.height = '';
-      showError(translateError(error));
+      showEditorError(translateError(error));
     }
   }
 
@@ -604,10 +623,10 @@ export function createGenerator(Handlebars, elements, siteConfig) {
       } else {
         render();
       }
-      clearError();
+      clearEditorError();
       return true;
     } catch (error) {
-      showError(error.message || translateError(error));
+      showEditorError(error.message || translateError(error));
       return false;
     }
   }
@@ -615,10 +634,10 @@ export function createGenerator(Handlebars, elements, siteConfig) {
   previewFrame.addEventListener('load', resizePreviewFrame);
 
   editorModeFormBtn?.addEventListener('click', () => {
-    setEditorMode('form').catch((e) => showError(e.message));
+    setEditorMode('form').catch((e) => showEditorError(e.message));
   });
   editorModeJsonBtn?.addEventListener('click', () => {
-    setEditorMode('json').catch((e) => showError(e.message));
+    setEditorMode('json').catch((e) => showEditorError(e.message));
   });
 
   async function init(initialLocale, { labels: prefetchedLabels } = {}) {
@@ -677,10 +696,11 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     ensureTemplate(templateId)
       .then(() => {
         if (gen !== templateLoadGen) return;
+        clearPreviewError();
         render();
       })
       .catch((e) => {
-        if (gen === templateLoadGen) showError(e.message);
+        if (gen === templateLoadGen) showPreviewError(e.message);
       })
       .finally(() => {
         if (gen !== templateLoadGen) return;
@@ -714,13 +734,13 @@ export function createGenerator(Handlebars, elements, siteConfig) {
           render();
         }
       } catch (error) {
-        showError(translateError(error));
+        showEditorError(translateError(error));
       } finally {
         jsonFileInput.value = '';
       }
     };
     reader.onerror = () => {
-      if (labels.tool?.loadFileError) showError(labels.tool.loadFileError);
+      if (labels.tool?.loadFileError) showEditorError(labels.tool.loadFileError);
       jsonFileInput.value = '';
     };
     reader.readAsText(file);
@@ -729,7 +749,7 @@ export function createGenerator(Handlebars, elements, siteConfig) {
   loadExampleBtn.addEventListener('click', async () => {
     const message = labels.tool?.loadExampleConfirm;
     if (!message || !(await confirmAction(message))) return;
-    loadExample().catch((e) => showError(e.message));
+    loadExample().catch((e) => showEditorError(e.message));
   });
 
   copyJsonBtn?.addEventListener('click', async () => {
@@ -739,14 +759,14 @@ export function createGenerator(Handlebars, elements, siteConfig) {
         ? JSON.stringify(getResumeData(), null, 2)
         : jsonInput.value;
       await navigator.clipboard.writeText(json);
-      clearError();
+      clearEditorError();
       const label = copyJsonBtn.textContent;
       if (t.copyJsonCopied) copyJsonBtn.textContent = t.copyJsonCopied;
       setTimeout(() => {
         copyJsonBtn.textContent = label;
       }, 1500);
     } catch {
-      if (t.copyJsonError) showError(t.copyJsonError);
+      if (t.copyJsonError) showEditorError(t.copyJsonError);
     }
   });
 
@@ -754,9 +774,9 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     try {
       const resume = normalizeResume(parseResumeJson(jsonInput.value));
       setJsonInput(JSON.stringify(resume, null, 2));
-      clearError();
+      clearEditorError();
     } catch (error) {
-      showError(translateError(error));
+      showEditorError(translateError(error));
     }
   });
 
@@ -772,29 +792,29 @@ export function createGenerator(Handlebars, elements, siteConfig) {
       link.download = `${slug}-json-resume-data-${resumeTimestamp()}.json`;
       link.click();
       setTimeout(() => URL.revokeObjectURL(url), 10_000);
-      clearError();
+      clearEditorError();
     } catch (error) {
-      showError(translateError(error));
+      showEditorError(translateError(error));
     }
   });
 
   displayHtmlBtn.addEventListener('click', () => {
     if (!lastHtml) return;
-    clearError();
+    clearPreviewError();
     try {
       const resume = getResumeData();
       const slug = resumeSlug(resume.basics?.name);
       downloadHtmlForDisplay(lastHtml, `${slug}-cv-${resumeTimestamp()}.html`);
       if (!openHtmlForDisplay(lastHtml) && labels.tool?.displayHtmlPopupBlocked) {
-        showError(labels.tool.displayHtmlPopupBlocked);
+        showPreviewError(labels.tool.displayHtmlPopupBlocked);
       }
     } catch (error) {
-      showError(translateError(error));
+      showPreviewError(translateError(error));
     }
   });
 
   downloadTexBtn?.addEventListener('click', async () => {
-    clearError();
+    clearPreviewError();
     try {
       const compileTex = await ensureTexExport();
       const resume = getResumeData();
@@ -802,13 +822,13 @@ export function createGenerator(Handlebars, elements, siteConfig) {
       const context = buildRenderContext(resume, locale, labels, '', { dateFormat: 'full' });
       downloadTexFile(compileTex(context), `${slug}-cv-${resumeTimestamp()}.tex`);
     } catch (error) {
-      showError(translateError(error));
+      showPreviewError(translateError(error));
     }
   });
 
   printPdfBtn.addEventListener('click', async () => {
     if (!lastHtml || !previewFrame?.contentWindow) return;
-    clearError();
+    clearPreviewError();
 
     const printWindow = previewFrame.contentWindow;
     const doc = previewFrame.contentDocument;
@@ -843,10 +863,13 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     setPreviewLoading(true);
     try {
       await ensureTemplate(templateId);
-      if (gen === templateLoadGen) render();
+      if (gen === templateLoadGen) {
+        clearPreviewError();
+        render();
+      }
       return gen === templateLoadGen;
     } catch (error) {
-      if (gen === templateLoadGen) showError(error.message);
+      if (gen === templateLoadGen) showPreviewError(error.message);
       return false;
     } finally {
       if (gen === templateLoadGen) setPreviewLoading(false);
