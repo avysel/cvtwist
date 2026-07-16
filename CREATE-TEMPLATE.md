@@ -267,6 +267,22 @@ Pattern B structure:
 - Handle long names, URLs, and skill lists (`overflow-wrap: break-word`; avoid fixed widths that clip text).
 - Support missing photo / empty optional sections without layout collapse.
 
+### Internal consistency (within one template)
+
+Within a **single** template, **every** repeated role must share one presentation. That applies to **all** elements — not only lists: section titles, entry rows, dates, summaries, links, tags/chips, contact lines, photo treatment, spacing between blocks, borders/rules, and any other recurring UI. Differences **between** templates are fine; accidental drift **inside** one template is not.
+
+**Rule:** if two places in the same template play the same role, they must use the same markup pattern, the same CSS (shared class or shared selector), and the same Handlebars helper when one exists. Do not introduce a one-off rule or a slightly different hard-coded value unless the layout role is intentionally different (e.g. main column vs sidebar) and that difference is clear in the structure.
+
+Examples (non-exhaustive — the rule covers everything of the same role):
+
+- Highlight bullets under `work` / `projects` / `volunteer`, skill keyword lists, and other same-role lists → same bullet/marker, font size, line-height, spacing
+- Entry chrome (title/date rows, org lines, summaries) → shared classes (e.g. `.entry`, `.entry-row`), not near-duplicate paddings or colours
+- Section headings → one heading style for sections of the same kind
+- Dates → always `{{formatDateRange}}` (or the helper CREATE-TEMPLATE mandates), never mixed manual formatting
+- Highlight lines → always `{{{highlightHtml this}}}` where bullets contain links
+
+Prefer CSS variables already defined in `:root` over hard-coded duplicates that drift (e.g. two near-identical greys or paddings).
+
 ### Optional class names
 
 Not enforced by the build, but recommended for consistency with existing templates:
@@ -286,6 +302,7 @@ Before opening a PR:
 - [ ] Colored areas: bleed + inner content padding; `print-color-adjust: exact` on custom overrides if needed
 - [ ] No `overflow: hidden` or `min-height: 297mm` left active in print
 - [ ] Preview OK on screen with `data/example.json`
+- [ ] Same-role elements share one style across the template (see [Internal consistency](#internal-consistency-within-one-template))
 - [ ] **Print / PDF** tested in **Chrome** on **2+ pages** (add extra work entries locally if needed)
 - [ ] Optional: spot-check Firefox or Safari on the same long sample
 - [ ] **Headers and footers** unchecked; test once with **Background graphics** off
@@ -301,6 +318,7 @@ Before opening a PR:
 - `break-inside: avoid` on an entire splittable item (`.entry`, `.work-block`) or on a wrapper around `h2` + first item → huge whitespace at page bottom when the block does not fit
 - `break-after: avoid` on every section `h2` globally (not scoped to `.section--splittable > h2`) → can push a whole section to the next page
 - Visible URL duplicated next to link labels → use [shared link helpers](#available-handlebars-helpers) and see [ATS compatibility](#ats-compatibility).
+- Two same-role blocks in one template with different styles (lists, headings, entry rows, spacing, colours…) → unify under one class; see [Internal consistency](#internal-consistency-within-one-template).
 
 ## ATS compatibility
 
