@@ -6,7 +6,7 @@ import {
   IMPORT_MESSAGE_TYPE,
   IMPORT_READY_EVENT,
   IMPORT_URL_PARAM,
-} from '../lib/import.js';
+} from '../../lib/import/import.js';
 
 export function setupImportBridge(generator) {
   window.addEventListener('message', (event) => {

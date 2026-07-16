@@ -60,7 +60,7 @@ export function applySeo({ siteConfig, page, locale, title, description }) {
   const canonical = pageUrl(base, pagePath, locale === 'en' ? 'en' : 'fr');
   const frUrl = pageUrl(base, pagePath, 'fr');
   const enUrl = pageUrl(base, pagePath, 'en');
-  const imageUrl = new URL('/client/og.svg', `${base}/`).toString();
+  const imageUrl = new URL('/brand/og.svg', `${base}/`).toString();
 
   if (title) document.title = title;
   if (description) upsertMeta('name', 'description', description);

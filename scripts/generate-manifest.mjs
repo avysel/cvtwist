@@ -1,5 +1,5 @@
-import { generateDataManifest } from '../lib/manifest.mjs';
-import { generateTemplateManifest } from '../lib/template-manifest.mjs';
+import { generateDataManifest } from '../lib/build/manifest.mjs';
+import { generateTemplateManifest } from '../lib/templates/template-manifest.mjs';
 
 await generateDataManifest();
 await generateTemplateManifest();

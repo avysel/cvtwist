@@ -21,8 +21,8 @@ import {
   arrayToLines,
   csvToArray,
   arrayToCsv,
-} from '../lib/resume-form.js';
-import { setTooltip } from './tooltip.js';
+} from '../../lib/resume/resume-form.js';
+import { setTooltip } from '../shell/tooltip.js';
 
 function el(tag, className, children = []) {
   const node = document.createElement(tag);

@@ -2,8 +2,8 @@
  * Template thumbnail carousel on the landing page: lazy rendering, navigation,
  * and template selection in the generator.
  */
-import { loadTemplateCatalog } from '../lib/templates.js';
-import { setAriaLabel, setText } from './labels.js';
+import { loadTemplateCatalog } from '../../lib/templates/templates.js';
+import { setAriaLabel, setText } from '../shell/labels.js';
 
 const EAGER_THUMB_COUNT = 4;
 const THUMB_WIDTH = 280;

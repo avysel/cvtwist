@@ -23,7 +23,7 @@ A template is a folder under `templates/{id}/` with Handlebars HTML (`template.h
 |----------|-------------|
 | [CREATE-TEMPLATE.md](CREATE-TEMPLATE.md) | Full guide |
 
-Shared Handlebars helpers live in `lib/helpers.js`. Reuse them instead of duplicating logic.
+Shared Handlebars helpers live in `lib/resume/helpers.js`. Reuse them instead of duplicating logic.
 
 ## Developers
 

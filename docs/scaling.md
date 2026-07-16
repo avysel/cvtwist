@@ -18,7 +18,7 @@ CV Generator est aujourd’hui un outil **100 % client** : JSON Resume → HTML 
 
 - **Auth & données** : Supabase (magic link ; SSO pour entreprise)
 - **Paiements** : Stripe (abonnements, webhooks de renouvellement)
-- **Moteur de rendu** : inchangé dans l’esprit (`lib/render.js`, `lib/helpers.js`, format template actuel)
+- **Moteur de rendu** : inchangé dans l’esprit (`lib/resume/render.js`, `lib/resume/helpers.js`, format template actuel)
 - **Application** : frontend Vue.js + backend API (voir Partie 2)
 
 ---
@@ -450,11 +450,11 @@ Pas de Nuxt en v1 : pas de besoin SEO fort sur l’éditeur (pages marketing/FAQ
 | `public/landing.js` | `views/LandingView.vue` |
 | `public/confirm-dialog.js` | `components/ui/ConfirmDialog.vue` |
 | `public/theme.js` | composable `useTheme` + Pinia |
-| `lib/render.js`, `lib/helpers.js` | `packages/core` (import direct, pas de réécriture Handlebars) |
+| `lib/resume/render.js`, `lib/resume/helpers.js` | `packages/core` (import direct, pas de réécriture Handlebars) |
 
 **Éditeur JSON** : conserver CodeMirror ou équivalent via wrapper Vue (`@codemirror/view`).
 
-**Handlebars** : toujours chargé côté client pour la preview ; `packages/core` exporte `renderResume` identique au `lib/render.js` actuel.
+**Handlebars** : toujours chargé côté client pour la preview ; `packages/core` exporte `renderResume` identique au `lib/resume/render.js` actuel.
 
 #### 16.4 Mode Free dans la SPA
 
@@ -526,7 +526,7 @@ Consommé par :
 
 - `apps/web` (bundlé par Vite)
 - `apps/api` (validation template, thumbnails)
-- Script CLI thumbnails (remplace `lib/generate-thumbnails.mjs` progressivement)
+- Script CLI thumbnails (remplace `lib/templates/generate-thumbnails.mjs` progressivement)
 
 Les **templates publics** restent dans `templates/` ; les templates uploadés en Storage Supabase avec la même structure de fichiers.
 
@@ -569,7 +569,7 @@ Migration **incrémentale**, pas big-bang :
 
 - Format **JSON Resume** et schéma de validation
 - Format **template** Handlebars (`template.hbs`, `styles.css`, `manifest.json`)
-- Catalogue **helpers** Handlebars (`lib/helpers.js` → core)
+- Catalogue **helpers** Handlebars (`lib/resume/helpers.js` → core)
 - Flux **impression PDF** côté client (`print-utils`)
 - Contribution **templates open-source** via PR sur `templates/`
 - Locales **fr** et **en**

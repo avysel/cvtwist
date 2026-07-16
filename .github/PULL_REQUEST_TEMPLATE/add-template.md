@@ -32,7 +32,7 @@ Do **not** edit `templates/manifest.json` at the repo root; it is regenerated at
 
 - [ ] Template id is lowercase, short, no spaces
 - [ ] `template.hbs` is a full HTML document with `<style>{{{styles}}}</style>` in `<head>`
-- [ ] Shared helpers from [`lib/helpers.js`](../../lib/helpers.js) are reused (no duplicated date/skill/company logic)
+- [ ] Shared helpers from [`lib/resume/helpers.js`](../../lib/resume/helpers.js) are reused (no duplicated date/skill/company logic)
 - [ ] `@media print` rules follow [Cross-browser print policy](../../CREATE-TEMPLATE.md#cross-browser-print-policy) and [Readability and print rules](../../CREATE-TEMPLATE.md#readability-and-print-rules)
 - [ ] [Readability checklist](../../CREATE-TEMPLATE.md#readability-checklist) completed (Chrome Print / PDF, 2+ pages; sidebar/rail: 3+ pages)
 - [ ] `npm run build` passes

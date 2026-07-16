@@ -2,11 +2,11 @@ import { writeFile, mkdir } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build as viteBuild } from 'vite';
-import { generateDataManifest } from './lib/manifest.mjs';
-import { generateTemplateThumbnails } from './lib/generate-thumbnails.mjs';
-import { generateTemplateManifest } from './lib/template-manifest.mjs';
-import { generateSeoFiles } from './lib/seo.mjs';
-import { verifyDistAssets } from './lib/verify-dist-assets.mjs';
+import { generateDataManifest } from './lib/build/manifest.mjs';
+import { generateTemplateThumbnails } from './lib/templates/generate-thumbnails.mjs';
+import { generateTemplateManifest } from './lib/templates/template-manifest.mjs';
+import { generateSeoFiles } from './lib/seo/seo.mjs';
+import { verifyDistAssets } from './lib/build/verify-dist-assets.mjs';
 
 const rootDir = dirname(fileURLToPath(import.meta.url));
 

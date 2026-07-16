@@ -5,11 +5,11 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { listTemplateFolders } from '../lib/template-manifest.mjs';
+import { listTemplateFolders } from '../lib/templates/template-manifest.mjs';
 import {
   normalizeTemplateManifestRecord,
   serializeTemplateManifest,
-} from '../lib/template-manifest-schema.mjs';
+} from '../lib/templates/template-manifest-schema.mjs';
 
 const projectRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 

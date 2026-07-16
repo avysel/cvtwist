@@ -2,9 +2,9 @@
  * Shared init for static content pages (FAQ, guide, terms):
  * shell, SEO, locale, and localized HTML rendering.
  */
-import { mountShell } from './shell.js';
-import { loadSiteConfig } from './generator.js';
-import { applySeo, injectFaqJsonLd } from './seo.js';
+import { mountShell } from '../shell/shell.js';
+import { loadSiteConfig } from '../generator/generator.js';
+import { applySeo, injectFaqJsonLd } from '../landing/seo.js';
 
 const PAGE_BY_BODY = {
   faq: 'faq',

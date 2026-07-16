@@ -3,9 +3,9 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readFileSync } from 'node:fs';
 import { viteStaticCopy } from 'vite-plugin-static-copy';
-import { vitePageHeadPlugin } from './lib/vite-page-head-plugin.mjs';
-import { viteManifestPlugin } from './lib/vite-manifest-plugin.mjs';
-import { viteRawStaticPlugin } from './lib/vite-raw-static-plugin.mjs';
+import { vitePageHeadPlugin } from './lib/build/vite-page-head-plugin.mjs';
+import { viteManifestPlugin } from './lib/build/vite-manifest-plugin.mjs';
+import { viteRawStaticPlugin } from './lib/build/vite-raw-static-plugin.mjs';
 
 const rootDir = dirname(fileURLToPath(import.meta.url));
 const appVersion = JSON.parse(
@@ -36,10 +36,10 @@ export default defineConfig({
         { src: 'i18n/**/*', dest: '.' },
         { src: 'config/**/*', dest: '.' },
         { src: 'data/example.json', dest: '.' },
-        { src: 'lib/export.tex.hbs', dest: '.' },
-        { src: 'client/favicon.svg', dest: '.' },
-        { src: 'client/logo.svg', dest: '.' },
-        { src: 'client/og.svg', dest: '.' },
+        { src: 'lib/tex/export.tex.hbs', dest: '.' },
+        { src: 'brand/favicon.svg', dest: '.' },
+        { src: 'brand/logo.svg', dest: '.' },
+        { src: 'brand/og.svg', dest: '.' },
       ],
     }),
   ],

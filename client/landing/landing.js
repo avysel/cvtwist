@@ -2,9 +2,9 @@
  * Landing and generator chrome: hero i18n, gallery, fullscreen mode
  * (#app / app-focus), and editor zone initialization.
  */
-import { localeHref } from './shell.js';
+import { localeHref } from '../shell/shell.js';
 import { applySeo } from './seo.js';
-import { pickLabel, setText } from './labels.js';
+import { pickLabel, setText } from '../shell/labels.js';
 
 const FOCUS_KEY = 'cv-generator-app-focus';
 

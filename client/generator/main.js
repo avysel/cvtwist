@@ -16,14 +16,14 @@ if (location.protocol === 'file:') {
     { loadTemplateCatalog },
     { loadLocaleLabels },
   ] = await Promise.all([
-    import('./shell.js'),
+    import('../shell/shell.js'),
     import('./generator.js'),
     import('./import-bridge.js'),
-    import('./landing.js'),
+    import('../landing/landing.js'),
     import('./pane-splitter.js'),
     import('./template-gallery.js'),
-    import('../lib/templates.js'),
-    import('./i18n.js'),
+    import('../../lib/templates/templates.js'),
+    import('../shell/i18n.js'),
   ]);
 
   const siteConfig = await loadSiteConfig();

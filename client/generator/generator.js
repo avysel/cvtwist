@@ -5,21 +5,21 @@
 import {
   registerHandlebarsHelpers,
   buildRenderContext,
-} from '../lib/helpers.js';
-import { registerTexHandlebarsHelpers } from '../lib/tex-helpers.js';
-import { downloadTexFile } from '../lib/download-tex.js';
-import { injectPrintUtilities } from '../lib/print-utils.js';
-import { parseResumeJson } from '../lib/validate.js';
-import { normalizeResume } from '../lib/resume-form.js';
-import { downloadHtmlForDisplay, openHtmlForDisplay } from '../lib/display-html.js';
-import { createConfirmDialog } from './confirm-dialog.js';
+} from '../../lib/resume/helpers.js';
+import { registerTexHandlebarsHelpers } from '../../lib/tex/tex-helpers.js';
+import { downloadTexFile } from '../../lib/tex/download-tex.js';
+import { injectPrintUtilities } from '../../lib/print/print-utils.js';
+import { parseResumeJson } from '../../lib/resume/validate.js';
+import { normalizeResume } from '../../lib/resume/resume-form.js';
+import { downloadHtmlForDisplay, openHtmlForDisplay } from '../../lib/resume/display-html.js';
+import { createConfirmDialog } from '../shell/confirm-dialog.js';
 import { createFormEditor } from './form-editor.js';
 import { initPaneMenus } from './pane-menu.js';
 import { attachJsonLineNumbers } from './json-line-numbers.js';
-import { setTooltip } from './tooltip.js';
-import { loadLocaleLabels } from './i18n.js';
-import { pickLabel, setAriaLabel, setText } from './labels.js';
-import { IMPORT_URL_PARAM } from '../lib/import.js';
+import { setTooltip } from '../shell/tooltip.js';
+import { loadLocaleLabels } from '../shell/i18n.js';
+import { pickLabel, setAriaLabel, setText } from '../shell/labels.js';
+import { IMPORT_URL_PARAM } from '../../lib/import/import.js';
 import {
   TEMPLATE_CSS,
   TEMPLATE_FONT_FACES_URL,
@@ -29,11 +29,11 @@ import {
   loadTemplateCatalog,
   resolveTemplateId,
   syncTemplateUrl,
-} from '../lib/templates.js';
+} from '../../lib/templates/templates.js';
 
 const DRAFT_KEY = 'cv-generator-draft';
 const EDITOR_MODE_KEY = 'cv-generator-editor-mode';
-const TEX_EXPORT_HBS = 'lib/export.tex.hbs';
+const TEX_EXPORT_HBS = 'lib/tex/export.tex.hbs';
 
 export async function loadSiteConfig() {
   const res = await fetch('config/site.json');

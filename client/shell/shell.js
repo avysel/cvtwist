@@ -5,7 +5,7 @@
 import { initTheme, toggleTheme } from './theme.js';
 import { setTooltip } from './tooltip.js';
 import { loadLocaleLabels } from './i18n.js';
-import { LOCALE_IDS, TEMPLATE_URL_PARAM } from '../lib/templates.js';
+import { LOCALE_IDS, TEMPLATE_URL_PARAM } from '../../lib/templates/templates.js';
 import { pickLabel, setAriaLabel, setText } from './labels.js';
 
 /** Injected by Vite from package.json (`vite.config.mjs` → define). */
@@ -122,7 +122,7 @@ function renderHeader() {
     <nav class="site-nav">
       <div class="site-nav__brand">
         <a href="index.html" class="site-nav__brand-link">
-          <img src="/client/logo.svg" alt="" class="site-nav__logo" width="32" height="32" decoding="async">
+          <img src="/brand/logo.svg" alt="" class="site-nav__logo" width="32" height="32" decoding="async">
           <span class="site-nav__brand-text">
             <span class="site-nav__title" id="nav-title"></span>
             <span class="site-nav__tagline" id="nav-tagline"></span>
