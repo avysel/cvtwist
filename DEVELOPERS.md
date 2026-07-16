@@ -178,13 +178,15 @@ Prod serves static files only — no Node runtime in the container.
 
 ## Releases
 
+**Flow:** develop on `staging` → FF-merge into `main` → bump → FF-sync `staging`. Agent procedure: [`.cursor/skills/release/SKILL.md`](.cursor/skills/release/SKILL.md). No day-to-day push to `main`.
+
 **Source:** `package.json` `version` (semver). Injected as `__APP_VERSION__` (`vite.config.mjs`). Footer: `v{version}` in nav links (after Legal notice).
 
 **Not** `config/site.json` → `provenance.version` (PDF watermark).
 
 **Rule:** bump via `npm version` only — never hand-edit version or tag alone.
 
-From clean `main`:
+From clean `main` (after FF-merge from `staging`):
 
 ```bash
 npm run release:patch   # 0.1.0 → 0.1.1

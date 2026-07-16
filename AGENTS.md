@@ -20,7 +20,14 @@ Docs : setup/build/déploiement → [DEVELOPERS.md](DEVELOPERS.md) · nouveau te
 
 Commit/push **uniquement sur ordre explicite**. Format : `git commit -S -m "type(scope): description"` (Conventional Commits). Pas de `--force`, `--no-verify`, amend si déjà poussé, ni modification de `git config`.
 
-**Push sur `main`** — demander confirmation explicite avant tout `git push` vers `main` ou `origin/main` (merge FF inclus), même si l'utilisateur a demandé un commit ou un push sur une autre branche. `staging` et les branches feature : push seulement sur ordre explicite, sans confirmation supplémentaire.
+**Branches & push**
+- Travail quotidien : commits et push **uniquement** sur `staging` (ou branches feature). **Aucun** `git push` vers `main` / `origin/main` hors procédure de release.
+- Seule exception : workflow de release (skill [`.cursor/skills/release/`](.cursor/skills/release/SKILL.md)) :
+  1. merge **fast-forward** `staging` → `main`, puis push `main` ;
+  2. `npm run release:patch|minor|major` sur `main` clean (bump + tag signé + `git push --follow-tags`) ;
+  3. merge FF `main` → `staging`, puis push `staging`.
+- Même pour une release : confirmation explicite de l’utilisateur avant tout push vers `main`.
+- `staging` / features : push seulement sur ordre explicite, sans confirmation supplémentaire.
 
 **Workflow avant tout commit :** `git add` → proposer le message complet dans le chat (si identifiant/sécurité : remplacer par `[config]`) → **attendre validation explicite** → `git commit` dans un tour séparé. Jamais `git add && git commit` en une commande.
 
