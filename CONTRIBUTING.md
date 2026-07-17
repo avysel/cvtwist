@@ -30,7 +30,7 @@ One PR = one coherent topic. Prefer focused diffs.
 ### PR checklist
 
 - [ ] `npm run build` passes
-- [ ] UI copy added or changed → **both** `i18n/fr.json` and `i18n/en.json`
+- [ ] UI copy added or changed → **both** `src/i18n/fr.json` and `src/i18n/en.json`
 - [ ] No personal data, no manual edits to `dist/`
 - [ ] New template → `.webp` thumbnail included (see below)
 
@@ -44,7 +44,7 @@ In short:
 2. Add `template.hbs` (full Handlebars HTML) and `styles.css`.
 3. Required: `manifest.json` (same three-field schema as every other template; see [CREATE-TEMPLATE.md § manifest](CREATE-TEMPLATE.md#4-add-manifestjson)).
 4. Start from `templates/default/` or a similar layout.
-5. Reuse helpers from [`lib/resume/helpers.js`](lib/resume/helpers.js) (`formatDateRange`, `companyMetaHtml`, `highlightHtml`, …); do not duplicate logic.
+5. Reuse helpers from [`src/lib/resume/helpers.js`](src/lib/resume/helpers.js) (`formatDateRange`, `companyMetaHtml`, `highlightHtml`, …); do not duplicate logic.
 6. Test preview and **Print / PDF** (multi-page if using a sidebar layout).
 7. Run `npm run build` (or `npm run thumbnails`) and **commit** `thumbnail-{id}.webp`.
 
@@ -53,8 +53,8 @@ In short:
 ## Conventions
 
 - **Vanilla JS** (ES modules), Handlebars; no React/Vue/bundler without prior agreement.
-- Shared client/Node logic → `lib/resume/helpers.js`.
-- Destructive confirmations → `client/shell/confirm-dialog.js`.
+- Shared client/Node logic → `src/lib/resume/helpers.js`.
+- Destructive confirmations → `src/client/shell/confirm-dialog.js`.
 - Minimal scope: follow existing patterns in the files you touch.
 
 ## What we usually decline

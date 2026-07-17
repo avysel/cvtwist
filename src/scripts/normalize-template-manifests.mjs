@@ -11,7 +11,7 @@ import {
   serializeTemplateManifest,
 } from '../lib/templates/template-manifest-schema.mjs';
 
-const projectRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
+const projectRoot = join(dirname(fileURLToPath(import.meta.url)), '../..');
 
 async function main() {
   const ids = await listTemplateFolders(projectRoot);

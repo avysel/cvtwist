@@ -20,14 +20,27 @@ function isRawRuntimePath(pathname) {
   return false;
 }
 
-function rawStaticMiddleware(rootDir) {
+/**
+ * Resolve raw runtime files: templates/ live at repo root; everything else under src/.
+ * @param {{ srcRoot: string, repoRoot: string }} roots
+ */
+function resolveRawFile(pathname, { srcRoot, repoRoot }) {
+  if (pathname.startsWith('templates/')) {
+    return normalize(join(repoRoot, pathname));
+  }
+  return normalize(join(srcRoot, pathname));
+}
+
+function rawStaticMiddleware(roots) {
+  const { srcRoot, repoRoot } = roots;
   return async (req, res, next) => {
     if (req.method !== 'GET' && req.method !== 'HEAD') return next();
     const pathname = (req.url?.split('?')[0] ?? '').replace(/^\//, '');
     if (!pathname || !isRawRuntimePath(pathname)) return next();
 
-    const filePath = normalize(join(rootDir, pathname));
-    if (!filePath.startsWith(normalize(rootDir))) return next();
+    const filePath = resolveRawFile(pathname, roots);
+    const allowed = [normalize(srcRoot), normalize(repoRoot)];
+    if (!allowed.some((base) => filePath.startsWith(base))) return next();
 
     try {
       const body = await readFile(filePath);
@@ -45,9 +58,9 @@ function rawStaticMiddleware(rootDir) {
 }
 
 /** Serve runtime fetch targets as raw files (dev + preview). */
-export function viteRawStaticPlugin(rootDir) {
+export function viteRawStaticPlugin(roots) {
   const attach = (server) => {
-    server.middlewares.use(rawStaticMiddleware(rootDir));
+    server.middlewares.use(rawStaticMiddleware(roots));
   };
 
   return {

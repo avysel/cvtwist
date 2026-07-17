@@ -38,7 +38,7 @@ import {
   syncCursor,
 } from './demo-video-cursor.mjs';
 
-const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const outDir = resolve(rootDir, 'videos');
 const outWebm = resolve(outDir, 'cvtwist-features-demo.webm');
 const outMp4 = resolve(outDir, 'cvtwist-features-demo.mp4');

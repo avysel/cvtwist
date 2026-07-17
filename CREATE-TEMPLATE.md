@@ -99,7 +99,7 @@ Keep **main content first in the DOM** and use CSS placement if the sidebar shou
 
 ## Available Handlebars helpers
 
-Registered in [`lib/resume/helpers.js`](lib/resume/helpers.js): do not duplicate them in the template.
+Registered in [`src/lib/resume/helpers.js`](src/lib/resume/helpers.js): do not duplicate them in the template.
 
 | Helper | Purpose |
 |--------|---------|
@@ -131,19 +131,19 @@ PDF export uses the browser print dialog (**Chrome is the reference**). Firefox 
 | **Text margins** | Do **not** use `@page { margin: … }` for breathing room — use `--inner-y` / `--inner-x` + `box-decoration-break: clone` on the text container (see [Text margins between pages](#text-margins-between-pages)). |
 | **Backgrounds** | `print-color-adjust: exact` on colored areas (also injected globally — see below). Test with **Background graphics** unchecked in the print dialog; content must stay readable without tinted fills. |
 | **Fonts** | Local `@font-face` in [`templates/fonts/faces.css`](templates/fonts/faces.css) (prepended to every render). Add a Google Fonts CSS2 URL to [`templates/fonts/sources.json`](templates/fonts/sources.json), then `npm run fonts:sync`. PDF export waits for `document.fonts.ready`. Keep explicit fallbacks (`'MyFont', Arial, sans-serif`). Downloaded `.html` uses relative font paths — keep a `templates/fonts/` folder next to the file for offline viewing. |
-| **Page breaks** | Shared rules in [`lib/print/print-pagination.mjs`](lib/print/print-pagination.mjs); tag sections `section--splittable` / `section--atomic`. Never `break-inside: avoid` on a whole long section — only on individual entries. Prefer `break-*` + `page-break-*` pairs for Safari. |
+| **Page breaks** | Shared rules in [`src/lib/print/print-pagination.mjs`](src/lib/print/print-pagination.mjs); tag sections `section--splittable` / `section--atomic`. Never `break-inside: avoid` on a whole long section — only on individual entries. Prefer `break-*` + `page-break-*` pairs for Safari. |
 | **Layout** | Prefer block flow for paginated content. Flex/Grid are OK for micro-layouts (e.g. `.entry-row`) and single-page blocks; use caution on multi-column sidebars — test 3+ pages. Audit `position: fixed` / `sticky` in print (duplication or overlap). |
 | **Print dialog** | Uncheck **Headers and footers**. Optionally uncheck **Background graphics** when validating degradation. |
 
 ### What the generator injects
 
-[`lib/print/print-utils.js`](lib/print/print-utils.js) is appended to every rendered CV. Shared print CSS:
+[`src/lib/print/print-utils.js`](src/lib/print/print-utils.js) is appended to every rendered CV. Shared print CSS:
 
 | Module | Role |
 |--------|------|
-| [`lib/print/print-baseline.mjs`](lib/print/print-baseline.mjs) | `@page { size: A4; margin: 0 }`; reset `min-height` / `overflow` on `html`, `body`, `.resume`; global `print-color-adjust: exact` |
-| [`lib/print/print-pagination.mjs`](lib/print/print-pagination.mjs) | `section--splittable` / `section--atomic` break rules |
-| [`lib/templates/template-font-faces.mjs`](lib/templates/template-font-faces.mjs) + [`templates/fonts/faces.css`](templates/fonts/faces.css) | Local `@font-face` bundle prepended to template CSS |
+| [`src/lib/print/print-baseline.mjs`](src/lib/print/print-baseline.mjs) | `@page { size: A4; margin: 0 }`; reset `min-height` / `overflow` on `html`, `body`, `.resume`; global `print-color-adjust: exact` |
+| [`src/lib/print/print-pagination.mjs`](src/lib/print/print-pagination.mjs) | `section--splittable` / `section--atomic` break rules |
+| [`src/lib/templates/template-font-faces.mjs`](src/lib/templates/template-font-faces.mjs) + [`templates/fonts/faces.css`](templates/fonts/faces.css) | Local `@font-face` bundle prepended to template CSS |
 | inline in `print-utils.js` | no link URL suffixes; no word hyphenation; optional provenance watermark |
 
 Templates still declare `@page` and layout-specific print rules in `styles.css` — injected baseline is the floor, not a substitute for template bleed/padding patterns.
@@ -201,7 +201,7 @@ print-color-adjust: exact;
 
 ### Page breaks
 
-Pagination rules are **shared** across all templates: [`lib/print/print-pagination.mjs`](lib/print/print-pagination.mjs) is injected into every rendered CV via [`lib/print/print-utils.js`](lib/print/print-utils.js). Tag each `<section>` in `template.hbs` with a modifier class — do **not** duplicate these rules in `styles.css`.
+Pagination rules are **shared** across all templates: [`src/lib/print/print-pagination.mjs`](src/lib/print/print-pagination.mjs) is injected into every rendered CV via [`src/lib/print/print-utils.js`](src/lib/print/print-utils.js). Tag each `<section>` in `template.hbs` with a modifier class — do **not** duplicate these rules in `styles.css`.
 
 #### Section modifiers (required)
 
@@ -225,7 +225,7 @@ Add the modifier next to the template’s section class, e.g. `class="section se
 
 Do **not** wrap splittable items in a `break-inside: avoid` container (e.g. grouping `h2` + full first entry) — if the block does not fit in the remaining space, the whole group jumps to the next page and wastes space.
 
-In `@media print`, reset screen-only constraints (also enforced by injected [`print-baseline.mjs`](lib/print/print-baseline.mjs)):
+In `@media print`, reset screen-only constraints (also enforced by injected [`print-baseline.mjs`](src/lib/print/print-baseline.mjs)):
 
 ```css
 html, body, .resume {
@@ -333,6 +333,6 @@ Before opening a PR:
 ## Conventions
 
 - One folder = one template; do not edit `dist/` by hand.
-- Shared logic → `lib/resume/helpers.js`, no client/Node duplication.
+- Shared logic → `src/lib/resume/helpers.js`, no client/Node duplication.
 - Never send resume data to a server.
 

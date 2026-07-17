@@ -9,7 +9,7 @@ import { TEMPLATE_FONT_FACES_URL } from './templates.js';
 
 export { TEMPLATE_FONT_FACES_URL };
 
-const FACES_PATH = join(dirname(fileURLToPath(import.meta.url)), '../../templates/fonts/faces.css');
+const FACES_PATH = join(dirname(fileURLToPath(import.meta.url)), '../../../templates/fonts/faces.css');
 
 let cached;
 

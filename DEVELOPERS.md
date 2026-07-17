@@ -15,13 +15,30 @@ cd cv-generator
 npm install
 ```
 
-## Brand assets
+## Images (`src/images/`)
 
-Logo, favicon, OG image and PNG export live in [`brand/`](brand/) (`logo.svg`, `favicon.svg`, `logo.png`, `og.svg`). Runtime URLs: `/brand/...`.
+Logo, favicon, OG image and PNG export live in [`src/images/`](src/images/) (`logo.svg`, `favicon.svg`, `logo.png`, `og.svg`). Runtime URLs: `/images/...`.
 
 ## Source layout
 
-**`client/`** (browser)
+```
+.
+├── templates/          # CV templates (contrib) — stays at repo root
+├── src/                # Application sources
+│   ├── client/         # Browser UI
+│   ├── lib/            # Shared + Node (render, SEO, Vite plugins)
+│   ├── images/         # Logo, favicon, OG, other static images
+│   ├── i18n/ config/ data/
+│   ├── scripts/        # Thumbnails, fonts, demo video
+│   ├── deploy/         # nginx.conf
+│   ├── extension/      # Browser extension
+│   └── *.html          # MPA entries
+├── dist/               # Build output (generated)
+├── docs/               # Long-form docs
+└── package.json, vite.config.mjs, build.mjs, *.md
+```
+
+**`src/client/`** (browser)
 
 | Folder | Domain |
 |--------|--------|
@@ -30,15 +47,15 @@ Logo, favicon, OG image and PNG export live in [`brand/`](brand/) (`logo.svg`, `
 | `generator/` | Editor, preview, panes, main entry |
 | `pages/` | FAQ, terms, create-template guide |
 
-**`lib/`** (shared + Node)
+**`src/lib/`** (shared + Node)
 
 | Folder | Domain |
 |--------|--------|
 | `resume/` | Handlebars render, helpers, form model, validate |
 | `print/` | Print CSS injection |
 | `tex/` | LaTeX export |
-| `templates/` | Catalog, manifests, thumbnails, font faces |
-| `i18n/` | Node locale loader |
+| `templates/` | Catalog helpers, thumbnails, font faces (not `templates/` CV packs) |
+| `src/i18n/` | Node locale loader |
 | `import/` | Extension import bridge constants |
 | `seo/` | SEO tags, page head, static FR inject |
 | `build/` | Vite plugins, manifests, dist verify |
@@ -57,9 +74,9 @@ All modes: [http://localhost:3456/](http://localhost:3456/)
 
 ### Typical workflow
 
-1. Edit `client/`, `templates/`, `i18n/`, HTML entries.
+1. Edit `src/client/`, `templates/`, `src/i18n/`, HTML under `src/`.
 2. Test `/`, `/faq.html`, `/terms.html`.
-3. UI copy → **both** `i18n/fr.json` and `i18n/en.json` (`tool.*`).
+3. UI copy → **both** `src/i18n/fr.json` and `src/i18n/en.json` (`tool.*`).
 4. Before merge: `npm run build`.
 
 ## npm scripts
@@ -84,7 +101,7 @@ Run by `build.mjs`:
 3. Regenerates `templates/manifest.json`
 4. Runs **Vite build** → `dist/` (HTML, bundled JS/CSS, static copies)
 5. Writes `dist/data/manifest.json` (lists **`example.json`** only; no personal JSON)
-6. Generates SEO files (`robots.txt`, `sitemap.xml`) via `lib/seo/seo.mjs`
+6. Generates SEO files (`robots.txt`, `sitemap.xml`) via `src/lib/seo/seo.mjs`
 
 **Deploy `dist/` only**. Never the repo root.
 
@@ -94,7 +111,7 @@ Gallery thumbnails are screenshots of each template's HTML/CSS render. At build,
 
 Chrome/Chromium required. Puppeteer controls a headless browser. Local: via `npm install`; CI: install before build ([Deployment](#deployment)).
 
-- Flags: `--no-sandbox`, `--disable-dev-shm-usage`, … (`lib/templates/generate-thumbnails.mjs`). CI/Docker without Chromium: `SKIP_THUMBNAILS=1` (Docker sets this in [`Dockerfile`](Dockerfile)).
+- Flags: `--no-sandbox`, `--disable-dev-shm-usage`, … (`src/lib/templates/generate-thumbnails.mjs`). CI/Docker without Chromium: `SKIP_THUMBNAILS=1` (Docker sets this in [`Dockerfile`](Dockerfile)).
 - Commit `.webp` files so Docker/CI can skip Puppeteer; regenerate locally after template layout changes.
 
 ## Project layout
@@ -105,22 +122,22 @@ Chrome/Chromium required. Puppeteer controls a headless browser. Local: via `npm
 | `lib/` | Shared logic (client imports + Node build scripts) |
 | `templates/{id}/` | `template.hbs`, `styles.css`, thumbnail — [manifest schema](CREATE-TEMPLATE.md#4-add-manifestjson) |
 | `templates/manifest.json` | Generated catalog (do not edit by hand) |
-| `i18n/` | UI + CV section labels (`fr`, `en`) |
-| `config/site.json` | Site config — see below |
+| `src/i18n/` | UI + CV section labels (`fr`, `en`) |
+| `src/config/site.json` | Site config — see below |
 | `vite.config.mjs` | Vite MPA (dev + build); injects `__APP_VERSION__` from `package.json` |
 | `build.mjs` | Prebuild + Vite + postbuild SEO |
-| `lib/build/vite-page-head-plugin.mjs` | Dev/build `<head>` + static FR injection |
-| `lib/seo/page-head.mjs` | gtag, theme bootstrap, canonical, hreflang |
-| `lib/seo/inject-static-fr.mjs` | Build-time FR copy in public HTML |
-| `lib/seo/seo.mjs` | `SEO_HTML_PAGES`, OG/Twitter, sitemap |
-| `lib/resume/render.js`, `lib/resume/helpers.js` | Handlebars (Node + browser) |
+| `src/lib/build/vite-page-head-plugin.mjs` | Dev/build `<head>` + static FR injection |
+| `src/lib/seo/page-head.mjs` | gtag, theme bootstrap, canonical, hreflang |
+| `src/lib/seo/inject-static-fr.mjs` | Build-time FR copy in public HTML |
+| `src/lib/seo/seo.mjs` | `SEO_HTML_PAGES`, OG/Twitter, sitemap |
+| `src/lib/resume/render.js`, `src/lib/resume/helpers.js` | Handlebars (Node + browser) |
 | `Dockerfile`, `deploy/nginx.conf` | Self-hosted — [Deployment](#deployment) |
 | `dist/` | **Output** (generated; do not edit) |
 | `extension/` | Chrome extension (`/?import=1`) |
 
-**Public pages:** `index.html` (generator), `faq.html`, `terms.html`. Nav/footer: `client/shell/shell.js`. `create-template.html` = archived guide (`noindex`, not linked) — [CREATE-TEMPLATE.md](CREATE-TEMPLATE.md).
+**Public pages:** `index.html` (generator), `faq.html`, `terms.html`. Nav/footer: `src/client/shell/shell.js`. `create-template.html` = archived guide (`noindex`, not linked) — [CREATE-TEMPLATE.md](CREATE-TEMPLATE.md).
 
-### `config/site.json`
+### `src/config/site.json`
 
 | Key | Role |
 |-----|------|
@@ -136,45 +153,45 @@ Chrome/Chromium required. Puppeteer controls a headless browser. Local: via `npm
 
 **Rule:** no gtag, canonical, hreflang, or OG tags in source HTML.
 
-Public pages keep empty SEO placeholders in repo. `lib/build/vite-page-head-plugin.mjs` fills them at dev and build (same output).
+Public pages keep empty SEO placeholders in repo. `src/lib/build/vite-page-head-plugin.mjs` fills them at dev and build (same output).
 
 **Build-time pipeline** (order):
 
-1. `processHtmlHead` (`lib/seo/page-head.mjs`) — pages in `SEO_HTML_PAGES` (`lib/seo/seo.mjs`):
+1. `processHtmlHead` (`src/lib/seo/page-head.mjs`) — pages in `SEO_HTML_PAGES` (`src/lib/seo/seo.mjs`):
    - `<!-- cv-common-head -->` → gtag + theme script
    - `<!-- cv-seo-head -->` → canonical + hreflang (`siteUrl` required)
 2. `injectStaticFr` — default locale only (`defaultLocale`, currently **fr**):
 
 | Page | Source | Target |
 |------|--------|--------|
-| `index.html` | `i18n/fr.json` → `tool.*` | title, description, hero, editor labels |
-| `faq.html` | `i18n/faq-fr.json` | title, description, `#faq-content` |
-| `terms.html` | `i18n/terms-fr.json` | title, description, `#terms-content` |
+| `index.html` | `src/i18n/fr.json` → `tool.*` | title, description, hero, editor labels |
+| `faq.html` | `src/i18n/faq-fr.json` | title, description, `#faq-content` |
+| `terms.html` | `src/i18n/terms-fr.json` | title, description, `#terms-content` |
 
-3. `socialMetaTags()` — OG + Twitter before `<!-- cv-seo-head -->`; `og:image` → `{siteUrl}/brand/og.svg`.
+3. `socialMetaTags()` — OG + Twitter before `<!-- cv-seo-head -->`; `og:image` → `{siteUrl}/images/og.svg`.
 
 **Runtime (browser):**
 
 - Static HTML = **FR** (default locale).
-- **EN:** JS on `?lang=en` or locale switch (`client/landing/landing.js`, `client/landing/seo.js`).
-- Shell: `client/shell/shell.js` (nav, footer, locale, theme).
-- JS-only (not build-injected): `#site-header` mount, template gallery, FAQ JSON-LD (`client/landing/seo.js`).
+- **EN:** JS on `?lang=en` or locale switch (`src/client/landing/landing.js`, `src/client/landing/seo.js`).
+- Shell: `src/client/shell/shell.js` (nav, footer, locale, theme).
+- JS-only (not build-injected): `#site-header` mount, template gallery, FAQ JSON-LD (`src/client/landing/seo.js`).
 
 **New public SEO page — checklist:**
 
 - Empty shell in repo + `data-page` on `<body>`
-- `PAGE_IDS` in `client/shell/shell.js`
+- `PAGE_IDS` in `src/client/shell/shell.js`
 - `SEO_HTML_PAGES` + Vite `rollupOptions.input`
 - FR locale file (`pageTitle`, `seoDescription`, body)
 - Extend `injectStaticFr` / `staticFrForFile` if shape differs
 
-**Locale** (`getLocale` in `client/shell/shell.js`): `?lang=` → `localStorage` (`cv-generator-locale`) → `navigator.languages` → `defaultLocale`.
+**Locale** (`getLocale` in `src/client/shell/shell.js`): `?lang=` → `localStorage` (`cv-generator-locale`) → `navigator.languages` → `defaultLocale`.
 
 **localStorage** (rename = migration): `cv-generator-draft`, `cv-generator-editor-mode`, `cv-generator-locale`, `cv-generator-theme`, `cv-generator-pane-split`.
 
 ## Deployment
 
-Static site: **`npm run build` → `dist/`**. One host per domain. Set **`siteUrl`** in `config/site.json` before prod.
+Static site: **`npm run build` → `dist/`**. One host per domain. Set **`siteUrl`** in `src/config/site.json` before prod.
 
 ### Option A: Netlify
 
@@ -210,7 +227,7 @@ Prod serves static files only — no Node runtime in the container.
 
 **Source:** `package.json` `version` (semver). Injected as `__APP_VERSION__` (`vite.config.mjs`). Footer: `v{version}` in nav links (after Legal notice).
 
-**Not** `config/site.json` → `provenance.version` (PDF watermark).
+**Not** `src/config/site.json` → `provenance.version` (PDF watermark).
 
 **Rule:** bump via `npm version` only — never hand-edit version or tag alone.
 

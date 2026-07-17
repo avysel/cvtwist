@@ -81,7 +81,7 @@ function injectSeoHead(html, pagePath, siteConfig) {
   }
   if (!seoTags) return out;
   return out.replace(
-    /(<link rel="icon" href="\/brand\/favicon\.svg"[^>]*>)/,
+    /(<link rel="icon" href="\/images\/favicon\.svg"[^>]*>)/,
     `$1\n    ${seoTags}`,
   );
 }

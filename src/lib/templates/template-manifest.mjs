@@ -49,7 +49,12 @@ async function hasTemplateFiles(folder) {
   }
 }
 
-export async function listTemplateFolders(projectRoot = join(__dirname, '../..')) {
+/** Repo root (templates/ lives here). Default from src/lib/templates/. */
+function defaultRepoRoot() {
+  return join(__dirname, '../../..');
+}
+
+export async function listTemplateFolders(projectRoot = defaultRepoRoot()) {
   const templatesDir = join(projectRoot, 'templates');
   const entries = await readdir(templatesDir, { withFileTypes: true });
   const ids = [];
@@ -63,8 +68,9 @@ export async function listTemplateFolders(projectRoot = join(__dirname, '../..')
   return ids.sort((a, b) => a.localeCompare(b));
 }
 
-export async function generateTemplateManifest(projectRoot = join(__dirname, '../..')) {
+export async function generateTemplateManifest(projectRoot = defaultRepoRoot()) {
   const templatesDir = join(projectRoot, 'templates');
+  const srcRoot = join(projectRoot, 'src');
   const templates = [];
 
   for (const id of await listTemplateFolders(projectRoot)) {
@@ -73,7 +79,7 @@ export async function generateTemplateManifest(projectRoot = join(__dirname, '..
     templates.push({ id, ...meta });
   }
 
-  const siteRaw = await readFile(join(projectRoot, 'config/site.json'), 'utf8');
+  const siteRaw = await readFile(join(srcRoot, 'config/site.json'), 'utf8');
   const defaultTemplate = JSON.parse(siteRaw).defaultTemplate || 'default';
   templates.sort((a, b) => {
     if (a.id === defaultTemplate) return -1;

@@ -110,29 +110,32 @@ async function captureThumbnail(browser, html, projectRoot) {
   }
 }
 
-async function loadExampleResume(projectRoot, site) {
+async function loadExampleResume(srcRoot, site) {
   const dataPath = site.exampleData || 'data/example.json';
   return normalizeResume(
-    JSON.parse(await readFile(join(projectRoot, dataPath), 'utf8')),
+    JSON.parse(await readFile(join(srcRoot, dataPath), 'utf8')),
   );
 }
 
-export async function generateTemplateThumbnails(projectRoot = join(__dirname, '../..')) {
-  const site = JSON.parse(await readFile(join(projectRoot, 'config/site.json'), 'utf8'));
+/** @param {string} [repoRoot] Repo root (templates/ at root, src/ for config/data). */
+export async function generateTemplateThumbnails(repoRoot = join(__dirname, '../../..')) {
+  const srcRoot = join(repoRoot, 'src');
+  const site = JSON.parse(await readFile(join(srcRoot, 'config/site.json'), 'utf8'));
   const locale = site.defaultLocale || 'fr';
-  const labels = await loadLocale(locale, projectRoot);
+  const labels = await loadLocale(locale, srcRoot);
 
-  const templateIds = await listTemplateFolders(projectRoot);
+  const templateIds = await listTemplateFolders(repoRoot);
   const browser = await launchThumbnailBrowser();
 
   try {
     for (const templateId of templateIds) {
-      const folder = join(projectRoot, 'templates', templateId);
+      const folder = join(repoRoot, 'templates', templateId);
       const thumbnailName = thumbnailFileName(templateId);
-      const resume = await loadExampleResume(projectRoot, site);
+      const resume = await loadExampleResume(srcRoot, site);
 
-      const html = await renderTemplateHtml(projectRoot, templateId, resume, locale, labels, site);
-      const png = await captureThumbnail(browser, html, projectRoot);
+      const html = await renderTemplateHtml(repoRoot, templateId, resume, locale, labels, site);
+      // baseURL = repo root so templates/fonts/... resolves in Puppeteer
+      const png = await captureThumbnail(browser, html, repoRoot);
       const webp = await sharp(png)
         .resize(THUMB_WIDTH, THUMB_HEIGHT, { fit: 'cover', position: 'top' })
         .webp({ quality: 72 })

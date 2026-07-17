@@ -17,9 +17,9 @@ Produce a **silent**, **reproducible** MP4 that shows product features — not m
 
 | File | Role |
 |------|------|
-| `scripts/record-feature-demo.mjs` | Orchestration: server, record, storyboard |
-| `scripts/demo-video-cursor.mjs` | Synthetic pointer (visible in video) |
-| `scripts/demo-video-ffmpeg.mjs` | WebM → MP4 via `ffmpeg-static` |
+| `src/scripts/record-feature-demo.mjs` | Orchestration: server, record, storyboard |
+| `src/scripts/demo-video-cursor.mjs` | Synthetic pointer (visible in video) |
+| `src/scripts/demo-video-ffmpeg.mjs` | WebM → MP4 via `ffmpeg-static` |
 | `videos/` | Output (`gitignore`) |
 
 ## Quick start (CV Twist)
@@ -83,7 +83,7 @@ Pick **stable selectors**: `#id`, `data-*`, `getByRole`, `getByLabel`. Avoid bri
 ### 2. Scaffold scripts
 
 ```
-scripts/
+src/scripts/
   record-feature-demo.mjs   # main entry + storyboard
   demo-video-ffmpeg.mjs     # resolve ffmpeg + convert
   demo-video-cursor.mjs     # optional cursor helpers
@@ -93,7 +93,7 @@ videos/                     # gitignored output
 `package.json`:
 
 ```json
-"demo:video": "node scripts/record-feature-demo.mjs",
+"demo:video": "node src/scripts/record-feature-demo.mjs",
 "demo:video:deps": "playwright install chromium ffmpeg"
 ```
 
@@ -167,7 +167,7 @@ If `fetch(BASE_URL)` fails within 3 s, `spawn('npm', ['run', 'dev'], { detached:
 
 ## Extending the CV Twist demo
 
-1. Edit `runDemo()` in `scripts/record-feature-demo.mjs`
+1. Edit `runDemo()` in `src/scripts/record-feature-demo.mjs`
 2. Add beats with `tap(page, cursor, '#selector')` or cursor helpers
 3. Keep `let cursor = { x: 960, y: 540 }` updated through the flow
 4. Run `npm run demo:video` and watch `videos/cvtwist-features-demo.mp4`
@@ -189,7 +189,7 @@ To show **template picking visibly**, use landing gallery cards (`#hero-gallery-
 
 When user asks to add/change a feature demo video:
 
-1. Read this skill + `scripts/record-feature-demo.mjs`
+1. Read this skill + `src/scripts/record-feature-demo.mjs`
 2. Map requested features → storyboard beats
 3. Identify selectors in real HTML (readonly grep/read)
 4. Implement with cursor helpers + pauses

@@ -38,7 +38,7 @@ vérifier ce point précis, ne te fie pas à un souvenir approximatif), notammen
 - HTML structure > Section order
 - HTML structure > Side-column layouts
 - Available Handlebars helpers (le template ne doit rien réimplémenter qui
-  existe déjà dans `lib/resume/helpers.js` — uniquement si CREATE-TEMPLATE.md le
+  existe déjà dans `src/lib/resume/helpers.js` — uniquement si CREATE-TEMPLATE.md le
   prescrit)
 - Readability and print rules, et en particulier :
   - Cross-browser print policy
@@ -134,7 +134,7 @@ Ne mélange pas ces catégories. Sois concis.
 - Ne fais pas de refactoring ou de changement de style au-delà de la
   correction ciblée du non-respect identifié
 - Ne suppose jamais qu'un helper hbs se comporte d'une certaine façon sans
-  l'avoir vu défini dans `lib/resume/helpers.js` (quand CREATE-TEMPLATE.md renvoie
+  l'avoir vu défini dans `src/lib/resume/helpers.js` (quand CREATE-TEMPLATE.md renvoie
   aux helpers partagés)
 - N'affirme jamais un rendu visuel que tu n'as pas vu
 - Ne recopie jamais les règles de CREATE-TEMPLATE.md dans un autre fichier

@@ -1,18 +1,18 @@
 # CV Twist — Guide agent
 
-Générateur JSON Resume → HTML → PDF, **100 % client**, sans backend. Stack : Vanilla JS (ES modules), Handlebars (`lib/resume/render.js`), **Vite** MPA (pas de Vue).  
+Générateur JSON Resume → HTML → PDF, **100 % client**, sans backend. Stack : Vanilla JS (ES modules), Handlebars (`src/lib/resume/render.js`), **Vite** MPA (pas de Vue).  
 Docs : setup/build/déploiement → [DEVELOPERS.md](DEVELOPERS.md) · nouveau template → [CREATE-TEMPLATE.md](CREATE-TEMPLATE.md) / [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## Conventions code
 
 1. **Scope minimal** — patterns existants (modules ES, imports relatifs).
-2. **UI visible** → clé dans `i18n/fr.json` **et** `i18n/en.json` (`tool.*`).
-3. **Confirmations destructives** → `client/shell/confirm-dialog.js`, jamais `window.confirm()`.
+2. **UI visible** → clé dans `src/i18n/fr.json` **et** `src/i18n/en.json` (`tool.*`).
+3. **Confirmations destructives** → `src/client/shell/confirm-dialog.js`, jamais `window.confirm()`.
 4. **Nouveau template** → `templates/{id}/` uniquement ; ne pas éditer `templates/manifest.json` (régénéré au build). Print/écran : [CREATE-TEMPLATE.md § Readability and print rules](CREATE-TEMPLATE.md#readability-and-print-rules).
-5. **Nouvelle page** → `data-page` sur `<body>` + entrée dans `PAGE_IDS` (`client/shell/shell.js`). Si SEO publique : `<!-- cv-common-head -->` / `<!-- cv-seo-head -->` dans le HTML, entrée dans `SEO_HTML_PAGES` (`lib/seo/seo.mjs`), entrée dans `vite.config.mjs → rollupOptions.input`.
-6. **Helpers Handlebars** → `lib/resume/helpers.js` uniquement ; pas de duplication client/Node.
-7. **Hero / mode focus** → `client/landing/landing.js` ; plein écran via CTA ou `#app`.
-8. **`<head>` commun** → via `lib/build/vite-page-head-plugin.mjs` (analytics, theme, canonical/hreflang) ; pas de `gtag` en dur dans les HTML. Shell (`client/shell/shell.js`) = chrome `<body>` uniquement.
+5. **Nouvelle page** → `data-page` sur `<body>` + entrée dans `PAGE_IDS` (`src/client/shell/shell.js`). Si SEO publique : `<!-- cv-common-head -->` / `<!-- cv-seo-head -->` dans le HTML, entrée dans `SEO_HTML_PAGES` (`src/lib/seo/seo.mjs`), entrée dans `vite.config.mjs → rollupOptions.input`.
+6. **Helpers Handlebars** → `src/lib/resume/helpers.js` uniquement ; pas de duplication client/Node.
+7. **Hero / mode focus** → `src/client/landing/landing.js` ; plein écran via CTA ou `#app`.
+8. **`<head>` commun** → via `src/lib/build/vite-page-head-plugin.mjs` (analytics, theme, canonical/hreflang) ; pas de `gtag` en dur dans les HTML. Shell (`src/client/shell/shell.js`) = chrome `<body>` uniquement.
 
 **localStorage** — ne pas renommer sans migration : `cv-generator-draft`, `cv-generator-editor-mode`, `cv-generator-locale`, `cv-generator-theme`, `cv-generator-pane-split`.
 
