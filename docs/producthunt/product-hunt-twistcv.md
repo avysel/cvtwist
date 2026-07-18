@@ -40,7 +40,9 @@ Hey Product Hunt!
 
 I built CV Twist because I wanted to separate my resume data from its look, and JSON Resume was the right format for that. The problem is the tooling around it has been quietly stagnating for years.
 
-So I hacked this together in a few hours, AI-assisted like everything these days, no point pretending otherwise. It's probably not the first tool to do this and won't be the last. But it does exactly what I needed, without the extra stuff.
+So I hacked this together in a few hours, AI-assisted like everything these days, no point pretending otherwise. At first it was just for me. Then I figured it might be useful to others too, so I made it usable enough to share, while keeping it just as simple. Here's the result.
+
+It's probably not the first tool to do this and won't be the last. But it does exactly what I needed, without the extra stuff.
 
 Worth noting: a few newer tools have popped up since then, some genuinely nice, with more features. But most want an account, or a subscription. CV Twist stays lightweight and free on purpose. And since it's built on the JSON Resume standard, your data isn't locked in: export it anytime and move it to one of those tools later if you ever need something fancier.
 

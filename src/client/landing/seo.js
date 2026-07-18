@@ -60,7 +60,8 @@ export function applySeo({ siteConfig, page, locale, title, description }) {
   const canonical = pageUrl(base, pagePath, locale === 'en' ? 'en' : 'fr');
   const frUrl = pageUrl(base, pagePath, 'fr');
   const enUrl = pageUrl(base, pagePath, 'en');
-  const imageUrl = new URL('/images/og.svg', `${base}/`).toString();
+  const ogImageFile = locale === 'en' ? 'og-en.png' : 'og.png';
+  const imageUrl = new URL(`/images/${ogImageFile}`, `${base}/`).toString();
 
   if (title) document.title = title;
   if (description) upsertMeta('name', 'description', description);
@@ -76,6 +77,9 @@ export function applySeo({ siteConfig, page, locale, title, description }) {
   if (description) upsertMeta('property', 'og:description', description);
   upsertMeta('property', 'og:url', canonical);
   upsertMeta('property', 'og:image', imageUrl);
+  upsertMeta('property', 'og:image:type', 'image/png');
+  upsertMeta('property', 'og:image:width', '1200');
+  upsertMeta('property', 'og:image:height', '630');
   upsertMeta('property', 'og:locale', locale === 'en' ? 'en_US' : 'fr_FR');
 
   upsertMeta('name', 'twitter:card', 'summary_large_image');

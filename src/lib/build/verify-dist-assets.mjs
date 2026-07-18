@@ -18,7 +18,8 @@ export const DIST_RUNTIME_PATHS = [
   'data/example.json',
   'images/favicon.svg',
   'images/logo.svg',
-  'images/og.svg',
+  'images/og.png',
+  'images/og-en.png',
 ];
 
 /** Nested copies from wrong viteStaticCopy dest values. */
@@ -27,7 +28,8 @@ export const DIST_FORBIDDEN_PATHS = [
   'lib/tex/tex/export.tex.hbs',
   'images/images/favicon.svg',
   'images/images/logo.svg',
-  'images/images/og.svg',
+  'images/images/og.png',
+  'images/images/og-en.png',
   'config/config/site.json',
   'data/data/example.json',
   'i18n/i18n/fr.json',

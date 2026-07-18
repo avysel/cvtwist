@@ -29,8 +29,9 @@ function escapeAttr(value) {
     .replace(/>/g, '&gt;');
 }
 
-export function ogImageUrl(base) {
-  return `${base.replace(/\/$/, '')}/images/og.svg`;
+export function ogImageUrl(base, locale = 'fr') {
+  const file = locale === 'en' ? 'og-en.png' : 'og.png';
+  return `${base.replace(/\/$/, '')}/images/${file}`;
 }
 
 /** Open Graph + Twitter Card tags for static HTML (default locale FR). */
@@ -49,6 +50,9 @@ export function socialMetaTags({ title, description, pagePath, siteConfig }) {
     description ? `<meta property="og:description" content="${escapeAttr(description)}">` : '',
     `<meta property="og:url" content="${escapeAttr(url)}">`,
     `<meta property="og:image" content="${escapeAttr(imageUrl)}">`,
+    `<meta property="og:image:type" content="image/png">`,
+    `<meta property="og:image:width" content="1200">`,
+    `<meta property="og:image:height" content="630">`,
     `<meta property="og:locale" content="fr_FR">`,
     `<meta name="twitter:card" content="summary_large_image">`,
     `<meta name="twitter:title" content="${escapeAttr(title)}">`,

@@ -17,7 +17,7 @@ npm install
 
 ## Images (`src/images/`)
 
-Logo, favicon, OG image and PNG export live in [`src/images/`](src/images/) (`logo.svg`, `favicon.svg`, `logo.png`, `og.svg`). Runtime URLs: `/images/...`.
+Logo, favicon, OG images and PNG export live in [`src/images/`](src/images/) (`logo.svg`, `favicon.svg`, `logo.png`, `og.svg`, `og-en.svg`, `og.png`, `og-en.png`). Runtime URLs: `/images/...`. OG image is locale-aware and served as **PNG** (social networks don't render SVG OG): `og.png` (FR) / `og-en.png` (EN), selected by `ogImageUrl(base, locale)`. The `.svg` files are the editable sources — after changing them, regenerate the PNG: `rsvg-convert -w 1200 -h 630 src/images/og.svg -o src/images/og.png` (same for `og-en`).
 
 ## Source layout
 
@@ -168,7 +168,7 @@ Public pages keep empty SEO placeholders in repo. `src/lib/build/vite-page-head-
 | `faq.html` | `src/i18n/faq-fr.json` | title, description, `#faq-content` |
 | `terms.html` | `src/i18n/terms-fr.json` | title, description, `#terms-content` |
 
-3. `socialMetaTags()` — OG + Twitter before `<!-- cv-seo-head -->`; `og:image` → `{siteUrl}/images/og.svg`.
+3. `socialMetaTags()` — OG + Twitter before `<!-- cv-seo-head -->`; `og:image` → `{siteUrl}/images/og.png` (static HTML is FR default; the EN variant `og-en.png` is applied client-side for `?lang=en`).
 
 **Runtime (browser):**
 
