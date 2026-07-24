@@ -145,7 +145,7 @@ Chrome/Chromium required. Puppeteer controls a headless browser. Local: via `npm
 | `title`, `tagline` | Brand defaults |
 | `defaultLocale`, `defaultTemplate` | Boot defaults |
 | `exampleData` | Sample JSON path |
-| `googleAnalyticsId` | gtag (empty = disabled) |
+| `googleAnalyticsId` | gtag (empty = disabled). Skipped at runtime on `localhost`, `127.0.0.1`, `[::1]`, `192.168.x.x`, and `*.sslip.io` |
 | `links.*` | External URLs |
 | `provenance.*` | PDF watermark protocol — **not** app semver |
 

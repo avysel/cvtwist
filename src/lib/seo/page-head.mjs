@@ -12,16 +12,29 @@ export function themeInlineScript() {
     </script>`;
 }
 
+/** Skip GA on local / LAN hosts (dev, preview, home network, sslip.io). */
+function isLocalAnalyticsHostJs() {
+  return `var h = location.hostname; if (h === 'localhost' || h === '127.0.0.1' || h === '[::1]' || h === '::1' || h === 'sslip.io' || h.endsWith('.sslip.io') || /^192\\.168\\.\\d{1,3}\\.\\d{1,3}$/.test(h)) return;`;
+}
+
 export function gtagHeadSnippet(measurementId) {
   const id = (measurementId || '').trim();
   if (!id) return '';
+  const safeId = id.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
   return `<!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=${id}"></script>
     <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', '${id}');
+      (function () {
+        ${isLocalAnalyticsHostJs()}
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        window.gtag = gtag;
+        gtag('js', new Date());
+        gtag('config', '${safeId}');
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=${safeId}';
+        document.head.appendChild(s);
+      })();
     </script>`;
 }
 
@@ -34,7 +47,7 @@ export function commonHeadFragment(siteConfig) {
 
 function stripGtagSnippet(html) {
   return html.replace(
-    /\s*<!-- Google tag \(gtag\.js\) -->[\s\S]*?<\/script>\s*<script>[\s\S]*?gtag\('config'[\s\S]*?<\/script>/,
+    /\s*<!-- Google tag \(gtag\.js\) -->\s*<script>[\s\S]*?<\/script>/,
     '\n',
   );
 }
