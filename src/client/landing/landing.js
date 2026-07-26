@@ -63,6 +63,11 @@ export function applyLandingI18n(labels, locale, siteConfig = {}) {
     }
   }
 
+  const phImg = document.getElementById('product-hunt-badge-img');
+  if (phImg && t.heroProductHuntAlt) {
+    phImg.alt = t.heroProductHuntAlt;
+  }
+
   const ctaSecondary = document.getElementById('hero-cta-secondary');
   if (ctaSecondary) {
     setText(ctaSecondary, t.heroCtaSecondary);

@@ -369,6 +369,24 @@ body {
   justify-content: center;
 }
 
+.hero-product-hunt {
+  display: flex;
+  justify-content: center;
+  margin: 1.1rem 0 0;
+}
+
+.hero-product-hunt a {
+  display: inline-flex;
+  line-height: 0;
+}
+
+.hero-product-hunt img {
+  display: block;
+  width: 250px;
+  max-width: 100%;
+  height: auto;
+}
+
 .landing-zone--hero .landing-hero__actions {
   justify-content: center;
   width: 100%;
