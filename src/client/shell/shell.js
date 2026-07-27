@@ -157,6 +157,9 @@ function renderFooter() {
         <a href="faq.html" id="footer-faq"></a>
         <a href="terms.html" id="footer-terms"></a>
         <span class="site-footer__version">v${APP_VERSION}</span>
+        <a id="product-hunt-badge" class="site-footer__ph" href="https://www.producthunt.com/products/cv-twist?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-cv-twist" target="_blank" rel="noopener noreferrer">
+          <img id="product-hunt-badge-img" alt="" width="120" height="26" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1200354&amp;theme=light&amp;t=1785067161244">
+        </a>
       </nav>
     </footer>
   `;
@@ -217,6 +220,8 @@ function applyShellI18n(tool, siteConfig, locale) {
   setAriaLabel(document.querySelector('.site-nav'), tool.navMainLabel);
   setAriaLabel(document.querySelector('.site-nav__pages'), tool.navPagesLabel);
   setAriaLabel(document.querySelector('.site-footer__links'), tool.footerNavLabel);
+  const phImg = document.getElementById('product-hunt-badge-img');
+  if (phImg && tool.productHuntBadgeAlt) phImg.alt = tool.productHuntBadgeAlt;
   updateThemeToggle(themeToggleBtn, tool);
 }
 

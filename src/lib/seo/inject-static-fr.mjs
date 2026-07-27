@@ -117,7 +117,6 @@ export function injectStaticFr(html, { page, pagePath = '', tool, content, siteC
       out = setInnerById(out, 'hero-lead', buildHeroLead(tool, siteConfig));
     }
     out = setHeroBenefits(out, tool);
-    out = setAttrById(out, 'product-hunt-badge-img', 'alt', tool.heroProductHuntAlt);
     out = setTextById(out, 'hero-cta', tool.heroCta);
     out = setTextById(out, 'hero-cta-secondary', tool.heroCtaSecondary);
     out = setTextById(out, 'app-loading-label', tool.appLoading || tool.editorLoading);

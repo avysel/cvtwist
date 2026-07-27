@@ -369,21 +369,15 @@ body {
   justify-content: center;
 }
 
-.hero-product-hunt {
-  display: flex;
-  justify-content: center;
-  margin: 1.1rem 0 0;
-}
-
-.hero-product-hunt a {
+.site-footer__ph {
   display: inline-flex;
+  align-items: center;
   line-height: 0;
 }
 
-.hero-product-hunt img {
+.site-footer__ph img {
   display: block;
-  width: 250px;
-  max-width: 100%;
+  width: 120px;
   height: auto;
 }
 
@@ -1242,6 +1236,7 @@ body.is-resizing-panes iframe {
 .site-footer nav {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.75rem 1rem;
 }
 
