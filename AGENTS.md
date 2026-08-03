@@ -14,7 +14,7 @@ Docs : setup/build/déploiement → [DEVELOPERS.md](DEVELOPERS.md) · nouveau te
 7. **Hero / mode focus** → `src/client/landing/landing.js` ; plein écran via CTA ou `#app`.
 8. **`<head>` commun** → via `src/lib/build/vite-page-head-plugin.mjs` (analytics, theme, canonical/hreflang) ; pas de `gtag` en dur dans les HTML. Shell (`src/client/shell/shell.js`) = chrome `<body>` uniquement.
 
-**localStorage** — ne pas renommer sans migration : `cv-generator-draft`, `cv-generator-editor-mode`, `cv-generator-locale`, `cv-generator-theme`, `cv-generator-pane-split`.
+**localStorage** — ne pas renommer sans migration : `cv-generator-draft`, `cv-generator-template`, `cv-generator-editor-mode`, `cv-generator-locale`, `cv-generator-theme`, `cv-generator-pane-split`.
 
 ## Git
 

@@ -33,6 +33,7 @@ import {
 
 const DRAFT_KEY = 'cv-generator-draft';
 const EDITOR_MODE_KEY = 'cv-generator-editor-mode';
+const TEMPLATE_STORAGE_KEY = 'cv-generator-template';
 const TEX_EXPORT_HBS = 'lib/tex/export.tex.hbs';
 
 export async function loadSiteConfig() {
@@ -646,13 +647,15 @@ export function createGenerator(Handlebars, elements, siteConfig) {
       templates = await loadTemplateCatalog();
       if (!templates.length) throw new Error('No templates found');
       const urlTemplateId = getTemplateIdFromUrl();
+      const storedTemplateId = localStorage.getItem(TEMPLATE_STORAGE_KEY)?.trim() || null;
       const initialTemplateId = resolveTemplateId(
         templates,
-        urlTemplateId,
+        urlTemplateId || storedTemplateId,
         siteConfig.defaultTemplate,
       );
       populateTemplateSelect(initialTemplateId);
       templateSelect.value = initialTemplateId;
+      localStorage.setItem(TEMPLATE_STORAGE_KEY, initialTemplateId);
       if (urlTemplateId && getTemplate(templates, urlTemplateId)) {
         syncTemplateUrl(initialTemplateId);
       } else if (urlTemplateId) {
@@ -690,6 +693,7 @@ export function createGenerator(Handlebars, elements, siteConfig) {
 
   templateSelect.addEventListener('change', () => {
     const templateId = templateSelect.value;
+    localStorage.setItem(TEMPLATE_STORAGE_KEY, templateId);
     syncTemplateUrl(templateId);
     const gen = ++templateLoadGen;
     setPreviewLoading(true);
@@ -858,6 +862,7 @@ export function createGenerator(Handlebars, elements, siteConfig) {
   async function selectTemplate(templateId) {
     if (!getTemplate(templates, templateId)) return false;
     templateSelect.value = templateId;
+    localStorage.setItem(TEMPLATE_STORAGE_KEY, templateId);
     syncTemplateUrl(templateId);
     const gen = ++templateLoadGen;
     setPreviewLoading(true);

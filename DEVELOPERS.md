@@ -187,7 +187,7 @@ Public pages keep empty SEO placeholders in repo. `src/lib/build/vite-page-head-
 
 **Locale** (`getLocale` in `src/client/shell/shell.js`): `?lang=` → `localStorage` (`cv-generator-locale`) → `navigator.languages` → `defaultLocale`.
 
-**localStorage** (rename = migration): `cv-generator-draft`, `cv-generator-editor-mode`, `cv-generator-locale`, `cv-generator-theme`, `cv-generator-pane-split`.
+**localStorage** (rename = migration): `cv-generator-draft`, `cv-generator-template`, `cv-generator-editor-mode`, `cv-generator-locale`, `cv-generator-theme`, `cv-generator-pane-split`.
 
 ## Deployment
 
