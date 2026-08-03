@@ -165,8 +165,29 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
     onChange?.(pruneResume(resume));
   }
 
+  function iconGlyph(char, className = 'form-btn__glyph') {
+    return el('span', className, [char]);
+  }
+
+  function chevronGlyph() {
+    const wrap = el('span', 'form-btn__glyph form-chevron');
+    wrap.setAttribute('aria-hidden', 'true');
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 12 12');
+    svg.setAttribute('width', '12');
+    svg.setAttribute('height', '12');
+    svg.setAttribute('focusable', 'false');
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    /* Filled triangle geometrically centered in the 12×12 viewBox. */
+    path.setAttribute('d', 'M1.5 2.8h9L6 9.2z');
+    path.setAttribute('fill', 'currentColor');
+    svg.appendChild(path);
+    wrap.appendChild(svg);
+    return wrap;
+  }
+
   function addBtn(label, onClick) {
-    const btn = el('button', 'form-btn form-btn--add form-btn--icon', ['+']);
+    const btn = el('button', 'form-btn form-btn--add form-btn--icon', [iconGlyph('+')]);
     btn.type = 'button';
     setTooltip(btn, label);
     btn.setAttribute('aria-label', label);
@@ -175,7 +196,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
   }
 
   function removeBtn(itemTitle, onClick) {
-    const btn = el('button', 'form-btn form-btn--remove form-btn--icon', ['✕']);
+    const btn = el('button', 'form-btn form-btn--remove form-btn--icon', [iconGlyph('✕')]);
     const ariaLabel = `${L('remove', 'Remove')}: ${itemTitle}`;
     btn.type = 'button';
     setTooltip(btn, ariaLabel);
@@ -258,7 +279,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
     btn.setAttribute('aria-label', label);
     if (controlsId) btn.setAttribute('aria-controls', controlsId);
     setTooltip(btn, label);
-    btn.appendChild(el('span', 'form-chevron', ['▾']));
+    btn.appendChild(chevronGlyph());
     btn.addEventListener('click', (event) => {
       event.stopPropagation();
       onClick();
@@ -272,6 +293,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
     const wrap = el('section', open ? 'form-section' : 'form-section form-section--collapsed');
 
     const head = el('div', 'form-section__head');
+    head.addEventListener('click', () => toggleSection(sectionId));
 
     const headStart = el('div', 'form-section__head-start', [
       el('h2', 'form-section__title', [title]),
@@ -279,6 +301,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
     head.appendChild(headStart);
 
     const actions = el('div', 'form-section__actions');
+    actions.addEventListener('click', (event) => event.stopPropagation());
     actions.appendChild(collapseBtn(title, open, () => toggleSection(sectionId), {
       controlsId: bodyId,
     }));
@@ -308,7 +331,7 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
     const isUp = direction === 'up';
     const label = (isUp ? L('moveUp', 'Move up') : L('moveDown', 'Move down'))
       .replace('{name}', itemTitle);
-    const btn = el('button', 'form-btn form-btn--move form-btn--icon', [isUp ? '↑' : '↓']);
+    const btn = el('button', 'form-btn form-btn--move form-btn--icon', [iconGlyph(isUp ? '↑' : '↓')]);
     btn.type = 'button';
     setTooltip(btn, label);
     btn.setAttribute('aria-label', label);
@@ -337,9 +360,14 @@ export function createFormEditor(container, { onChange, confirmRemove }) {
     const wrap = el('article', open ? 'form-card' : 'form-card form-card--collapsed');
 
     const head = el('div', 'form-card__head');
+    if (listId != null) {
+      head.classList.add('form-card__head--collapsible');
+      head.addEventListener('click', () => toggleItem(listId, index));
+    }
     head.appendChild(el('h3', 'form-card__title', [title]));
 
     const actions = el('div', 'form-card__actions');
+    actions.addEventListener('click', (event) => event.stopPropagation());
     if (listId != null) {
       actions.appendChild(collapseBtn(title, open, () => toggleItem(listId, index), {
         controlsId: bodyId,

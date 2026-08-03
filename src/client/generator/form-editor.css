@@ -115,6 +115,7 @@
   gap: 0.5rem;
   padding: 0.55rem 0.65rem;
   user-select: none;
+  cursor: pointer;
   background: var(--form-section-head-bg);
   border-bottom: 1px solid var(--border);
 }
@@ -142,12 +143,26 @@
   flex: 1;
 }
 
-.form-chevron {
-  flex-shrink: 0;
-  font-size: 0.85rem;
-  color: inherit;
+.form-btn__glyph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   line-height: 1;
+}
+
+.form-btn__glyph:not(.form-chevron) {
+  /* Text glyphs in Plus Jakarta Sans sit optically low. */
+  transform: translateY(-0.12em);
+}
+
+.form-chevron {
   transition: transform 0.15s ease;
+}
+
+.form-chevron svg {
+  display: block;
+  width: 0.85rem;
+  height: 0.85rem;
 }
 
 .form-section--collapsed .form-btn--collapse .form-chevron,
@@ -269,6 +284,10 @@
   user-select: none;
 }
 
+.form-card__head--collapsible {
+  cursor: pointer;
+}
+
 .form-card--collapsed .form-card__head {
   border-bottom: none;
 }
@@ -356,10 +375,6 @@
 
 .form-btn--collapse:hover {
   color: var(--text);
-}
-
-.form-btn--collapse .form-chevron {
-  font-size: 0.8rem;
 }
 
 .form-btn--icon {
