@@ -76,8 +76,6 @@
                                     <button type="button" id="download-tex" class="pane-btn pane-menu__item" role="menuitem"></button>
                                 </div>
                             </div>
-                            <button type="button" id="copy-json" class="pane-btn pane-menu__item" role="menuitem"></button>
-                            <button type="button" id="format-json" class="pane-btn pane-menu__item" role="menuitem"></button>
                         </div>
                     </div>
                 </div>
@@ -89,6 +87,10 @@
                     <span class="editor-loading__label" id="editor-loading-label"></span>
                 </div>
                 <div id="json-editor" class="json-editor">
+                    <div class="json-editor__toolbar">
+                        <button type="button" id="format-json" class="pane-btn json-editor__toolbar-btn"></button>
+                        <button type="button" id="copy-json" class="pane-btn json-editor__toolbar-btn"></button>
+                    </div>
                     <div class="json-editor__body">
                         <div id="json-line-gutter" class="json-editor__gutter" aria-hidden="true"></div>
                         <textarea id="json-input" spellcheck="false"></textarea>

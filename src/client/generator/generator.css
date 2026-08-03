@@ -1102,7 +1102,7 @@ body.is-resizing-panes iframe {
 .json-editor__toolbar {
   position: absolute;
   top: 0.45rem;
-  right: 1.15rem;
+  right: 1.35rem;
   z-index: 1;
   display: flex;
   gap: 0.35rem;
@@ -1111,6 +1111,9 @@ body.is-resizing-panes iframe {
 .json-editor__toolbar-btn {
   background: var(--panel);
   box-shadow: 0 1px 4px rgb(15 23 42 / 12%);
+  font-size: 0.75rem;
+  padding: 0.28rem 0.55rem;
+  white-space: nowrap;
 }
 
 .json-editor__body {
