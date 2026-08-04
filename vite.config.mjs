@@ -42,6 +42,7 @@ export default defineConfig({
         { src: resolve(srcRoot, 'i18n/**/*'), dest: '.' },
         { src: resolve(srcRoot, 'config/**/*'), dest: '.' },
         { src: resolve(srcRoot, 'data/example.json'), dest: '.' },
+        { src: resolve(srcRoot, 'data/example-avatar.svg'), dest: '.' },
         { src: resolve(srcRoot, 'lib/tex/export.tex.hbs'), dest: '.' },
         { src: resolve(srcRoot, 'images/favicon.svg'), dest: '.' },
         { src: resolve(srcRoot, 'images/logo.svg'), dest: '.' },

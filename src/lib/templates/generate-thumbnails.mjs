@@ -48,8 +48,9 @@ export const THUMB_HEIGHT = Math.round((THUMB_WIDTH * 297) / 210);
 
 const CONTENT_TIMEOUT_MS = 30_000;
 const FONTS_READY_TIMEOUT_MS = 15_000;
+const EXAMPLE_AVATAR_PATH = 'data/example-avatar.svg';
 
-/** Block remote assets (e.g. example avatar) — thumbnails only need local fonts/CSS. */
+/** Block remote http(s) assets — local fonts/CSS and file:// avatar only. */
 function blockRemoteRequests(page) {
   page.on('request', (request) => {
     if (/^https?:\/\//i.test(request.url())) {
@@ -58,6 +59,36 @@ function blockRemoteRequests(page) {
     }
     request.continue();
   });
+}
+
+/**
+ * Keep a full https URL in example.json for the product field, but inline the
+ * local SVG as a data URI for Puppeteer (no network; reliable under request
+ * interception / file opaque origins).
+ */
+async function withLocalExampleAvatar(resume, srcRoot, site) {
+  const image = resume?.basics?.image;
+  if (!image || typeof image !== 'string') return resume;
+
+  const siteUrl = (site?.siteUrl || '').replace(/\/$/, '');
+  const productionUrl = siteUrl ? `${siteUrl}/${EXAMPLE_AVATAR_PATH}` : '';
+  const isExampleAvatar =
+    image === productionUrl
+    || image.endsWith(`/${EXAMPLE_AVATAR_PATH}`)
+    || image.endsWith(EXAMPLE_AVATAR_PATH);
+
+  if (!isExampleAvatar) return resume;
+
+  const svg = await readFile(join(srcRoot, EXAMPLE_AVATAR_PATH));
+  const dataUri = `data:image/svg+xml;base64,${svg.toString('base64')}`;
+
+  return {
+    ...resume,
+    basics: {
+      ...resume.basics,
+      image: dataUri,
+    },
+  };
 }
 
 async function waitForFonts(page, timeoutMs) {
@@ -131,7 +162,11 @@ export async function generateTemplateThumbnails(repoRoot = join(__dirname, '../
     for (const templateId of templateIds) {
       const folder = join(repoRoot, 'templates', templateId);
       const thumbnailName = thumbnailFileName(templateId);
-      const resume = await loadExampleResume(srcRoot, site);
+      const resume = await withLocalExampleAvatar(
+        await loadExampleResume(srcRoot, site),
+        srcRoot,
+        site,
+      );
 
       const html = await renderTemplateHtml(repoRoot, templateId, resume, locale, labels, site);
       // baseURL = repo root so templates/fonts/... resolves in Puppeteer

@@ -3,7 +3,7 @@
   "basics": {
     "name": "Jane Doe",
     "label": "Senior Software Engineer",
-    "image": "https://api.dicebear.com/9.x/avataaars/png?seed=JaneDoe&size=128",
+    "image": "https://cvtwist.com/data/example-avatar.svg",
     "email": "jane.doe@example.com",
     "phone": "+33 6 12 34 56 78",
     "url": "https://janedoe.dev",

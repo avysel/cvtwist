@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Example portrait">
+  <rect width="128" height="128" fill="#e8eef2"/>
+  <circle cx="64" cy="64" r="64" fill="#d7e0e7"/>
+  <!-- shoulders -->
+  <ellipse cx="64" cy="118" rx="46" ry="28" fill="#2c3e50"/>
+  <!-- neck -->
+  <rect x="54" y="72" width="20" height="18" rx="4" fill="#c4a484"/>
+  <!-- head -->
+  <circle cx="64" cy="52" r="26" fill="#d4b896"/>
+  <!-- hair -->
+  <path fill="#3d2914" d="M38 48c2-18 18-30 36-28 14 2 24 12 26 26 0 2-2 4-4 3-6-8-14-12-24-12s-20 5-26 14c-1 2-4 1-4-1z"/>
+  <!-- simple face marks -->
+  <circle cx="54" cy="52" r="2.2" fill="#5c4030"/>
+  <circle cx="74" cy="52" r="2.2" fill="#5c4030"/>
+  <path d="M58 62c3 4 9 4 12 0" fill="none" stroke="#5c4030" stroke-width="2" stroke-linecap="round"/>
+</svg>

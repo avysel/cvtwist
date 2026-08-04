@@ -16,6 +16,7 @@ export const DIST_RUNTIME_PATHS = [
   'templates/fonts/faces.css',
   'lib/tex/export.tex.hbs',
   'data/example.json',
+  'data/example-avatar.svg',
   'images/favicon.svg',
   'images/logo.svg',
   'images/og.png',
@@ -32,6 +33,7 @@ export const DIST_FORBIDDEN_PATHS = [
   'images/images/og-en.png',
   'config/config/site.json',
   'data/data/example.json',
+  'data/data/example-avatar.svg',
   'i18n/i18n/fr.json',
   'templates/templates/manifest.json',
 ];

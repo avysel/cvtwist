@@ -100,7 +100,7 @@ Run by `build.mjs`:
 2. Generates gallery thumbnails (Puppeteer + Sharp) in each `templates/{id}/` folder
 3. Regenerates `templates/manifest.json`
 4. Runs **Vite build** → `dist/` (HTML, bundled JS/CSS, static copies)
-5. Writes `dist/data/manifest.json` (lists **`example.json`** only; no personal JSON)
+5. Writes `dist/data/manifest.json` (lists **`example.json`** + **`example-avatar.svg`** only; no personal JSON)
 6. Generates SEO files (`robots.txt`, `sitemap.xml`) via `src/lib/seo/seo.mjs`
 
 **Deploy `dist/` only**. Never the repo root.

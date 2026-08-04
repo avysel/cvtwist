@@ -16,7 +16,7 @@ async function writePublicDataManifest(distDir) {
   await mkdir(dataDir, { recursive: true });
   await writeFile(
     join(dataDir, 'manifest.json'),
-    `${JSON.stringify({ files: ['data/example.json'] }, null, 2)}\n`,
+    `${JSON.stringify({ files: ['data/example.json', 'data/example-avatar.svg'] }, null, 2)}\n`,
     'utf8',
   );
 }
