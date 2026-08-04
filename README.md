@@ -1,5 +1,7 @@
 # CV Twist
 
+[![Netlify Status](https://api.netlify.com/api/v1/badges/c01ee996-da39-45ce-8e25-c5e3869eb8cc/deploy-status)](https://app.netlify.com/projects/cvtwist/deploys)
+
 Free, browser-based resume generator: enter your [JSON Resume](https://jsonresume.org/) data, pick a layout, export HTML or print to PDF. No account, no server: your data stays in the browser.
 
 **Live site:** [cvtwist.com](https://cvtwist.com/)
