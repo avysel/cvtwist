@@ -199,6 +199,14 @@
       "available": true,
       "author": "CV Twist",
       "dateFormat": "full"
+    },
+    {
+      "id": "volt",
+      "name": "Volt",
+      "thumbnail": "thumbnail-volt.webp",
+      "available": false,
+      "author": "CV Twist",
+      "dateFormat": "full"
     }
   ]
 }

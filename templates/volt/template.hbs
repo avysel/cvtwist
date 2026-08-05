@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{basics.name}} - CV</title>
+    <style>{{{styles}}}</style>
+</head>
+<body>
+    <div class="resume">
+        <header class="header">
+            <div class="header-band">
+                <div class="header-identity">
+                    {{#if basics.image}}
+                    <img class="resume-photo" src="{{basics.image}}" alt="{{basics.name}}">
+                    {{/if}}
+                    <div class="header-identity__body">
+                        <p class="header-kicker">CV_</p>
+                        <h1>{{basics.name}}</h1>
+                        {{#if basics.label}}
+                        <p class="header-label">{{basics.label}}</p>
+                        {{/if}}
+                    </div>
+                </div>
+                <ul class="header-contact">
+                    {{#if basics.email}}
+                    <li><a href="mailto:{{basics.email}}">{{basics.email}}</a></li>
+                    {{/if}}
+                    {{#if basics.phone}}
+                    <li><a href="tel:{{basics.phone}}">{{basics.phone}}</a></li>
+                    {{/if}}
+                    {{#if basics.url}}
+                    <li><a href="{{basics.url}}" target="_blank" rel="noopener noreferrer">{{profileShortUrl basics.url}}</a></li>
+                    {{/if}}
+                    {{#if basics.location}}
+                    <li>{{locationLine basics.location}}</li>
+                    {{/if}}
+                    {{#each basics.profiles}}
+                    <li>{{{profileLinkHtml network username url}}}</li>
+                    {{/each}}
+                </ul>
+            </div>
+        </header>
+
+        <div class="resume-body">
+        {{#if basics.summary}}
+        <section class="section section--atomic">
+            <h2><span class="section-mark">_</span>{{labels.profile}}</h2>
+            <p class="summary">{{basics.summary}}</p>
+        </section>
+        {{/if}}
+        {{#if work}}
+        <section class="section section--splittable">
+            <h2><span class="section-mark">_</span>{{labels.experience}}</h2>
+            {{#each work}}
+            <article class="entry">
+                <div class="entry-row">
+                    <div class="entry-main">
+                        <h3>{{position}}</h3>
+                        <p class="entry-meta">{{{companyMetaHtml name description url location}}}</p>
+                        {{{entrySummaryHtml summary class="entry-meta"}}}
+                    </div>
+                    <time class="entry-date">{{formatDateRange startDate endDate}}</time>
+                </div>
+                {{#if highlights}}
+                <ul>
+                    {{#each highlights}}
+                        <li>{{{highlightHtml this}}}</li>
+                    {{/each}}
+                </ul>
+                {{/if}}
+            </article>
+            {{/each}}
+        </section>
+        {{/if}}
+
+        {{#if education}}
+        <section class="section section--atomic">
+            <h2><span class="section-mark">_</span>{{labels.education}}</h2>
+            {{#each education}}
+            <div class="side-entry">
+                <h3>{{educationTitle this}}</h3>
+                <p>{{{educationSchoolHtml this}}}{{#if score}} · {{score}}{{/if}}</p>
+                {{#if courses}}
+                <ul>
+                    {{#each courses}}<li>{{this}}</li>{{/each}}
+                </ul>
+                {{/if}}
+            </div>
+            {{/each}}
+        </section>
+        {{/if}}
+
+        {{#if skills}}
+        <section class="section section--atomic">
+            <h2><span class="section-mark">_</span>{{labels.skills}}</h2>
+            {{#each skills}}
+            <div class="skill-row">
+                <span class="skill-name">{{name}}{{#if level}} <span class="skill-level">({{level}})</span>{{/if}}</span>
+                <span class="skill-values">{{{skillKeywords keywords}}}</span>
+            </div>
+            {{/each}}
+        </section>
+        {{/if}}
+
+        {{#if languages}}
+        <section class="section section--atomic">
+            <h2><span class="section-mark">_</span>{{labels.languages}}</h2>
+            <ul class="lang-list">
+                {{#each languages}}
+                <li><span>{{language}}</span><span>{{fluency}}</span></li>
+                {{/each}}
+            </ul>
+        </section>
+        {{/if}}
+
+        {{#if certificates}}
+        <section class="section section--atomic">
+            <h2><span class="section-mark">_</span>{{labels.certificates}}</h2>
+            <ul class="simple-list">
+                {{#each certificates}}
+                <li>{{{namedHttpLink url name}}}{{#if issuer}} — {{issuer}}{{/if}}{{#if date}} · {{formatDate date}}{{/if}}</li>
+                {{/each}}
+            </ul>
+        </section>
+        {{/if}}
+
+        {{#if projects}}
+        <section class="section section--splittable">
+            <h2><span class="section-mark">_</span>{{labels.projects}}</h2>
+            {{#each projects}}
+            <article class="entry">
+                <div class="entry-row">
+                    <div class="entry-main">
+                        <h3>{{name}}</h3>
+                        {{#if url}}
+                        <p class="entry-meta">{{{httpLink url (profileShortUrl url)}}}{{#if description}} · {{description}}{{/if}}</p>
+                        {{else}}
+                        {{#if description}}
+                        <p class="entry-meta">{{description}}</p>
+                        {{/if}}
+                        {{/if}}
+                    {{{projectExtraMetaHtml entity type roles keywords}}}
+                    </div>
+                    <time class="entry-date">{{formatDateRange startDate endDate}}</time>
+                </div>
+                {{#if highlights}}
+                <ul>
+                    {{#each highlights}}
+                        <li>{{{highlightHtml this}}}</li>
+                    {{/each}}
+                </ul>
+                {{/if}}
+            </article>
+            {{/each}}
+        </section>
+        {{/if}}
+
+        {{#if volunteer}}
+        <section class="section section--splittable">
+            <h2><span class="section-mark">_</span>{{labels.volunteer}}</h2>
+            {{#each volunteer}}
+            <article class="entry">
+                <div class="entry-row">
+                    <div class="entry-main">
+                        <h3>{{position}}</h3>
+                        <p class="entry-meta">{{{volunteerOrgMetaHtml organization url}}}</p>
+                        {{{entrySummaryHtml summary class="entry-meta"}}}
+                    </div>
+                    <time class="entry-date">{{formatDateRange startDate endDate}}</time>
+                </div>
+                {{#if highlights}}
+                <ul>
+                    {{#each highlights}}
+                        <li>{{{highlightHtml this}}}</li>
+                    {{/each}}
+                </ul>
+                {{/if}}
+            </article>
+            {{/each}}
+        </section>
+        {{/if}}
+
+        {{#if awards}}
+        <section class="section section--atomic">
+            <h2><span class="section-mark">_</span>{{labels.awards}}</h2>
+            {{#each awards}}
+            <article class="entry">
+                <div class="entry-row">
+                    <div class="entry-main">
+                        <h3>{{title}}</h3>
+                        {{#if awarder}}<p class="entry-meta">{{awarder}}</p>{{/if}}
+                    </div>
+                    {{#if date}}<time class="entry-date">{{formatDate date}}</time>{{/if}}
+                </div>
+                {{{entrySummaryHtml summary class="entry-meta"}}}
+            </article>
+            {{/each}}
+        </section>
+        {{/if}}
+
+        {{#if publications}}
+        <section class="section section--atomic">
+            <h2><span class="section-mark">_</span>{{labels.publications}}</h2>
+            {{#each publications}}
+            <article class="entry">
+                <div class="entry-row">
+                    <div class="entry-main">
+                        <h3>{{{namedHttpLink url name}}}</h3>
+                        {{#if publisher}}<p class="entry-meta">{{publisher}}</p>{{/if}}
+                    </div>
+                    {{#if releaseDate}}<time class="entry-date">{{formatDate releaseDate}}</time>{{/if}}
+                </div>
+                {{{entrySummaryHtml summary class="entry-meta"}}}
+            </article>
+            {{/each}}
+        </section>
+        {{/if}}
+
+        {{#if references}}
+        <section class="section section--atomic">
+            <h2><span class="section-mark">_</span>{{labels.references}}</h2>
+            {{#each references}}
+            <blockquote class="reference">
+                {{#if reference}}<p>{{reference}}</p>{{/if}}
+                {{#if name}}<cite>{{name}}</cite>{{/if}}
+            </blockquote>
+            {{/each}}
+        </section>
+        {{/if}}
+
+        {{#if interests}}
+        <section class="section section--atomic">
+            <h2><span class="section-mark">_</span>{{labels.interests}}</h2>
+            <ul class="simple-list">
+                {{#each interests}}
+                <li>{{name}}{{#if keywords}}: {{join keywords ", "}}{{/if}}</li>
+                {{/each}}
+            </ul>
+        </section>
+        {{/if}}
+        </div>
+    </div>
+</body>
+</html>
