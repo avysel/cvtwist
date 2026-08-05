@@ -13,6 +13,10 @@ export const LOCALES = LOCALE_IDS.map((id) => ({ id }));
 
 let catalogPromise;
 
+export function isTemplateAvailable(template) {
+  return template?.available !== false;
+}
+
 export function loadTemplateCatalog() {
   if (!catalogPromise) {
     catalogPromise = fetch('templates/manifest.json')
@@ -20,7 +24,7 @@ export function loadTemplateCatalog() {
         if (!res.ok) throw new Error('Template catalog not found');
         return res.json();
       })
-      .then((data) => data.templates ?? []);
+      .then((data) => (data.templates ?? []).filter(isTemplateAvailable));
   }
   return catalogPromise;
 }

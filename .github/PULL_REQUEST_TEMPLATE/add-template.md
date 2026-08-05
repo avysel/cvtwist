@@ -23,7 +23,7 @@ assignees: ''
 
 - [ ] `templates/{id}/template.hbs`
 - [ ] `templates/{id}/styles.css`
-- [ ] `templates/{id}/manifest.json` (required; three fields: `name`, `author`, `dateFormat`; see [CREATE-TEMPLATE.md](../../CREATE-TEMPLATE.md#4-add-manifestjson))
+- [ ] `templates/{id}/manifest.json` (required; four fields: `name`, `author`, `dateFormat`, `available`; see [CREATE-TEMPLATE.md](../../CREATE-TEMPLATE.md#4-add-manifestjson))
 - [ ] `templates/{id}/thumbnail-{id}.webp` *(run `npm run build` or `npm run thumbnails`)*
 
 Do **not** edit `templates/manifest.json` at the repo root; it is regenerated at build time.

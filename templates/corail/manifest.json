@@ -1,5 +1,6 @@
 {
   "name": "Corail",
   "author": "CV Twist",
-  "dateFormat": "numeric"
+  "dateFormat": "numeric",
+  "available": true
 }

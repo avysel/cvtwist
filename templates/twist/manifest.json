@@ -1,5 +1,6 @@
 {
   "name": "Twist",
   "author": "CV Twist",
-  "dateFormat": "full"
+  "dateFormat": "full",
+  "available": true
 }

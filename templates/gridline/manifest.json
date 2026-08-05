@@ -1,5 +1,6 @@
 {
   "name": "Gridline",
   "author": "CV Twist",
-  "dateFormat": "numeric"
+  "dateFormat": "numeric",
+  "available": true
 }

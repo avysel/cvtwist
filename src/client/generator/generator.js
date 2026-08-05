@@ -656,10 +656,8 @@ export function createGenerator(Handlebars, elements, siteConfig) {
       populateTemplateSelect(initialTemplateId);
       templateSelect.value = initialTemplateId;
       localStorage.setItem(TEMPLATE_STORAGE_KEY, initialTemplateId);
-      if (urlTemplateId && getTemplate(templates, urlTemplateId)) {
+      if (urlTemplateId) {
         syncTemplateUrl(initialTemplateId);
-      } else if (urlTemplateId) {
-        syncTemplateUrl(null);
       }
       await loadLabels(initialLocale, prefetchedLabels);
       await ensureTemplate(templateSelect.value);

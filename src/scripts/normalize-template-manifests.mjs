@@ -1,6 +1,6 @@
 /**
- * Rewrite every templates/{id}/manifest.json to the canonical three-field schema.
- * Usage: node scripts/normalize-template-manifests.mjs
+ * Rewrite every templates/{id}/manifest.json to the canonical four-field schema.
+ * Usage: node src/scripts/normalize-template-manifests.mjs
  */
 import { readFile, writeFile } from 'node:fs/promises';
 import { join, dirname } from 'node:path';

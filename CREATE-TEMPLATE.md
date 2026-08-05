@@ -39,13 +39,14 @@ Stylesheet embedded in the page. Include an `@media print` block following [Read
 
 ### 4. Add `manifest.json`
 
-Every template **must** include `manifest.json` with **exactly these three keys** (same order, same shape). Leave unused values as empty strings `""`.
+Every template **must** include `manifest.json` with **exactly these four keys** (same order, same shape). Leave unused string values as empty strings `""`.
 
 ```json
 {
   "name": "My template",
   "author": "Your name or email",
-  "dateFormat": "full"
+  "dateFormat": "full",
+  "available": true
 }
 ```
 
@@ -54,8 +55,9 @@ Every template **must** include `manifest.json` with **exactly these three keys*
 | `name` | string | Display name in the template picker. If empty, derived from the folder id (`my-template` → `My Template`). |
 | `author` | string | Template author (metadata only, not shown in the UI). Empty string if not applicable. |
 | `dateFormat` | `""` \| `"full"` \| `"numeric"` | Date rendering in this template. Empty string or `"full"`: localized long month (`January 2023`). `"numeric"`: `01/2023`. |
+| `available` | boolean | If `true`, the template appears in the gallery/picker and can be selected. If `false`, it is hidden and unusable in the UI; `?template=` / localStorage fall back to the site default. |
 
-Copy an existing manifest (e.g. `templates/default/manifest.json`) and adjust the values. Sample CV data is shared site-wide (`data/example.json`). To normalize all manifests after a schema change, run `node scripts/normalize-template-manifests.mjs`.
+Copy an existing manifest (e.g. `templates/default/manifest.json`) and adjust the values. Sample CV data is shared site-wide (`data/example.json`). To normalize all manifests after a schema change, run `node src/scripts/normalize-template-manifests.mjs`.
 
 The gallery thumbnail file is always `thumbnail-{id}.webp` (derived from the folder id, not from the manifest).
 

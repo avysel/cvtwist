@@ -4,6 +4,7 @@
       "id": "default",
       "name": "Default",
       "thumbnail": "thumbnail-default.webp",
+      "available": true,
       "author": "CV Twist",
       "dateFormat": "full"
     },
@@ -11,6 +12,7 @@
       "id": "atlas",
       "name": "Atlas",
       "thumbnail": "thumbnail-atlas.webp",
+      "available": true,
       "author": "CV Twist",
       "dateFormat": "full"
     },
@@ -18,6 +20,7 @@
       "id": "aurora",
       "name": "Aurora",
       "thumbnail": "thumbnail-aurora.webp",
+      "available": true,
       "author": "CV Twist",
       "dateFormat": "full"
     },
@@ -25,6 +28,7 @@
       "id": "canvas",
       "name": "Canvas",
       "thumbnail": "thumbnail-canvas.webp",
+      "available": true,
       "author": "CV Twist",
       "dateFormat": "full"
     },
@@ -32,6 +36,7 @@
       "id": "classic",
       "name": "Classic",
       "thumbnail": "thumbnail-classic.webp",
+      "available": true,
       "author": "CV Twist",
       "dateFormat": "full"
     },
@@ -39,6 +44,7 @@
       "id": "corail",
       "name": "Corail",
       "thumbnail": "thumbnail-corail.webp",
+      "available": true,
       "author": "CV Twist",
       "dateFormat": "numeric"
     },
@@ -46,6 +52,7 @@
       "id": "emerald",
       "name": "Emerald",
       "thumbnail": "thumbnail-emerald.webp",
+      "available": true,
       "author": "CV Twist",
       "dateFormat": "numeric"
     },
@@ -53,6 +60,7 @@
       "id": "folio",
       "name": "Folio",
       "thumbnail": "thumbnail-folio.webp",
+      "available": true,
       "author": "CV Twist",
       "dateFormat": "full"
     },
@@ -60,6 +68,7 @@
       "id": "formal",
       "name": "Formal",
       "thumbnail": "thumbnail-formal.webp",
+      "available": true,
       "author": "CV Twist",
       "dateFormat": "numeric"
     },
@@ -67,6 +76,7 @@
       "id": "gridline",
       "name": "Gridline",
       "thumbnail": "thumbnail-gridline.webp",
+      "available": true,
       "author": "CV Twist",
       "dateFormat": "numeric"
     },
@@ -74,6 +84,7 @@
       "id": "harbor",
       "name": "Harbor",
       "thumbnail": "thumbnail-harbor.webp",
+      "available": true,
       "author": "CV Twist",
       "dateFormat": "full"
     },
@@ -81,6 +92,7 @@
       "id": "junior",
       "name": "Junior",
       "thumbnail": "thumbnail-junior.webp",
+      "available": true,
       "author": "CV Twist",
       "dateFormat": "full"
     },
@@ -88,6 +100,7 @@
       "id": "meridian",
       "name": "Meridian",
       "thumbnail": "thumbnail-meridian.webp",
+      "available": true,
       "author": "CV Twist",
       "dateFormat": "full"
     },
@@ -95,6 +108,7 @@
       "id": "modern",
       "name": "Modern",
       "thumbnail": "thumbnail-modern.webp",
+      "available": true,
       "author": "CV Twist",
       "dateFormat": "full"
     },
@@ -102,6 +116,7 @@
       "id": "mono",
       "name": "Mono",
       "thumbnail": "thumbnail-mono.webp",
+      "available": true,
       "author": "CV Twist",
       "dateFormat": "numeric"
     },
@@ -109,6 +124,7 @@
       "id": "navy",
       "name": "Navy",
       "thumbnail": "thumbnail-navy.webp",
+      "available": true,
       "author": "CV Twist",
       "dateFormat": "numeric"
     },
@@ -116,6 +132,7 @@
       "id": "nova",
       "name": "Nova",
       "thumbnail": "thumbnail-nova.webp",
+      "available": true,
       "author": "CV Twist",
       "dateFormat": "numeric"
     },
@@ -123,6 +140,7 @@
       "id": "sapphire",
       "name": "Sapphire",
       "thumbnail": "thumbnail-sapphire.webp",
+      "available": true,
       "author": "CV Twist",
       "dateFormat": "numeric"
     },
@@ -130,6 +148,7 @@
       "id": "sidebar",
       "name": "Sidebar",
       "thumbnail": "thumbnail-sidebar.webp",
+      "available": true,
       "author": "CV Twist",
       "dateFormat": "full"
     },
@@ -137,6 +156,7 @@
       "id": "slate",
       "name": "Slate",
       "thumbnail": "thumbnail-slate.webp",
+      "available": true,
       "author": "CV Twist",
       "dateFormat": "full"
     },
@@ -144,6 +164,7 @@
       "id": "summit",
       "name": "Summit",
       "thumbnail": "thumbnail-summit.webp",
+      "available": true,
       "author": "CV Twist",
       "dateFormat": "full"
     },
@@ -151,6 +172,7 @@
       "id": "swiss",
       "name": "Swiss",
       "thumbnail": "thumbnail-swiss.webp",
+      "available": true,
       "author": "CV Twist",
       "dateFormat": "numeric"
     },
@@ -158,6 +180,7 @@
       "id": "tex",
       "name": "TeX",
       "thumbnail": "thumbnail-tex.webp",
+      "available": true,
       "author": "CV Twist",
       "dateFormat": "full"
     },
@@ -165,6 +188,7 @@
       "id": "twist",
       "name": "Twist",
       "thumbnail": "thumbnail-twist.webp",
+      "available": true,
       "author": "CV Twist",
       "dateFormat": "full"
     }

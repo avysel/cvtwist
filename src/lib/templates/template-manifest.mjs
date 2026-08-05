@@ -21,11 +21,19 @@ function humanizeId(id) {
 }
 
 async function readTemplateManifest(folder, id) {
-  const fallback = { name: humanizeId(id), thumbnail: thumbnailFileName(id) };
+  const fallback = {
+    name: humanizeId(id),
+    thumbnail: thumbnailFileName(id),
+    available: true,
+  };
   try {
     const raw = await readFile(join(folder, CATALOG_FILE), 'utf8');
     const local = normalizeTemplateManifestRecord(JSON.parse(raw), id);
-    const meta = { name: local.name, thumbnail: thumbnailFileName(id) };
+    const meta = {
+      name: local.name,
+      thumbnail: thumbnailFileName(id),
+      available: local.available !== false,
+    };
     if (local.author) meta.author = local.author;
     if (local.dateFormat === 'numeric' || local.dateFormat === 'full') {
       meta.dateFormat = local.dateFormat;

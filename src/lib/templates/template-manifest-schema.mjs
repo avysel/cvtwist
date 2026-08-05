@@ -1,13 +1,14 @@
 /**
  * Per-template manifest.json schema (templates/{id}/manifest.json).
- * Every template folder must use the same keys; leave unused values as "".
+ * Every template folder must use the same keys; leave unused string values as "".
  */
-export const TEMPLATE_MANIFEST_KEYS = ['name', 'author', 'dateFormat'];
+export const TEMPLATE_MANIFEST_KEYS = ['name', 'author', 'dateFormat', 'available'];
 
 export const TEMPLATE_MANIFEST_DEFAULTS = {
   name: '',
   author: '',
   dateFormat: '',
+  available: true,
 };
 
 export function normalizeTemplateManifestRecord(raw = {}, id = '') {
@@ -20,6 +21,7 @@ export function normalizeTemplateManifestRecord(raw = {}, id = '') {
     name: name || humanizeId(id),
     author,
     dateFormat,
+    available: raw.available !== false,
   };
 }
 
@@ -28,6 +30,7 @@ export function serializeTemplateManifest(record) {
     name: record.name ?? '',
     author: record.author ?? '',
     dateFormat: record.dateFormat ?? '',
+    available: record.available !== false,
   };
   return `${JSON.stringify(normalized, null, 2)}\n`;
 }
