@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{basics.name}} - CV</title>
+    <style>{{{styles}}}</style>
+</head>
+<body>
+    <div class="resume">
+        <div class="editor" aria-hidden="true">
+            <div class="editor__chrome">
+                <span class="editor__dots"><i></i><i></i><i></i></span>
+                <span class="editor__tab">resume.json</span>
+                <span class="editor__hint">0 errors · 0 warnings</span>
+            </div>
+        </div>
+
+        <div class="code">
+            <p class="tok-c">// human/v1 — StrictMode: false · compiled with --no-bugs</p>
+            <p class="tok-c">// TODO: accept offer before coffee goes cold</p>
+            <p class="brace"><span class="tok-p">{</span></p>
+
+            <header class="block">
+                <div class="kv">
+                    <span class="tok-k">"name"</span><span class="tok-p">:</span>
+                    <h1 class="tok-s">"{{basics.name}}"</h1><span class="tok-p">,</span>
+                </div>
+                {{#if basics.label}}
+                <div class="kv">
+                    <span class="tok-k">"label"</span><span class="tok-p">:</span>
+                    <p class="tok-s">"{{basics.label}}"</p><span class="tok-p">,</span>
+                </div>
+                {{/if}}
+
+                <div class="kv">
+                    <span class="tok-k">"contact"</span><span class="tok-p">:</span> <span class="tok-p">{</span>
+                </div>
+                <ul class="header-contact nest">
+                    {{#if basics.email}}
+                    <li>
+                        <span class="tok-k">"email"</span><span class="tok-p">:</span>
+                        <span class="tok-s">"<a href="mailto:{{basics.email}}">{{basics.email}}</a>"</span><span class="tok-p">,</span>
+                    </li>
+                    {{/if}}
+                    {{#if basics.phone}}
+                    <li>
+                        <span class="tok-k">"phone"</span><span class="tok-p">:</span>
+                        <span class="tok-s">"<a href="tel:{{basics.phone}}">{{basics.phone}}</a>"</span><span class="tok-p">,</span>
+                    </li>
+                    {{/if}}
+                    {{#if basics.url}}
+                    <li>
+                        <span class="tok-k">"url"</span><span class="tok-p">:</span>
+                        <span class="tok-s">"{{{httpLink basics.url (profileShortUrl basics.url)}}}"</span><span class="tok-p">,</span>
+                    </li>
+                    {{/if}}
+                    {{#if basics.location}}
+                    <li>
+                        <span class="tok-k">"location"</span><span class="tok-p">:</span>
+                        <span class="tok-s">"{{locationLine basics.location}}"</span><span class="tok-p">,</span>
+                    </li>
+                    {{/if}}
+                    {{#each basics.profiles}}
+                    <li>
+                        <span class="tok-k">"{{network}}"</span><span class="tok-p">:</span>
+                        <span class="tok-s">"{{{profileLinkHtml network username url}}}"</span><span class="tok-p">,</span>
+                    </li>
+                    {{/each}}
+                </ul>
+                <p class="brace nest-close"><span class="tok-p">},</span></p>
+            </header>
+
+            {{#if basics.summary}}
+            <section class="section section--atomic block">
+                <p class="tok-c">// {{labels.profile}}</p>
+                <div class="kv kv--stack">
+                    <span class="tok-k">"summary"</span><span class="tok-p">:</span>
+                    <p class="tok-s summary">"{{basics.summary}}"</p><span class="tok-p">,</span>
+                </div>
+            </section>
+            {{/if}}
+
+            {{#if work}}
+            <section class="section section--splittable block">
+                <p class="tok-c">// {{labels.experience}}</p>
+                <p><span class="tok-k">"work"</span><span class="tok-p">: [</span></p>
+                {{#each work}}
+                <article class="entry nest">
+                    <p class="brace"><span class="tok-p">{</span></p>
+                    <div class="kv">
+                        <span class="tok-k">"position"</span><span class="tok-p">:</span>
+                        <h3 class="tok-s">"{{position}}"</h3><span class="tok-p">,</span>
+                    </div>
+                    <div class="kv">
+                        <span class="tok-k">"company"</span><span class="tok-p">:</span>
+                        <p class="tok-s entry-meta">"{{{companyMetaHtml name description url location}}}"</p><span class="tok-p">,</span>
+                    </div>
+                    {{#if summary}}
+                    <div class="kv kv--stack">
+                        <span class="tok-k">"summary"</span><span class="tok-p">:</span>
+                        <p class="tok-s entry-meta">"{{summary}}"</p><span class="tok-p">,</span>
+                    </div>
+                    {{/if}}
+                    <div class="kv">
+                        <span class="tok-k">"dates"</span><span class="tok-p">:</span>
+                        <time class="tok-s">"{{formatDateRange startDate endDate}}"</time><span class="tok-p">,</span>
+                    </div>
+                    {{#if highlights}}
+                    <p><span class="tok-k">"highlights"</span><span class="tok-p">: [</span></p>
+                    <ul class="hl nest">
+                        {{#each highlights}}
+                        <li><span class="tok-s">"{{{highlightHtml this}}}"</span><span class="tok-p">,</span></li>
+                        {{/each}}
+                    </ul>
+                    <p class="brace"><span class="tok-p">]</span></p>
+                    {{/if}}
+                    <p class="brace"><span class="tok-p">},</span></p>
+                </article>
+                {{/each}}
+                <p class="brace"><span class="tok-p">],</span></p>
+            </section>
+            {{/if}}
+
+            {{#if education}}
+            <section class="section section--atomic block">
+                <p class="tok-c">// {{labels.education}}</p>
+                <p><span class="tok-k">"education"</span><span class="tok-p">: [</span></p>
+                {{#each education}}
+                <div class="side-entry nest">
+                    <p class="brace"><span class="tok-p">{</span></p>
+                    <div class="kv">
+                        <span class="tok-k">"degree"</span><span class="tok-p">:</span>
+                        <h3 class="tok-s">"{{educationTitle this}}"</h3><span class="tok-p">,</span>
+                    </div>
+                    <div class="kv">
+                        <span class="tok-k">"school"</span><span class="tok-p">:</span>
+                        <p class="tok-s">"{{{educationSchoolHtml this}}}{{#if score}} · {{score}}{{/if}}"</p><span class="tok-p">,</span>
+                    </div>
+                    {{#if courses}}
+                    <p><span class="tok-k">"courses"</span><span class="tok-p">: [</span></p>
+                    <ul class="hl nest">
+                        {{#each courses}}
+                        <li><span class="tok-s">"{{this}}"</span><span class="tok-p">,</span></li>
+                        {{/each}}
+                    </ul>
+                    <p class="brace"><span class="tok-p">]</span></p>
+                    {{/if}}
+                    <p class="brace"><span class="tok-p">},</span></p>
+                </div>
+                {{/each}}
+                <p class="brace"><span class="tok-p">],</span></p>
+            </section>
+            {{/if}}
+
+            {{#if skills}}
+            <section class="section section--atomic block">
+                <p class="tok-c">// {{labels.skills}}</p>
+                <p><span class="tok-k">"skills"</span><span class="tok-p">: {</span></p>
+                {{#each skills}}
+                <div class="skill-row nest">
+                    <span class="tok-k">"{{name}}"</span><span class="tok-p">:</span>
+                    <span class="tok-p">[</span>
+                    <span class="tok-s skill-values">{{{skillKeywords keywords}}}</span>
+                    <span class="tok-p">],</span>
+                    {{#if level}}<span class="tok-c"> // {{level}}</span>{{/if}}
+                </div>
+                {{/each}}
+                <p class="brace"><span class="tok-p">},</span></p>
+            </section>
+            {{/if}}
+
+            {{#if languages}}
+            <section class="section section--atomic block">
+                <p class="tok-c">// {{labels.languages}}</p>
+                <p><span class="tok-k">"languages"</span><span class="tok-p">: {</span></p>
+                <ul class="lang-list nest">
+                    {{#each languages}}
+                    <li>
+                        <span class="tok-k">"{{language}}"</span><span class="tok-p">:</span>
+                        <span class="tok-s">"{{fluency}}"</span><span class="tok-p">,</span>
+                    </li>
+                    {{/each}}
+                </ul>
+                <p class="brace"><span class="tok-p">},</span></p>
+            </section>
+            {{/if}}
+
+            {{#if certificates}}
+            <section class="section section--atomic block">
+                <p class="tok-c">// {{labels.certificates}}</p>
+                <p><span class="tok-k">"certificates"</span><span class="tok-p">: [</span></p>
+                <ul class="simple-list nest">
+                    {{#each certificates}}
+                    <li>
+                        <span class="tok-s">"{{{namedHttpLink url name}}}{{#if issuer}} — {{issuer}}{{/if}}{{#if date}} · {{formatDate date}}{{/if}}"</span><span class="tok-p">,</span>
+                    </li>
+                    {{/each}}
+                </ul>
+                <p class="brace"><span class="tok-p">],</span></p>
+            </section>
+            {{/if}}
+
+            {{#if projects}}
+            <section class="section section--splittable block">
+                <p class="tok-c">// {{labels.projects}}</p>
+                <p><span class="tok-k">"projects"</span><span class="tok-p">: [</span></p>
+                {{#each projects}}
+                <article class="entry nest">
+                    <p class="brace"><span class="tok-p">{</span></p>
+                    <div class="kv">
+                        <span class="tok-k">"name"</span><span class="tok-p">:</span>
+                        <h3 class="tok-s">"{{{namedHttpLink url name}}}"</h3><span class="tok-p">,</span>
+                    </div>
+                    {{#if description}}
+                    <div class="kv">
+                        <span class="tok-k">"description"</span><span class="tok-p">:</span>
+                        <p class="tok-s entry-meta">"{{description}}"</p><span class="tok-p">,</span>
+                    </div>
+                    {{/if}}
+                    <div class="kv">
+                        <span class="tok-k">"dates"</span><span class="tok-p">:</span>
+                        <time class="tok-s">"{{formatDateRange startDate endDate}}"</time><span class="tok-p">,</span>
+                    </div>
+                    {{#if highlights}}
+                    <p><span class="tok-k">"highlights"</span><span class="tok-p">: [</span></p>
+                    <ul class="hl nest">
+                        {{#each highlights}}
+                        <li><span class="tok-s">"{{{highlightHtml this}}}"</span><span class="tok-p">,</span></li>
+                        {{/each}}
+                    </ul>
+                    <p class="brace"><span class="tok-p">]</span></p>
+                    {{/if}}
+                    <p class="brace"><span class="tok-p">},</span></p>
+                </article>
+                {{/each}}
+                <p class="brace"><span class="tok-p">],</span></p>
+            </section>
+            {{/if}}
+
+            {{#if volunteer}}
+            <section class="section section--splittable block">
+                <p class="tok-c">// {{labels.volunteer}}</p>
+                <p><span class="tok-k">"volunteer"</span><span class="tok-p">: [</span></p>
+                {{#each volunteer}}
+                <article class="entry nest">
+                    <p class="brace"><span class="tok-p">{</span></p>
+                    <div class="kv">
+                        <span class="tok-k">"position"</span><span class="tok-p">:</span>
+                        <h3 class="tok-s">"{{position}}"</h3><span class="tok-p">,</span>
+                    </div>
+                    <div class="kv">
+                        <span class="tok-k">"organization"</span><span class="tok-p">:</span>
+                        <p class="tok-s entry-meta">"{{{volunteerOrgMetaHtml organization url}}}"</p><span class="tok-p">,</span>
+                    </div>
+                    {{#if summary}}
+                    <div class="kv kv--stack">
+                        <span class="tok-k">"summary"</span><span class="tok-p">:</span>
+                        <p class="tok-s entry-meta">"{{summary}}"</p><span class="tok-p">,</span>
+                    </div>
+                    {{/if}}
+                    <div class="kv">
+                        <span class="tok-k">"dates"</span><span class="tok-p">:</span>
+                        <time class="tok-s">"{{formatDateRange startDate endDate}}"</time><span class="tok-p">,</span>
+                    </div>
+                    {{#if highlights}}
+                    <p><span class="tok-k">"highlights"</span><span class="tok-p">: [</span></p>
+                    <ul class="hl nest">
+                        {{#each highlights}}
+                        <li><span class="tok-s">"{{{highlightHtml this}}}"</span><span class="tok-p">,</span></li>
+                        {{/each}}
+                    </ul>
+                    <p class="brace"><span class="tok-p">]</span></p>
+                    {{/if}}
+                    <p class="brace"><span class="tok-p">},</span></p>
+                </article>
+                {{/each}}
+                <p class="brace"><span class="tok-p">],</span></p>
+            </section>
+            {{/if}}
+
+            {{#if awards}}
+            <section class="section section--atomic block">
+                <p class="tok-c">// {{labels.awards}}</p>
+                <p><span class="tok-k">"awards"</span><span class="tok-p">: [</span></p>
+                {{#each awards}}
+                <article class="entry entry--compact nest">
+                    <p class="brace"><span class="tok-p">{</span></p>
+                    <div class="kv">
+                        <span class="tok-k">"title"</span><span class="tok-p">:</span>
+                        <h3 class="tok-s">"{{title}}"</h3><span class="tok-p">,</span>
+                    </div>
+                    {{#if awarder}}
+                    <div class="kv">
+                        <span class="tok-k">"awarder"</span><span class="tok-p">:</span>
+                        <p class="tok-s">"{{awarder}}"</p><span class="tok-p">,</span>
+                    </div>
+                    {{/if}}
+                    {{#if date}}
+                    <div class="kv">
+                        <span class="tok-k">"date"</span><span class="tok-p">:</span>
+                        <time class="tok-s">"{{formatDate date}}"</time><span class="tok-p">,</span>
+                    </div>
+                    {{/if}}
+                    {{#if summary}}
+                    <div class="kv kv--stack">
+                        <span class="tok-k">"summary"</span><span class="tok-p">:</span>
+                        <p class="tok-s entry-meta">"{{summary}}"</p><span class="tok-p">,</span>
+                    </div>
+                    {{/if}}
+                    <p class="brace"><span class="tok-p">},</span></p>
+                </article>
+                {{/each}}
+                <p class="brace"><span class="tok-p">],</span></p>
+            </section>
+            {{/if}}
+
+            {{#if publications}}
+            <section class="section section--atomic block">
+                <p class="tok-c">// {{labels.publications}}</p>
+                <p><span class="tok-k">"publications"</span><span class="tok-p">: [</span></p>
+                {{#each publications}}
+                <article class="entry entry--compact nest">
+                    <p class="brace"><span class="tok-p">{</span></p>
+                    <div class="kv">
+                        <span class="tok-k">"name"</span><span class="tok-p">:</span>
+                        <h3 class="tok-s">"{{{namedHttpLink url name}}}"</h3><span class="tok-p">,</span>
+                    </div>
+                    {{#if publisher}}
+                    <div class="kv">
+                        <span class="tok-k">"publisher"</span><span class="tok-p">:</span>
+                        <p class="tok-s">"{{publisher}}"</p><span class="tok-p">,</span>
+                    </div>
+                    {{/if}}
+                    {{#if releaseDate}}
+                    <div class="kv">
+                        <span class="tok-k">"date"</span><span class="tok-p">:</span>
+                        <time class="tok-s">"{{formatDate releaseDate}}"</time><span class="tok-p">,</span>
+                    </div>
+                    {{/if}}
+                    {{#if summary}}
+                    <div class="kv kv--stack">
+                        <span class="tok-k">"summary"</span><span class="tok-p">:</span>
+                        <p class="tok-s entry-meta">"{{summary}}"</p><span class="tok-p">,</span>
+                    </div>
+                    {{/if}}
+                    <p class="brace"><span class="tok-p">},</span></p>
+                </article>
+                {{/each}}
+                <p class="brace"><span class="tok-p">],</span></p>
+            </section>
+            {{/if}}
+
+            {{#if references}}
+            <section class="section section--atomic block">
+                <p class="tok-c">// {{labels.references}}</p>
+                <p><span class="tok-k">"references"</span><span class="tok-p">: [</span></p>
+                {{#each references}}
+                <blockquote class="reference nest">
+                    <p class="brace"><span class="tok-p">{</span></p>
+                    {{#if reference}}
+                    <div class="kv kv--stack">
+                        <span class="tok-k">"quote"</span><span class="tok-p">:</span>
+                        <p class="tok-s">"{{reference}}"</p><span class="tok-p">,</span>
+                    </div>
+                    {{/if}}
+                    {{#if name}}
+                    <div class="kv">
+                        <span class="tok-k">"name"</span><span class="tok-p">:</span>
+                        <cite class="tok-s">"{{name}}"</cite><span class="tok-p">,</span>
+                    </div>
+                    {{/if}}
+                    <p class="brace"><span class="tok-p">},</span></p>
+                </blockquote>
+                {{/each}}
+                <p class="brace"><span class="tok-p">],</span></p>
+            </section>
+            {{/if}}
+
+            {{#if interests}}
+            <section class="section section--atomic block">
+                <p class="tok-c">// {{labels.interests}}</p>
+                <p><span class="tok-k">"interests"</span><span class="tok-p">: [</span></p>
+                <ul class="simple-list nest">
+                    {{#each interests}}
+                    <li>
+                        <span class="tok-s">"{{name}}{{#if keywords}}: {{join keywords ", "}}{{/if}}"</span><span class="tok-p">,</span>
+                    </li>
+                    {{/each}}
+                </ul>
+                <p class="brace"><span class="tok-p">],</span></p>
+            </section>
+            {{/if}}
+
+            <div class="block finale">
+                <div class="kv">
+                    <span class="tok-k">"hireable"</span><span class="tok-p">:</span>
+                    <span class="tok-b">true</span><span class="tok-p">,</span>
+                </div>
+                <div class="kv">
+                    <span class="tok-k">"status"</span><span class="tok-p">:</span>
+                    <span class="tok-s">"awaiting PR review from recruiter"</span>
+                </div>
+            </div>
+            <p class="brace"><span class="tok-p">}</span></p>
+        </div>
+
+        <footer class="statusbar" aria-hidden="true">
+            <span>JSON</span>
+            <span>UTF-8</span>
+            <span>Spaces: 2</span>
+            <span class="statusbar__ok">Valid Candidate</span>
+        </footer>
+    </div>
+</body>
+</html>

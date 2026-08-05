@@ -137,6 +137,14 @@
       "dateFormat": "numeric"
     },
     {
+      "id": "payload",
+      "name": "Payload",
+      "thumbnail": "thumbnail-payload.webp",
+      "available": false,
+      "author": "CV Twist",
+      "dateFormat": "full"
+    },
+    {
       "id": "sapphire",
       "name": "Sapphire",
       "thumbnail": "thumbnail-sapphire.webp",
