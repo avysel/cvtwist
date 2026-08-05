@@ -18,7 +18,12 @@ Docs : setup/build/déploiement → [DEVELOPERS.md](DEVELOPERS.md) · nouveau te
 
 ## Git
 
-Commit/push **uniquement sur ordre explicite**. Format : `git commit -S -m "type(scope): description"` (Conventional Commits). Pas de `--force`, `--no-verify`, amend si déjà poussé, ni modification de `git config`.
+Commit/push **uniquement sur ordre explicite**. Format Conventional Commits + `-S`. Pas de `--force`, `--no-verify`, amend si déjà poussé, ni modification de `git config`.
+
+**Messages de commit**
+- **Subject** (`-m` 1) : résumé global en peu de mots (le quoi), sans détails d’implémentation.
+- **Body** (`-m` suivants) : faits d’implémentation et impacts de *ce* changement, concis.
+- Pas d’hypothèses, d’intentions, ni d’explication de mécanismes déjà en place.
 
 **Branches & push**
 - Travail quotidien : commits et push **uniquement** sur `staging` (ou branches feature). **Aucun** `git push` vers `main` / `origin/main` hors procédure de release.
