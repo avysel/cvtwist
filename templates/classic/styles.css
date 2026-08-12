@@ -43,15 +43,17 @@ body {
     margin: 0;
     min-height: 297mm;
     box-sizing: border-box;
-    padding: 0;
+    padding: var(--inner-y) var(--inner-x);
     background: var(--paper);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
 }
 
-/* Header */
+/* Header — full-bleed double rule (pattern D) */
 .resume-header {
     text-align: left;
+    margin: calc(-1 * var(--inner-y)) calc(-1 * var(--inner-x)) 1.5rem;
     padding: var(--inner-y) var(--inner-x) 1.25rem;
-    margin-bottom: 1.5rem;
     border-bottom: 3px double var(--accent);
 }
 
@@ -118,8 +120,6 @@ body {
 /* Sections */
 .resume-section {
     margin-bottom: 1.6rem;
-    padding-left: var(--inner-x);
-    padding-right: var(--inner-x);
 }
 
 .resume-section h2 {
@@ -303,11 +303,9 @@ a {
         -webkit-box-decoration-break: clone;
     }
 
-    .resume-section {
-    }
-
     .timeline-item {
-        display: block;        -webkit-box-decoration-break: clone;
+        display: block;
+        -webkit-box-decoration-break: clone;
         box-decoration-break: clone;
     }
 
@@ -323,9 +321,6 @@ a {
     .timeline-body {
         padding-top: 1mm;
         padding-bottom: 1mm;
-    }
-
-    .timeline-head {
     }
 
 }
