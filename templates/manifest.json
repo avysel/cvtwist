@@ -89,6 +89,14 @@
       "dateFormat": "full"
     },
     {
+      "id": "indigo",
+      "name": "Indigo",
+      "thumbnail": "thumbnail-indigo.webp",
+      "available": true,
+      "author": "CV Twist",
+      "dateFormat": "full"
+    },
+    {
       "id": "junior",
       "name": "Junior",
       "thumbnail": "thumbnail-junior.webp",
