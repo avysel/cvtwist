@@ -376,7 +376,7 @@ body {
 .chevron-list li::before {
     position: absolute;
     left: 0.12em;
-    top: 0.32em;
+    top: 0.58em;
 }
 
 .main-content a {
@@ -434,23 +434,21 @@ body {
         margin: 0;
         padding: 0;
         min-height: auto;
-        background: #fff !important;
         print-color-adjust: exact;
         -webkit-print-color-adjust: exact;
     }
 
-    /* Repeats on every printed page so the rail fills leftover space on the last page. */
-    body::before {
-        content: "";
-        position: fixed;
-        top: 0;
-        bottom: 0;
-        left: 0;
-        width: var(--sidebar-width);
-        background: var(--page);
-        pointer-events: none;
-        print-color-adjust: exact;
-        -webkit-print-color-adjust: exact;
+    html {
+        background: linear-gradient(
+            to right,
+            var(--page) 0,
+            var(--page) var(--sidebar-width),
+            var(--paper) var(--sidebar-width)
+        ) !important;
+    }
+
+    body {
+        background: transparent !important;
     }
 
     .resume-wrapper {
@@ -461,7 +459,7 @@ body {
         padding: 0;
         gap: 0;
         min-height: auto;
-        background: var(--page) !important;
+        background: transparent !important;
         direction: rtl;
     }
 
