@@ -1,4 +1,5 @@
 import { seoLinkTags } from './seo.mjs';
+import { isLocalAnalyticsHost } from '../analytics/analytics.js';
 
 export const COMMON_HEAD_MARKER = '<!-- cv-common-head -->';
 export const SEO_HEAD_MARKER = '<!-- cv-seo-head -->';
@@ -12,11 +13,6 @@ export function themeInlineScript() {
     </script>`;
 }
 
-/** Skip GA on local / LAN hosts (dev, preview, home network, sslip.io). */
-function isLocalAnalyticsHostJs() {
-  return `var h = location.hostname; if (h === 'localhost' || h === '127.0.0.1' || h === '[::1]' || h === '::1' || h === 'sslip.io' || h.endsWith('.sslip.io') || /^192\\.168\\.\\d{1,3}\\.\\d{1,3}$/.test(h)) return;`;
-}
-
 export function gtagHeadSnippet(measurementId) {
   const id = (measurementId || '').trim();
   if (!id) return '';
@@ -24,7 +20,7 @@ export function gtagHeadSnippet(measurementId) {
   return `<!-- Google tag (gtag.js) -->
     <script>
       (function () {
-        ${isLocalAnalyticsHostJs()}
+        if ((${isLocalAnalyticsHost.toString()})(location.hostname)) return;
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         window.gtag = gtag;

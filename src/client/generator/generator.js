@@ -30,6 +30,7 @@ import {
   resolveTemplateId,
   syncTemplateUrl,
 } from '../../lib/templates/templates.js';
+import { ANALYTICS_EVENTS, trackTemplateEvent } from '../../lib/analytics/analytics.js';
 
 const DRAFT_KEY = 'cv-generator-draft';
 const EDITOR_MODE_KEY = 'cv-generator-editor-mode';
@@ -661,6 +662,10 @@ export function createGenerator(Handlebars, elements, siteConfig) {
       }
       await loadLabels(initialLocale, prefetchedLabels);
       await ensureTemplate(templateSelect.value);
+      trackTemplateEvent(ANALYTICS_EVENTS.viewTemplate, {
+        templateId: templateSelect.value,
+        locale,
+      });
       applyEditorModeView();
 
       const pendingImport = new URLSearchParams(location.search).get(IMPORT_URL_PARAM) === '1';
@@ -690,24 +695,7 @@ export function createGenerator(Handlebars, elements, siteConfig) {
   }
 
   templateSelect.addEventListener('change', () => {
-    const templateId = templateSelect.value;
-    localStorage.setItem(TEMPLATE_STORAGE_KEY, templateId);
-    syncTemplateUrl(templateId);
-    const gen = ++templateLoadGen;
-    setPreviewLoading(true);
-    ensureTemplate(templateId)
-      .then(() => {
-        if (gen !== templateLoadGen) return;
-        clearPreviewError();
-        render();
-      })
-      .catch((e) => {
-        if (gen === templateLoadGen) showPreviewError(e.message);
-      })
-      .finally(() => {
-        if (gen !== templateLoadGen) return;
-        setPreviewLoading(false);
-      });
+    selectTemplate(templateSelect.value);
   });
 
   jsonInput.addEventListener('input', () => {
@@ -807,6 +795,10 @@ export function createGenerator(Handlebars, elements, siteConfig) {
       const resume = getResumeData();
       const slug = resumeSlug(resume.basics?.name);
       downloadHtmlForDisplay(lastHtml, `${slug}-cv-${resumeTimestamp()}.html`);
+      trackTemplateEvent(ANALYTICS_EVENTS.downloadHtml, {
+        templateId: templateSelect.value,
+        locale,
+      });
       if (!openHtmlForDisplay(lastHtml) && labels.tool?.displayHtmlPopupBlocked) {
         showPreviewError(labels.tool.displayHtmlPopupBlocked);
       }
@@ -855,6 +847,10 @@ export function createGenerator(Handlebars, elements, siteConfig) {
 
     printWindow.focus();
     printWindow.print();
+    trackTemplateEvent(ANALYTICS_EVENTS.printCv, {
+      templateId: templateSelect.value,
+      locale,
+    });
   });
 
   async function selectTemplate(templateId) {
@@ -869,6 +865,14 @@ export function createGenerator(Handlebars, elements, siteConfig) {
       if (gen === templateLoadGen) {
         clearPreviewError();
         render();
+        trackTemplateEvent(ANALYTICS_EVENTS.selectTemplate, {
+          templateId,
+          locale,
+        });
+        trackTemplateEvent(ANALYTICS_EVENTS.viewTemplate, {
+          templateId,
+          locale,
+        });
       }
       return gen === templateLoadGen;
     } catch (error) {

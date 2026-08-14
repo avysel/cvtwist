@@ -145,7 +145,7 @@ Chrome/Chromium required. Puppeteer controls a headless browser. Local: via `npm
 | `title`, `tagline` | Brand defaults |
 | `defaultLocale`, `defaultTemplate` | Boot defaults |
 | `exampleData` | Sample JSON path |
-| `googleAnalyticsId` | gtag (empty = disabled). Skipped at runtime on `localhost`, `127.0.0.1`, `[::1]`, `192.168.x.x`, and `*.sslip.io` |
+| `googleAnalyticsId` | gtag (empty = disabled). Skipped at runtime on `localhost`, `127.0.0.1`, `[::1]`, `192.168.x.x`, and `*.sslip.io`. Template usage events: [docs/analytics.md](docs/analytics.md) |
 | `links.*` | External URLs |
 | `provenance.*` | PDF watermark protocol — **not** app semver |
 
@@ -253,4 +253,5 @@ After push:
 - [README.md](README.md) — overview
 - [CONTRIBUTING.md](CONTRIBUTING.md) — contributing, templates
 - [CREATE-TEMPLATE.md](CREATE-TEMPLATE.md) — new template
+- [docs/analytics.md](docs/analytics.md) — GA4 template events
 - [AGENTS.md](AGENTS.md) — agent conventions
