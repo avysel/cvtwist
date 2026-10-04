@@ -24,6 +24,14 @@ export function isLocalAnalyticsHost(hostname) {
   );
 }
 
+/** Only call with i18n / static titles — never with resume data. */
+export function setAnalyticsPageTitle(title) {
+  if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
+  if (isLocalAnalyticsHost(window.location.hostname)) return;
+  if (!title) return;
+  window.gtag('set', { page_title: title });
+}
+
 export function trackEvent(name, params = {}) {
   if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
   if (isLocalAnalyticsHost(window.location.hostname)) return;

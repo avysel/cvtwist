@@ -2,6 +2,8 @@
  * Client-side SEO metadata: canonical, hreflang, Open Graph, page title,
  * and FAQ JSON-LD.
  */
+import { setAnalyticsPageTitle } from '../../lib/analytics/analytics.js';
+
 const PAGE_PATHS = {
   generator: '',
   faq: 'faq.html',
@@ -63,7 +65,10 @@ export function applySeo({ siteConfig, page, locale, title, description }) {
   const ogImageFile = locale === 'en' ? 'og-en.png' : 'og.png';
   const imageUrl = new URL(`/images/${ogImageFile}`, `${base}/`).toString();
 
-  if (title) document.title = title;
+  if (title) {
+    document.title = title;
+    setAnalyticsPageTitle(title);
+  }
   if (description) upsertMeta('name', 'description', description);
 
   upsertLink('canonical', canonical);

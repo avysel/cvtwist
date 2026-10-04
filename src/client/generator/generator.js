@@ -828,6 +828,11 @@ export function createGenerator(Handlebars, elements, siteConfig) {
     const doc = previewFrame.contentDocument;
     if (!doc) return;
 
+    trackTemplateEvent(ANALYTICS_EVENTS.printCv, {
+      templateId: templateSelect.value,
+      locale,
+    });
+
     const resume = getResumeData();
     const printTitle = resumePrintTitle(resume.basics?.name);
     const previousIframeTitle = doc.title;
@@ -847,10 +852,6 @@ export function createGenerator(Handlebars, elements, siteConfig) {
 
     printWindow.focus();
     printWindow.print();
-    trackTemplateEvent(ANALYTICS_EVENTS.printCv, {
-      templateId: templateSelect.value,
-      locale,
-    });
   });
 
   async function selectTemplate(templateId) {

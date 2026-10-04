@@ -43,4 +43,6 @@ Les hits peuvent mettre quelques minutes ; Realtime sert à valider un clic.
 
 Pas de JSON Resume, nom, e-mail, HTML du CV. Pas d’événement LaTeX / JSON (export indépendant du template HTML, ou donnée brute).
 
+`page_title` n’est jamais lu sur `document.title` (qui contient le nom pendant l’impression) : le snippet gtag le fixe via `gtag('set')` au `<title>` statique de la page (sinon `site.json → title`), puis `applySeo` le met à jour avec le titre i18n (`setAnalyticsPageTitle`). Ne jamais lui passer de donnée de CV.
+
 `?template=` passe par `history.replaceState` : ça ne crée **pas** de pageview GA tout seul.

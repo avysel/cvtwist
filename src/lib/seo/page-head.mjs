@@ -13,10 +13,15 @@ export function themeInlineScript() {
     </script>`;
 }
 
-export function gtagHeadSnippet(measurementId) {
+/**
+ * `page_title` is pinned to a static value so GA never reads `document.title`,
+ * which carries the resume owner's name while printing.
+ */
+export function gtagHeadSnippet(measurementId, pageTitle = '') {
   const id = (measurementId || '').trim();
   if (!id) return '';
   const safeId = id.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+  const safeTitle = JSON.stringify(String(pageTitle)).replace(/</g, '\\u003c');
   return `<!-- Google tag (gtag.js) -->
     <script>
       (function () {
@@ -25,6 +30,7 @@ export function gtagHeadSnippet(measurementId) {
         function gtag(){dataLayer.push(arguments);}
         window.gtag = gtag;
         gtag('js', new Date());
+        gtag('set', { page_title: ${safeTitle} });
         gtag('config', '${safeId}');
         var s = document.createElement('script');
         s.async = true;
@@ -34,8 +40,13 @@ export function gtagHeadSnippet(measurementId) {
     </script>`;
 }
 
-export function commonHeadFragment(siteConfig) {
-  const parts = [gtagHeadSnippet(siteConfig?.googleAnalyticsId), themeInlineScript()]
+function staticPageTitle(html, siteConfig) {
+  const match = /<title>([^<]*)<\/title>/i.exec(html);
+  return match?.[1].trim() || siteConfig?.title || '';
+}
+
+export function commonHeadFragment(siteConfig, pageTitle = siteConfig?.title) {
+  const parts = [gtagHeadSnippet(siteConfig?.googleAnalyticsId, pageTitle), themeInlineScript()]
     .filter(Boolean);
   if (!parts.length) return '';
   return parts.map((part) => `    ${part}`).join('\n');
@@ -65,7 +76,7 @@ function stripSeoLinkTags(html) {
 
 export function injectCommonHead(html, siteConfig) {
   let out = stripGtagSnippet(stripThemeInlineScript(html));
-  const fragment = commonHeadFragment(siteConfig);
+  const fragment = commonHeadFragment(siteConfig, staticPageTitle(out, siteConfig));
   if (out.includes(COMMON_HEAD_MARKER)) {
     out = out.replace(
       COMMON_HEAD_MARKER,
