@@ -56,6 +56,7 @@
   --form-item-border: color-mix(in srgb, var(--border) 35%, var(--panel));
   --form-item-shadow: 0 1px 4px color-mix(in srgb, var(--text) 8%, transparent);
   --form-action-btn-bg: color-mix(in srgb, var(--panel) 38%, var(--bg));
+  --form-label-color: var(--muted);
 }
 
 [data-theme="dark"] #form-editor {
@@ -63,11 +64,12 @@
   --form-section-head-bg: color-mix(in srgb, var(--panel) 2%, var(--editor-bg));
   --form-section-head-bg-hover: color-mix(in srgb, var(--panel) 8%, var(--editor-bg));
   --form-section-border: color-mix(in srgb, var(--border) 45%, black);
-  --form-item-bg: color-mix(in srgb, var(--panel) 58%, white);
-  --form-item-head-bg: color-mix(in srgb, var(--panel-elevated) 48%, white);
+  --form-item-bg: color-mix(in srgb, var(--panel) 70%, white);
+  --form-item-head-bg: color-mix(in srgb, var(--panel-elevated) 70%, white);
   --form-item-border: color-mix(in srgb, var(--border) 25%, white);
   --form-item-shadow: 0 1px 5px color-mix(in srgb, black 28%, transparent);
   --form-action-btn-bg: color-mix(in srgb, var(--panel) 28%, var(--editor-bg));
+  --form-label-color: color-mix(in srgb, var(--text) 82%, var(--muted));
 }
 
 #form-editor[hidden],
@@ -226,7 +228,7 @@
 
 .form-field__label {
   font-size: 0.7rem;
-  color: var(--muted);
+  color: var(--form-label-color);
 }
 
 .form-input {
