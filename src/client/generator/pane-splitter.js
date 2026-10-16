@@ -3,6 +3,7 @@ export const PANE_SPLIT_STORAGE_KEY = 'cv-generator-pane-split';
 
 const MOBILE_MQ = '(max-width: 900px)';
 const SPLITTER_PX = 6;
+const SPLITTER_STACKED_PX = 12;
 const MIN_EDITOR_PX = 280;
 const MIN_PREVIEW_PX = 320;
 const MIN_EDITOR_ROW_PX = 120;
@@ -54,7 +55,7 @@ export function initPaneSplitter(mainEl, splitterEl) {
   function availableSize() {
     const rect = mainEl.getBoundingClientRect();
     return isStacked()
-      ? Math.max(0, rect.height - SPLITTER_PX)
+      ? Math.max(0, rect.height - SPLITTER_STACKED_PX)
       : Math.max(0, rect.width - SPLITTER_PX);
   }
 
