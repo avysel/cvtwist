@@ -39,6 +39,7 @@ Commit/push **uniquement sur ordre explicite**. Format Conventional Commits + `-
 ## Avant de terminer
 
 - [ ] i18n fr + en si textes UI
+- [ ] `npm test` ; `npm run test:e2e` si UI / client touché
 - [ ] `npm run dev` (jamais `file://`) ; `npm run build` si statique touché
 - [ ] Aucun JSON perso dans `dist/data/`
 

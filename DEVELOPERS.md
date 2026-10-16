@@ -77,7 +77,22 @@ All modes: [http://localhost:3456/](http://localhost:3456/)
 1. Edit `src/client/`, `templates/`, `src/i18n/`, HTML under `src/`.
 2. Test `/`, `/faq.html`, `/terms.html`.
 3. UI copy → **both** `src/i18n/fr.json` and `src/i18n/en.json` (`tool.*`).
-4. Before merge: `npm run build`.
+4. Before merge: `npm test`, `npm run test:e2e`, `npm run build`.
+
+### Tests (`tests/`)
+
+Node's built-in runner (`node:test`) — no test framework dependency.
+
+| Folder | Command | Scope |
+|--------|---------|-------|
+| `tests/unit/` | `npm test` | Pure modules: analytics/GA snippet, HTML & URL escaping, LaTeX, validation, form normalization, formatting, every template × example/minimal/maximal/hostile resume × fr/en, SEO head, i18n key parity, `dist/` checks (skipped without a build) |
+| `tests/e2e/` | `npm run test:e2e` | Playwright against the Vite dev server: editor, form ↔ JSON, draft, templates, locale, theme, confirm dialog, extension import, print title, exports, network privacy |
+| `tests/helpers/` | — | Shared fixtures (`MAXIMAL_RESUME`, `MINIMAL_RESUME`, loaders) |
+
+- First E2E run: `npm run test:e2e:deps` (Playwright Chromium).
+- E2E serves the app on `cvtwist.test` (mapped to `127.0.0.1`) so analytics run as in production; every external request is recorded then aborted — the privacy test fails if resume data appears in any request or in `dataLayer`, or if a new external host is contacted (allow-list in `tests/e2e/harness.mjs`).
+- `print()` is stubbed in iframes; no OS dialog opens.
+- CI: [`.github/workflows/tests.yml`](.github/workflows/tests.yml) on pushes to `staging` / `main` and on pull requests.
 
 ## npm scripts
 
@@ -86,6 +101,9 @@ All modes: [http://localhost:3456/](http://localhost:3456/)
 | `npm run dev` | Dev server (port **3456**, HMR) |
 | `npm run build` | Full build → `dist/` |
 | `npm run preview` | Serve `dist/` (port **3456**) |
+| `npm test` | Unit tests (`tests/unit/`) |
+| `npm run test:e2e` | Browser tests (`tests/e2e/`, Playwright Chromium) |
+| `npm run test:e2e:deps` | Install Playwright Chromium for E2E |
 | `npm run thumbnails` | Regenerate `templates/*/thumbnail-{id}.webp` only |
 | `npm run fonts:sync` | Download fonts from [`templates/fonts/sources.json`](templates/fonts/sources.json) → `templates/fonts/faces.css` |
 | `npm run release:patch` | Semver patch + signed tag + push — see [Releases](#releases) |

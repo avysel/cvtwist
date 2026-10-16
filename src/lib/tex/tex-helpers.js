@@ -14,15 +14,23 @@ function educationDateSuffix(start, end, labels) {
   return formatDateRange(start, end, labels);
 }
 
+const LATEX_ESCAPES = {
+  '\\': '\\textbackslash{}',
+  '{': '\\{',
+  '}': '\\}',
+  '#': '\\#',
+  '%': '\\%',
+  '&': '\\&',
+  $: '\\$',
+  _: '\\_',
+  '^': '\\^{}',
+  '~': '\\~{}',
+};
+
+/** Single pass: escaping `\` first would otherwise re-escape the braces of `\textbackslash{}`. */
 export function latexEscape(text) {
   if (text == null) return '';
-  return String(text)
-    .replace(/\\/g, '\\textbackslash{}')
-    .replace(/([{}])/g, '\\$1')
-    .replace(/([#%&$])/g, '\\$1')
-    .replace(/_/g, '\\_')
-    .replace(/\^/g, '\\^{}')
-    .replace(/~/g, '\\~{}');
+  return String(text).replace(/[\\{}#%&$_^~]/g, (char) => LATEX_ESCAPES[char]);
 }
 
 function latexUrl(url) {

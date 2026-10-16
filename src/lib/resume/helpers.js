@@ -34,6 +34,26 @@ export function isLeadershipSkill(name) {
   return Boolean(name && (name.startsWith('Leadership') || name === 'Autres compétences' || name === 'Other Skills'));
 }
 
+const SAFE_URL_PROTOCOLS = new Set(['http', 'https', 'mailto', 'tel']);
+
+/** Empty string for scripted schemes (`javascript:`, `data:`…); browsers ignore control chars in schemes. */
+export function safeHref(url) {
+  if (typeof url !== 'string') return '';
+  const trimmed = url.trim();
+  const scheme = /^([a-z][a-z0-9+.-]*):/i.exec(trimmed.replace(/[\u0000-\u0020\u007f]/g, ''));
+  if (scheme && !SAFE_URL_PROTOCOLS.has(scheme[1].toLowerCase())) return '';
+  return trimmed;
+}
+
+function withSafeUrls(value) {
+  if (Array.isArray(value)) return value.map(withSafeUrls);
+  if (!value || typeof value !== 'object') return value;
+  return Object.fromEntries(Object.entries(value).map(([key, v]) => [
+    key,
+    key === 'url' && typeof v === 'string' ? safeHref(v) : withSafeUrls(v),
+  ]));
+}
+
 export function shortHttpUrl(url) {
   if (!url || typeof url !== 'string') return '';
   try {
@@ -105,7 +125,7 @@ function buildProjectExtraLine(entity, type, roles, keywords) {
 }
 
 function httpLinkHtml(href, text, Handlebars) {
-  const rawHref = typeof href === 'string' ? href.trim() : '';
+  const rawHref = safeHref(href);
   const label = typeof text === 'string' ? text.trim() : '';
   if (!rawHref) return Handlebars.escapeExpression(label);
   const escapedHref = Handlebars.escapeExpression(rawHref);
@@ -216,7 +236,7 @@ export function registerHandlebarsHelpers(Handlebars) {
     const parts = [];
     const org = typeof primary === 'string' ? primary.trim() : '';
     const context = typeof secondary === 'string' ? secondary.trim() : '';
-    const href = typeof url === 'string' ? url.trim() : '';
+    const href = safeHref(url);
     const loc = formatWorkLocation(location);
     if (org) {
       const escapedOrg = Handlebars.escapeExpression(org);
@@ -306,7 +326,7 @@ export function buildRenderContext(resume, locale, labels, styles, templateOptio
     dateFormat: templateOptions.dateFormat || labels.dateFormat || 'full',
   };
   return {
-    ...resume,
+    ...withSafeUrls(resume),
     locale,
     lang: locale,
     labels: mergedLabels,

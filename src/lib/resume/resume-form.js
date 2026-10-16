@@ -267,7 +267,8 @@ export function normalizeResume(data) {
 }
 
 export function pruneResume(resume) {
-  const out = { basics: { ...resume.basics } };
+  const { location: _location, profiles: _profiles, ...basics } = resume.basics;
+  const out = { basics };
 
   if (resume.basics.location) {
     const loc = Object.fromEntries(

@@ -47,6 +47,7 @@
     "paneSplitterLabel": "Redimensionner les panneaux éditeur et aperçu",
     "heroTitle": "Créez votre CV, gratuitement",
     "heroLeadBefore": "Saisissez, prévisualisez et exportez en PDF. Compatible avec le format ",
+    "heroLeadAfter": "",
     "heroFormatName": "JSON Resume",
     "heroFormatLinkLabel": "Site JSON Resume (nouvel onglet)",
     "heroBenefitsLabel": "Pourquoi CV Twist",
